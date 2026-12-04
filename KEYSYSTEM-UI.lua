@@ -668,6 +668,8 @@ local Variables = import("variables")
 local Jnkie = import("utilities/jnkie")
 local Platoboost = import("utilities/platoboost")
 local Panda = import("utilities/panda")
+local SeasonThemes = import("components/fx/themes")
+local Effects = import("components/fx/effects")
 local FONT = Font.new(Images.FONT, Enum.FontWeight.Regular, Enum.FontStyle.Normal)
 local FONT_BOLD = Font.new(Images.FONT, Enum.FontWeight.Bold, Enum.FontStyle.Normal)
 local GLOW = Images.GLOW
@@ -981,6 +983,10 @@ Color3.fromRGB(84, 64, 210),
 },
 },
 }
+for _, name in ipairs(SeasonThemes.order) do
+THEMES[name] = SeasonThemes.themes[name]
+table.insert(THEME_ORDER, name)
+end
 local themeIndex = 1
 local C = {}
 local function loadTheme(theme)
@@ -1396,11 +1402,12 @@ settings.tintIcons = asBool(cfg.Changeiconscolor, true)
 local SHOW_GETKEY = asBool(cfg.getkey, true)
 local SHOW_CHANGE_THEME = asBool(cfg.ChangeTheme, true)
 local themeName = cfg.Theme
+if tostring(themeName):lower() == "auto" then
+themeName = SeasonThemes.seasonal()
+end
 if not THEMES[themeName] then
 themeName = "Amethyst"
 end
-themeIndex = table.find(THEME_ORDER, themeName) or 1
-loadTheme(THEMES[themeName])
 local DISCORD_LINK = tostring(cfg.discord_link or "")
 local WEBSITE_LINK = tostring(cfg.website_link or "")
 local HAS_DISCORD = DISCORD_LINK ~= ""
@@ -1649,6 +1656,35 @@ SAVED_KEY = contents
 end
 end
 end
+-- Theme + mute chosen by the user (SaveTheme)
+local SAVE_PREFS = asBool(cfg.SaveTheme, true)
+local PREFS_HASH = hashName(tostring(FOLDER or "") .. "|" .. HUB_NAME .. "|prefs")
+local PREFS_FILE = (FOLDER and FOLDER ~= "" and (FOLDER .. "/" .. PREFS_HASH)) or PREFS_HASH
+local PREFS = {}
+if SAVE_PREFS and safeIsFile(PREFS_FILE) then
+local ok, data = pcall(function()
+return HttpService:JSONDecode(safeReadFile(PREFS_FILE))
+end)
+if ok and type(data) == "table" then
+PREFS = data
+end
+end
+if SHOW_CHANGE_THEME and PREFS.theme and THEMES[PREFS.theme] then
+themeName = PREFS.theme
+end
+themeIndex = table.find(THEME_ORDER, themeName) or 1
+loadTheme(THEMES[themeName])
+local function savePrefs()
+if not SAVE_PREFS then
+return
+end
+local ok, encoded = pcall(function()
+return HttpService:JSONEncode(PREFS)
+end)
+if ok then
+safeWriteFile(PREFS_FILE, encoded)
+end
+end
 -- Information card stats: how many key checks were valid, how many came back
 -- expired, and when a key last passed. Stored locally per Folder + Title, same
 -- as the saved key, just under a different hashed file name.
@@ -1745,6 +1781,18 @@ decor(bgFrame, 380, 140, 230, 266, 0.86, 270)
 decor(bgFrame, 100, 46, -8, 252, 0.75, 90)
 decor(bgFrame, 400, 184, 450, 8, 0.92, 90)
 decor(bgFrame, 70, 138, 5, -5, 0.78, 90)
+decorGroup.ZIndex = -1
+local fx = Effects.new({
+root = root,
+canvas = canvas,
+borderStroke = borderStroke,
+tween = tween,
+C = C,
+state = state,
+asBool = asBool,
+cfg = cfg,
+muted = PREFS.muted == true,
+})
 local ctx = {
 C = C,
 make = make,
@@ -1774,7 +1822,13 @@ NOTIF_BLUR = NOTIF_BLUR,
 },
 }
 local notifs = Notification.new(ctx)
-local notify = notifs.notify
+local function notify(title, message, kind, iconKey, duration)
+fx.play((kind == "error" and "Error") or (kind == "warn" and "Warn") or (kind == "success" and "Notify") or "Theme")
+if (title == "Invalid key" or title == "Empty key") and fx.keyInput then
+fx.shake(fx.keyInput)
+end
+return notifs.notify(title, message, kind, iconKey, duration)
+end
 local Blur = notifs.blur
 local intro = centered(canvas, FINAL_W, FINAL_H)
 local introLogo = make("ImageLabel", {
@@ -1964,7 +2018,7 @@ end
 local content = centered(canvas, FINAL_W, FINAL_H)
 content.Visible = false
 local left = frame(content, 0, 0, 272, 260)
-make("ImageLabel", {
+fx.logo = make("ImageLabel", {
 Position = UDim2.new(0, 22, 0, 20),
 Size = UDim2.new(0, 36, 0, 32),
 BackgroundTransparency = 1,
@@ -2091,6 +2145,7 @@ selectedMethodIndex = i
 applyGetkeyAll()
 closeMethodDropdown()
 end)
+fx.button(row, {})
 end
 methodDropdown.Size = UDim2.new(0, 140, 0, rowH * math.max(#getMethods, 1))
 end
@@ -2149,7 +2204,7 @@ Image = player and ("rbxthumb://type=AvatarHeadShot&id=" .. player.UserId .. "&w
 ScaleType = Enum.ScaleType.Crop,
 }, left)
 round(avatar, 16, "stroke")
-text(left, "Welcome Back", 62, 215, 188, 14, 11, "muted")
+fx.greet = text(left, "Welcome Back", 62, 215, 188, 14, 11, "muted")
 local welcomeName = text(left, ((player and player.DisplayName) or "User") .. "!", 62, 229, 188, 16, 14, "text")
 markBoldFont(welcomeName)
 welcomeName.TextTruncate = Enum.TextTruncate.AtEnd
@@ -2282,6 +2337,30 @@ ImageColor3 = iconRole("muted"),
 ZIndex = 6,
 }, moonBtn)
 moonBtn.Visible = SHOW_CHANGE_THEME
+do
+local function emojiButton(name, glyph, x)
+local b = make("TextButton", {
+Name = name,
+Position = UDim2.new(0, x, 0, 71),
+Size = UDim2.new(0, 22, 0, 22),
+BackgroundColor3 = "card",
+BorderSizePixel = 0,
+AutoButtonColor = false,
+Text = glyph,
+TextSize = 12,
+TextColor3 = "text",
+FontFace = FONT,
+ZIndex = 5,
+}, left)
+round(b, 7, "stroke")
+b:FindFirstChildOfClass("UIStroke").ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+return b
+end
+fx.paletteBtn = emojiButton("PaletteButton", "🎨", 202)
+fx.paletteBtn.Visible = SHOW_CHANGE_THEME
+fx.muteBtn = emojiButton("MuteButton", fx.sounds.enabled and "🔊" or "🔇", 228)
+fx.muteBtn.Visible = cfg.Sounds ~= false and asBool(cfg.SoundEnabled, true)
+end
 local closeGui
 local spinnerItems = prep(spinnerHolder)
 local contentItems = prep(content)
@@ -2812,6 +2891,7 @@ drawBar(checkBar1, 0.14)
 task.wait(0.14)
 drawBar(checkBar2, 0.22)
 task.wait(0.22)
+fx.celebrate(fxLayer)
 if isSavedKey then
 confetti(10, false)
 else
@@ -2828,6 +2908,8 @@ fade(ringItems, 0, 0.2)
 tween(checkText, 0.2, { TextTransparency = 1 })
 task.wait(0.2)
 checkScreen.Visible = false
+fx.show(false)
+fx.border(false)
 local morphSpec = buildMorph(notifs.styleKey())
 morph.Visible = true
 morphSpec.spin:Play()
@@ -2909,6 +2991,9 @@ end
 state.closing = true
 state.ready = false
 notifs.dismissAll()
+fx.play("Close")
+fx.show(false)
+fx.border(false)
 tintTo(closeIcon, C.muted)
 tween(closeBtn, 0.15, { BackgroundTransparency = 1 })
 if not SHOW_INTRO then
@@ -2970,9 +3055,9 @@ moonBtn.MouseLeave:Connect(function()
 tween(moonBtn, 0.15, { BackgroundTransparency = 1 })
 tintTo(moonIcon, C.muted)
 end)
-local THEME_ANIM_TIME = 1.6
+local THEME_ANIM_TIME = 0.8
 local switchingTheme = false
-local function switchTheme()
+local function switchTheme(target)
 if not state.ready or state.closing or checkingKey or switchingTheme then
 return
 end
@@ -2988,15 +3073,23 @@ spinnerHolder.Position = UDim2.new(0.5, 0, 0.5, 0)
 spin:Play()
 fade(spinnerItems, 1, 0.25)
 task.wait(0.4)
-themeIndex = themeIndex % #THEME_ORDER + 1
+themeIndex = (target and table.find(THEME_ORDER, target)) or (themeIndex % #THEME_ORDER + 1)
 local name = THEME_ORDER[themeIndex]
+fx.play("Theme")
+fx.show(false)
 applyTheme(name, THEME_ANIM_TIME)
+fx.setTheme(name)
+fx.show(true)
+PREFS.theme = name
+savePrefs()
 task.wait(THEME_ANIM_TIME + 0.3)
 fade(spinnerItems, 0, 0.25)
 task.wait(0.25)
 spin:Cancel()
 content.Visible = true
 fadeContent(1, 0.35)
+fx.typewriter(fx.greet)
+fx.border(true)
 notify("Theme: " .. name, "Theme applied.", "info", "moon")
 task.wait(0.35)
 state.ready = true
@@ -3005,6 +3098,142 @@ end
 moonBtn.MouseButton1Click:Connect(function()
 task.spawn(switchTheme)
 end)
+fx.switchTheme = switchTheme
+-- Theme picker
+do
+local picker = make("CanvasGroup", {
+Name = "ThemePicker",
+Size = UDim2.new(1, 0, 1, 0),
+BackgroundColor3 = "bg",
+BorderSizePixel = 0,
+GroupTransparency = 1,
+Visible = false,
+ZIndex = 30,
+}, canvas)
+make("UICorner", { CornerRadius = UDim.new(0, 10) }, picker)
+-- swallows clicks so nothing behind the picker can be pressed
+make("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "" }, picker)
+markBoldFont(text(picker, "Choose a theme", 18, 12, 220, 22, 15, "text"))
+local back = make("TextButton", {
+Position = UDim2.new(1, -38, 0, 11),
+Size = UDim2.new(0, 26, 0, 26),
+BackgroundColor3 = "card",
+BorderSizePixel = 0,
+AutoButtonColor = false,
+Text = "✕",
+TextSize = 13,
+TextColor3 = "text",
+FontFace = FONT,
+}, picker)
+round(back, 7, "stroke")
+back:FindFirstChildOfClass("UIStroke").ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+local scroll = make("ScrollingFrame", {
+Position = UDim2.new(0, 14, 0, 46),
+Size = UDim2.new(1, -24, 1, -56),
+BackgroundTransparency = 1,
+BorderSizePixel = 0,
+ScrollBarThickness = 3,
+ScrollBarImageColor3 = Color3.fromRGB(140, 140, 140),
+CanvasSize = UDim2.new(0, 0, 0, math.ceil(#THEME_ORDER / 4) * 46 + 8),
+}, picker)
+make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingTop = UDim.new(0, 4) }, scroll)
+make("UIGridLayout", {
+CellSize = UDim2.new(0, 100, 0, 38),
+CellPadding = UDim2.new(0, 8, 0, 8),
+SortOrder = Enum.SortOrder.LayoutOrder,
+}, scroll)
+local function setOpen(open)
+closeMethodDropdown()
+fx.pickerOpen = open
+fx.play(open and "Open" or "Toggle")
+if open then
+picker.Visible = true
+end
+tween(picker, 0.25, { GroupTransparency = open and 0 or 1 })
+if not open then
+task.delay(0.27, function()
+if not fx.pickerOpen then
+picker.Visible = false
+end
+end)
+end
+end
+for i, name in ipairs(THEME_ORDER) do
+local theme = THEMES[name]
+local special = SeasonThemes.fx[name]
+-- literal colors on purpose: each swatch previews its own theme
+local swatch = make("TextButton", {
+Name = name,
+LayoutOrder = i <= #THEME_ORDER - #SeasonThemes.order and 100 + i or i,
+BackgroundColor3 = theme.bg,
+BorderSizePixel = 0,
+AutoButtonColor = false,
+Text = (special and (special.glyphs[1] .. " ") or "") .. name,
+TextSize = 12,
+TextColor3 = theme.text,
+TextTruncate = Enum.TextTruncate.AtEnd,
+FontFace = FONT,
+}, scroll)
+make("UICorner", { CornerRadius = UDim.new(0, 8) }, swatch)
+make("UIStroke", {
+Thickness = 1.5,
+ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+Color = theme.accent,
+}, swatch)
+local grow = make("UIScale", { Scale = 1 }, swatch)
+swatch.MouseEnter:Connect(function()
+fx.play("Hover")
+tween(grow, 0.15, { Scale = 1.05 })
+end)
+swatch.MouseLeave:Connect(function()
+tween(grow, 0.15, { Scale = 1 })
+end)
+swatch.MouseButton1Click:Connect(function()
+if not fx.pickerOpen then
+return
+end
+setOpen(false)
+task.spawn(switchTheme, name)
+end)
+end
+fx.paletteBtn.MouseButton1Click:Connect(function()
+if state.ready and not state.closing and not checkingKey then
+setOpen(true)
+end
+end)
+back.MouseButton1Click:Connect(function()
+setOpen(false)
+end)
+end
+fx.muteBtn.MouseButton1Click:Connect(function()
+if not state.ready or state.closing then
+return
+end
+fx.sounds.enabled = not fx.sounds.enabled
+fx.muteBtn.Text = fx.sounds.enabled and "🔊" or "🔇"
+PREFS.muted = not fx.sounds.enabled
+savePrefs()
+fx.play("Toggle")
+end)
+-- Button / text animations
+do
+fx.button(submit, { scale = 1.06, ripple = true })
+fx.shine(submit)
+fx.button(getKey, { scale = 1.06, ripple = true, wiggle = getKeyIcon })
+fx.button(methodArrow, { ripple = true })
+fx.button(closeBtn, { scale = 1.18 })
+fx.button(moonBtn, { scale = 1.18, wiggle = moonIcon })
+fx.button(fx.paletteBtn, { scale = 1.18, glow = true })
+fx.button(fx.muteBtn, { scale = 1.18, glow = true })
+fx.button(discord, { ripple = true, glow = true })
+fx.button(website, { ripple = true, glow = true, wiggle = website:FindFirstChildOfClass("Frame") })
+fx.button(infoCard, { ripple = true, glow = true, wiggle = infoIcon })
+fx.button(linkHit, {})
+fx.input(keyBox, inputBox)
+fx.keyInput = inputBox
+fx.shimmer(hubTitle)
+end
+fx.setTheme(THEME_ORDER[themeIndex])
 root.Parent = game:GetService("CoreGui")
 local function snap()
 if snapLocked then
@@ -3016,7 +3245,9 @@ end
 snap()
 root:GetPropertyChangedSignal("AbsoluteSize"):Connect(snap)
 task.spawn(function()
+fx.play("Open")
 if SHOW_INTRO then
+fx.show(true)
 main.Size = UDim2.new(0, INTRO_SIZE - 20, 0, INTRO_SIZE - 20)
 tween(main, 0.6, { Size = UDim2.new(0, INTRO_SIZE, 0, INTRO_SIZE) }, Enum.EasingStyle.Quint)
 tween(canvas, 0.5, { BackgroundTransparency = 0 })
@@ -3055,7 +3286,12 @@ while not iconsPreloaded do
 task.wait()
 end
 content.Visible = true
+fx.show(true)
+fx.border(true)
 fadeContent(1, 0.45)
+fx.typewriter(hubTitle, 0.07)
+fx.typewriter(hubSubtitle)
+fx.typewriter(fx.greet)
 task.wait(0.3)
 state.ready = true
 if SAVED_KEY and not checkingKey then
@@ -3092,6 +3328,26 @@ function api:SetTitleFont(font)
 UI.SetTitleFont(font)
 return self
 end
+function api:SetTheme(name)
+task.spawn(function()
+while root.Parent and not state.closing and not state.ready do
+task.wait(0.1)
+end
+if THEMES[name] and root.Parent then
+fx.switchTheme(name)
+end
+end)
+return self
+end
+function api:SetSoundEnabled(enabled)
+fx.sounds.enabled = enabled == true
+fx.muteBtn.Text = fx.sounds.enabled and "🔊" or "🔇"
+return self
+end
+function api:SetVolume(volume)
+fx.sounds.volume = math.clamp(tonumber(volume) or 0.5, 0, 1)
+return self
+end
 api.Gui = root
 return setmetatable(api, {
 __index = function(_, key)
@@ -3114,606 +3370,4 @@ __modules["images/images"] = function()
 -- src/images/images.lua
 -- All Roblox asset IDs (images, icons, and font) used by the UI.
 local Images = {
-FONT = "rbxassetid://12187365364",
-KEY = "rbxassetid://96510194465420",
-SUBMIT = "rbxassetid://113692007244654",
-LINK = "rbxassetid://114238209622913",
-DISCORD = "rbxassetid://127255077587058",
-GLOW = "rbxassetid://8992230677",
-LOGO = "rbxassetid://135012855003966",
-CLOSE_ICON = "rbxassetid://110786993356448",
-MOON_ICON = "rbxassetid://83380517901735",
-SHADOW = "rbxassetid://6014261993",
-GAME_PLACEHOLDER = "rbxassetid://74584987850498",
-}
-return Images
-end
-__modules["utilities/jnkie"] = function()
-local SDK_URL = "https://jnkie.com/sdk/library.lua"
-local Jnkie = {}
-Jnkie.__index = Jnkie
-local function safeLoad(url)
-if not loadstring then
-return nil, "loadstring is not available"
-end
-local ok, result = pcall(function()
-return game:HttpGet(url)
-end)
-if not ok then
-return nil, tostring(result)
-end
-local fn, compileErr = loadstring(result)
-if not fn then
-return nil, tostring(compileErr)
-end
-local okRun, lib = pcall(fn)
-if not okRun then
-return nil, tostring(lib)
-end
-return lib
-end
-function Jnkie.new(config)
-config = config or {}
-local self = setmetatable({}, Jnkie)
-self.__isJnkieInstance = true
-self.service = config.Service or config.service
-self.identifier = config.Identifier or config.identifier
-self.provider = config.Provider or config.provider or "Mixed"
-self.client = nil
-self.loadError = nil
-if not self.service or self.service == "" then
-warn("[Jnkie] Service is missing — check your dashboard for the exact name")
-end
-if not self.identifier or self.identifier == "" then
-warn("[Jnkie] Identifier is missing — check your dashboard for your user ID")
-end
-return self
-end
-function Jnkie:_client()
-if self.client then
-return self.client
-end
-local lib, err = safeLoad(SDK_URL)
-if not lib then
-self.loadError = err
-warn("[Jnkie] failed to load SDK: " .. tostring(err))
-return nil
-end
-lib.service = self.service
-lib.identifier = self.identifier
-lib.provider = self.provider
-self.client = lib
-return lib
-end
-local function isSuccess(result)
-if type(result) ~= "table" then
-return false
-end
-if result.valid == true or result.success == true then
-return true
-end
-if result.message == "KEY_VALID" or result.message == "KEYLESS" then
-return true
-end
-return false
-end
-function Jnkie:CheckKey(key)
-local lib = self:_client()
-if not lib then
-return { valid = false, error = self.loadError or "SDK_LOAD_FAILED" }
-end
-local ok, result = pcall(lib.check_key, key)
-if not ok then
-return { valid = false, error = tostring(result) }
-end
-if type(result) ~= "table" then
-return { valid = false, error = "UNEXPECTED_RESPONSE: " .. tostring(result) }
-end
-result.valid = isSuccess(result)
-return result
-end
-function Jnkie:GetKeyLink()
-local lib = self:_client()
-if not lib then
-return nil, self.loadError or "SDK_LOAD_FAILED"
-end
-local ok, link, err = pcall(lib.get_key_link)
-if not ok then
-return nil, tostring(link)
-end
-return link, err
-end
-function Jnkie:Validator()
-local instance = self
-local adapter = setmetatable({
-__isJnkie = true,
-__instance = instance,
-}, {
-__call = function(_, key)
-local result = instance:CheckKey(key)
-local reason = result and (result.error or result.message)
-return result and result.valid == true, reason
-end,
-})
-return adapter
-end
-return Jnkie
-end
-__modules["utilities/panda"] = function()
-local LIB_URL = "https://secure.pandauth.com/pv4/lib"
-local REASONS = {
-INVALID_KEY = "key is invalid or expired.",
-RATE_LIMITED = "you are being rate limited, please wait a moment and try again.",
-NETWORK = "network error, please try again.",
-NO_SERVICE = "Panda ServiceId is missing or invalid.",
-NO_KEY = "key is empty.",
-NO_HTTP = "your executor doesn't support HTTP requests.",
-IDENTITY = "couldn't verify the Panda server identity, please try again later.",
-PROTOCOL = "Panda protocol error, please try again later.",
-}
-local Panda = {}
-Panda.__index = Panda
-function Panda.new(config)
-config = config or {}
-local self = setmetatable({}, Panda)
-local serviceId = config.ServiceId or config.Service or config.serviceId
-self.serviceId = serviceId ~= nil and tostring(serviceId) or ""
-self.debug = config.Debug == true
-self.lib = nil
-self.loading = false
-if self.serviceId == "" then
-warn("[Panda] ServiceId is missing — check your Panda dashboard")
-end
-return self
-end
-function Panda:_load()
-while self.loading do
-task.wait(0.1)
-end
-if self.lib then
-return self.lib
-end
-if self.serviceId == "" then
-return nil, REASONS.NO_SERVICE
-end
-self.loading = true
-local lib, err
-local okFetch, src = pcall(function()
-return game:HttpGet(LIB_URL)
-end)
-if not okFetch or type(src) ~= "string" or src == "" then
-err = "couldn't download the Panda library."
-elseif not loadstring then
-err = "loadstring is not available."
-else
-local fn, compileError = loadstring(src)
-if not fn then
-err = "couldn't load the Panda library: " .. tostring(compileError)
-else
-local okRun, result = pcall(fn)
-if okRun and type(result) == "table" and type(result.configure) == "function" then
-local okConfig, configError = pcall(result.configure, {
-serviceId = self.serviceId,
-debug = self.debug,
-kickOnDetect = false,
-})
-if okConfig then
-lib = result
-else
-err = "couldn't configure the Panda library: " .. tostring(configError)
-end
-else
-err = "Panda library failed to initialize."
-end
-end
-end
-self.loading = false
-if lib then
-self.lib = lib
-return lib
-end
-return nil, err
-end
-function Panda:CheckKey(key)
-key = tostring(key or ""):match("^%s*(.-)%s*$")
-if key == "" then
-return false, REASONS.NO_KEY
-end
-local lib, err = self:_load()
-if not lib then
-return false, err
-end
-if type(lib.validateEx) == "function" then
-local ok, valid, reason = pcall(lib.validateEx, key)
-if not ok then
-return false, tostring(valid)
-end
-if valid == true then
-return true
-end
-return false, REASONS[reason] or ("Panda error: " .. tostring(reason))
-end
-local ok, result = pcall(lib.validate, key)
-if not ok then
-return false, tostring(result)
-end
-if type(result) == "table" and result.success == true then
-return true
-end
-local reason = type(result) == "table" and (result.reason or result.error) or nil
-return false, REASONS[reason] or tostring(reason or "key is invalid.")
-end
-function Panda:GetKeyLink()
-local lib, err = self:_load()
-if not lib then
-return nil, err
-end
-if type(lib.getKeyUrl) ~= "function" then
-return nil, "Panda library has no getKeyUrl."
-end
-local ok, url = pcall(lib.getKeyUrl)
-if ok and type(url) == "string" and url ~= "" then
-return url
-end
-return nil, "Failed to get link."
-end
-return Panda
-end
-__modules["utilities/platoboost"] = function()
-local HttpService = game:GetService("HttpService")
-local Players = game:GetService("Players")
--- SHA-256 (hex digest) from the official Platoboost library.
-local sha256 = (function()
-local a=2^32;local b=a-1;local function c(d,e)local f,g=0,1;while d~=0 or e~=0 do local h,i=d%2,e%2;local j=(h+i)%2;f=f+j*g;d=math.floor(d/2)e=math.floor(e/2)g=g*2 end;return f%a end;local function k(d,e,l,...)local m;if e then d=d%a;e=e%a;m=c(d,e)if l then m=k(m,l,...)end;return m elseif d then return d%a else return 0 end end;local function n(d,e,l,...)local m;if e then d=d%a;e=e%a;m=(d+e-c(d,e))/2;if l then m=n(m,l,...)end;return m elseif d then return d%a else return b end end;local function o(p)return b-p end;local function q(d,r)if r<0 then return lshift(d,-r)end;return math.floor(d%2^32/2^r)end;local function s(p,r)if r>31 or r<-31 then return 0 end;return q(p%a,r)end;local function lshift(d,r)if r<0 then return s(d,-r)end;return d*2^r%2^32 end;local function t(p,r)p=p%a;r=r%32;local u=n(p,2^r-1)return s(p,r)+lshift(u,32-r)end;local v={0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2}local function w(x)return string.gsub(x,".",function(l)return string.format("%02x",string.byte(l))end)end;local function y(z,A)local x=""for B=1,A do local C=z%256;x=string.char(C)..x;z=(z-C)/256 end;return x end;local function D(x,B)local A=0;for B=B,B+3 do A=A*256+string.byte(x,B)end;return A end;local function E(F,G)local H=64-(G+9)%64;G=y(8*G,8)F=F.."\128"..string.rep("\0",H)..G;assert(#F%64==0)return F end;local function I(J)J[1]=0x6a09e667;J[2]=0xbb67ae85;J[3]=0x3c6ef372;J[4]=0xa54ff53a;J[5]=0x510e527f;J[6]=0x9b05688c;J[7]=0x1f83d9ab;J[8]=0x5be0cd19;return J end;local function K(F,B,J)local L={}for M=1,16 do L[M]=D(F,B+(M-1)*4)end;for M=17,64 do local N=L[M-15]local O=k(t(N,7),t(N,18),s(N,3))N=L[M-2]L[M]=(L[M-16]+O+L[M-7]+k(t(N,17),t(N,19),s(N,10)))%a end;local d,e,l,P,Q,R,S,T=J[1],J[2],J[3],J[4],J[5],J[6],J[7],J[8]for B=1,64 do local O=k(t(d,2),t(d,13),t(d,22))local U=k(n(d,e),n(d,l),n(e,l))local V=(O+U)%a;local W=k(t(Q,6),t(Q,11),t(Q,25))local X=k(n(Q,R),n(o(Q),S))local Y=(T+W+X+v[B]+L[B])%a;T=S;S=R;R=Q;Q=(P+Y)%a;P=l;l=e;e=d;d=(Y+V)%a end;J[1]=(J[1]+d)%a;J[2]=(J[2]+e)%a;J[3]=(J[3]+l)%a;J[4]=(J[4]+P)%a;J[5]=(J[5]+Q)%a;J[6]=(J[6]+R)%a;J[7]=(J[7]+S)%a;J[8]=(J[8]+T)%a end;local function Z(F)F=E(F,#F)local J=I({})for B=1,#F,64 do K(F,B,J)end;return w(y(J[1],4)..y(J[2],4)..y(J[3],4)..y(J[4],4)..y(J[5],4)..y(J[6],4)..y(J[7],4)..y(J[8],4))end;
-return Z
-end)()
-local Platoboost = {}
-Platoboost.__index = Platoboost
--- Tried in this order; the first one that answers is used.
-local HOSTS = { "https://api.platoboost.app", "https://api.platoboost.com", "https://api.platoboost.net" }
-local LINK_CACHE_TIME = 10 * 60
-local RATE_LIMIT_MESSAGE = "you are being rate limited, please wait 20 seconds and try again."
-local BAD_STATUS_MESSAGE = "server returned an invalid status code, please try again later."
-local JSON_HEADERS = { ["Content-Type"] = "application/json" }
-local rng = Random.new()
-local function getRequestFunction()
-return request or http_request or (syn and syn.request) or (http and http.request)
-end
-local function getHwid()
-if gethwid then
-local ok, hwid = pcall(gethwid)
-if ok and hwid ~= nil and tostring(hwid) ~= "" then
-return tostring(hwid)
-end
-end
-local lp = Players.LocalPlayer
-return tostring(lp and lp.UserId or 0)
-end
-local function generateNonce()
-local chars = table.create(16)
-for i = 1, 16 do
-chars[i] = string.char(rng:NextInteger(97, 122))
-end
-return table.concat(chars)
-end
-local function decode(body)
-local ok, result = pcall(HttpService.JSONDecode, HttpService, body)
-if ok and type(result) == "table" then
-return result
-end
-return nil
-end
-function Platoboost.new(config)
-config = config or {}
-local self = setmetatable({}, Platoboost)
-self.__isPlatoboostInstance = true
-local service = config.ServiceId or config.Service or config.service
-self.service = tonumber(service) or service
-self.secret = config.Secret or config.secret
-local useNonce = config.UseNonce
-if useNonce == nil then
-useNonce = config.useNonce
-end
-self.useNonce = useNonce ~= false
--- Optional: force one API host, e.g. Host = "https://api.platoboost.app"
-local host = config.Host or config.host
-if type(host) == "string" and host ~= "" then
-host = host:gsub("/+$", "")
-if not host:match("^https?://") then
-host = "https://" .. host
-end
-self.host = host
-end
-self.identifier = nil
-self.requestSending = false
-self.cachedLink = nil
-self.cachedTime = 0
-if self.service == nil or self.service == "" then
-warn("[Platoboost] ServiceId is missing — check your Platoboost dashboard")
-end
-if self.useNonce and (type(self.secret) ~= "string" or self.secret == "") then
-warn("[Platoboost] Secret is missing — keys can't be verified without it")
-end
-return self
-end
--- Picks the first host that answers /public/connectivity (200 or 429).
--- If none answers, the first one in HOSTS is used.
-function Platoboost:_host()
-if self.host then
-return self.host
-end
-local req = getRequestFunction()
-if req then
-for _, host in ipairs(HOSTS) do
-local ok, res = pcall(req, { Url = host .. "/public/connectivity", Method = "GET" })
-if ok and type(res) == "table" and (res.StatusCode == 200 or res.StatusCode == 429) then
-self.host = host
-return self.host
-end
-end
-end
-self.host = HOSTS[1]
-return self.host
-end
-function Platoboost:_identifier()
-if not self.identifier then
-self.identifier = sha256(getHwid())
-end
-return self.identifier
-end
-function Platoboost:_send(options)
-local req = getRequestFunction()
-if not req then
-return nil, "your executor doesn't support HTTP requests."
-end
-local ok, res = pcall(req, options)
-if not ok then
-return nil, tostring(res)
-end
-if type(res) ~= "table" then
-return nil, "invalid response from server."
-end
-return res
-end
--- Returns link, or nil + reason
-function Platoboost:GetKeyLink()
-if self.cachedLink and self.cachedTime + LINK_CACHE_TIME > os.time() then
-return self.cachedLink
-end
-if self.service == nil or self.service == "" then
-return nil, "Platoboost ServiceId is missing."
-end
-local res, err = self:_send({
-Url = self:_host() .. "/public/start",
-Method = "POST",
-Body = HttpService:JSONEncode({
-service = self.service,
-identifier = self:_identifier(),
-}),
-Headers = JSON_HEADERS,
-})
-if not res then
-return nil, err
-end
-if res.StatusCode == 200 then
-local decoded = decode(res.Body)
-if decoded then
-if decoded.success == true and type(decoded.data) == "table" and decoded.data.url then
-self.cachedLink = decoded.data.url
-self.cachedTime = os.time()
-return self.cachedLink
-end
-return nil, tostring(decoded.message or "Failed to get link.")
-end
-elseif res.StatusCode == 429 then
-return nil, RATE_LIMIT_MESSAGE
-end
-return nil, "Failed to get link."
-end
--- With UseNonce the server signs its answer with the secret; check it.
-function Platoboost:_integrityOk(data, nonce)
-if not self.useNonce then
-return true
-end
-return data.hash == sha256("true" .. "-" .. nonce .. "-" .. tostring(self.secret))
-end
-function Platoboost:_redeem(key)
-local nonce = generateNonce()
-local body = {
-identifier = self:_identifier(),
-key = key,
-}
-if self.useNonce then
-body.nonce = nonce
-end
-local res, err = self:_send({
-Url = self:_host() .. "/public/redeem/" .. tostring(self.service),
-Method = "POST",
-Body = HttpService:JSONEncode(body),
-Headers = JSON_HEADERS,
-})
-if not res then
-return false, err
-end
-if res.StatusCode == 429 then
-return false, RATE_LIMIT_MESSAGE
-end
-if res.StatusCode ~= 200 then
-return false, BAD_STATUS_MESSAGE
-end
-local decoded = decode(res.Body)
-if not decoded then
-return false, "invalid response from server."
-end
-if decoded.success ~= true then
-local message = tostring(decoded.message or "request failed.")
-if message:sub(1, 27) == "unique constraint violation" then
-return false, "you already have an active key, please wait for it to expire before redeeming it."
-end
-return false, message
-end
-local data = type(decoded.data) == "table" and decoded.data or {}
-if data.valid ~= true then
-return false, "key is invalid."
-end
-if not self:_integrityOk(data, nonce) then
-return false, "failed to verify integrity."
-end
-return true
-end
-function Platoboost:_verify(key)
-local nonce = generateNonce()
-local url = self:_host()
-.. "/public/whitelist/"
-.. tostring(self.service)
-.. "?identifier="
-.. self:_identifier()
-.. "&key="
-.. HttpService:UrlEncode(key)
-if self.useNonce then
-url = url .. "&nonce=" .. nonce
-end
-local res, err = self:_send({ Url = url, Method = "GET" })
-if not res then
-return false, err
-end
-if res.StatusCode == 429 then
-return false, RATE_LIMIT_MESSAGE
-end
-if res.StatusCode ~= 200 then
-return false, BAD_STATUS_MESSAGE
-end
-local decoded = decode(res.Body)
-if not decoded then
-return false, "invalid response from server."
-end
-if decoded.success ~= true then
-return false, tostring(decoded.message or "request failed.")
-end
-local data = type(decoded.data) == "table" and decoded.data or {}
-if data.valid == true then
-if not self:_integrityOk(data, nonce) then
-return false, "failed to verify integrity."
-end
-return true
-end
--- Keys from the Platoboost site start with KEY_ and must be redeemed first
-if key:sub(1, 4) == "KEY_" then
-return self:_redeem(key)
-end
-return false, "key is invalid."
-end
--- Returns valid (boolean), reason (string when invalid)
-function Platoboost:CheckKey(key)
-key = tostring(key or ""):match("^%s*(.-)%s*$")
-if key == "" then
-return false, "key is empty."
-end
-if self.service == nil or self.service == "" then
-return false, "Platoboost ServiceId is missing."
-end
-if self.useNonce and (type(self.secret) ~= "string" or self.secret == "") then
-return false, "Platoboost Secret is missing."
-end
-if self.requestSending then
-return false, "a request is already being sent, please slow down."
-end
-self.requestSending = true
-local ok, valid, reason = pcall(self._verify, self, key)
-self.requestSending = false
-if not ok then
-return false, tostring(valid)
-end
-return valid == true, reason
-end
-function Platoboost:Validator()
-local instance = self
-return setmetatable({
-__isPlatoboost = true,
-__instance = instance,
-}, {
-__call = function(_, key)
-return instance:CheckKey(key)
-end,
-})
-end
-return Platoboost
-end
-__modules["variables"] = function()
-return {
--- Window Config
-Title = "KOD",
-Description = "Key System",
-Logo = "rbxassetid://135012855003966", -- rbxassetid
-Theme = "Carmim",
-Folder = "KOD-HUB",
--- Buttons Config
-getkey = true,
--- Intro Config
-Intro = "true", -- "false": fade-in on open, fade-out on close
-startintro_size = 80, -- initial square size
-squareintro_time = 1.2,
-squarecontorn = "true", -- "false": removes the outline around the intro square
--- Themes Config
-Changelogocolor = true,
-Changeiconscolor = true,
-ChangeTheme = true, -- false: hides the moon (theme switch) icon
--- Section Config
-discord_link = "",
-website_link = "",
--- Cards ("true" / "false")
-Discord = "true",
-Website = "false",
-Informations = "true",
--- Notification style
-NotifStyle = "1",
--- Games
-SupportedGames = {},
--- Script Execution
-Callback = function(key)
--- your script here
-end,
-}
-end
-local KeySystem = {}
-function KeySystem.new(options)
-return import("components/window/ui").new(options)
-end
--- Works as KeySystem:SetGetkeyTitle("...") or KeySystem.SetGetkeyTitle("...")
-local function firstArg(a, b)
-if a == KeySystem then
-return b
-end
-return a
-end
-function KeySystem.SetGetkeyTitle(a, b)
-import("components/window/ui").SetGetkeyTitle(firstArg(a, b))
-return KeySystem
-end
-function KeySystem.SetGetkeyIcon(a, b)
-import("components/window/ui").SetGetkeyIcon(firstArg(a, b))
-return KeySystem
-end
--- Works as KeySystem:SetNotifStyle("3") / KeySystem:NotifStyle("3")
-function KeySystem.SetNotifStyle(a, b)
-import("components/window/ui").SetNotifStyle(firstArg(a, b))
-return KeySystem
-end
-KeySystem.NotifStyle = KeySystem.SetNotifStyle
--- Works as KeySystem:GetMethod({...}) / KeySystem.GetMethod({...}), same as the
--- other Set* helpers above: usable standalone, before KeySystem.new(...) exists.
-function KeySystem.GetMethod(a, b)
-return import("components/window/ui").GetMethod(firstArg(a, b))
-end
--- Works as KeySystem:SetUIFont("...") / KeySystem.SetUIFont("...")
-function KeySystem.SetUIFont(a, b)
-import("components/window/ui").SetUIFont(firstArg(a, b))
-return KeySystem
-end
--- Works as KeySystem:SetTitleFont("...") / KeySystem.SetTitleFont("...")
-function KeySystem.SetTitleFont(a, b)
-import("components/window/ui").SetTitleFont(firstArg(a, b))
-return KeySystem
-end
-KeySystem.Jnkie = import("utilities/jnkie")
-return KeySystem
+FONT = "rbxassetid:
