@@ -1,2239 +1,2303 @@
 local a=Color3 .fromRGB
-local b={}
+local b=UDim2 .new
 local c={}
-local function d(e)
-local f=c[e]
-if f~=nil then
-return f
+local d={}
+local function e(f)
+local g=d[f]
+if g~=nil then
+return g
 end
-local g=b[e]
-if not g then
-error("module not found: "..tostring(e))
+local h=c[f]
+if not h then
+error("module not found: "..tostring(f))
 end
-local h=g()
-c[e]=h
-return h
+local i=h()
+d[f]=i
+return i
 end
-b["components/window/notification"]=function()
-local e=game:GetService("Lighting")
-local f={}
-local g={stripe="1",pill="2",island="3",ring="4",solid="5"}
-function f.new(h)
-local i=h.C
-local j,k,l,m=h.make,h.frame,h.text,h.round
-local n,o,p=h.tween,h.prep,h.fade
-local q,r,s=h.root,h.cfg,h.images
-local t,u=h.FONT,h.FONT_BOLD
-local v=h.markBoldFont
-local w=r.NOTIF_W
-local x=r.NOTIF_TRANSPARENCY
-local y=r.NOTIF_COLOR
-local z=r.NOTIF_BLUR
-local A=260
-local B=28
-local C=4
-local D=a(255,255,255)
-local E=a(11,11,11)
-local F={key={s.KEY,18},submit={s.SUBMIT,18},link={s.LINK,18},discord={s.DISCORD,18},close={s.CLOSE_ICON,14},moon={s.MOON_ICON,14}}
-local function G(H)
-if H=="success"then
-return i.success
-elseif H=="warn"then
-return i.warn
-elseif H=="error"then
-return i.error
-end
-return i.accent
-end
+c["components/window/notification"]=function()
+local f=game:GetService("Lighting")
+local g={}
+local h={stripe="1",pill="2",island="3",ring="4",solid="5"}
+function g.new(i)
+local j=i.C
+local k,l,m,n=i.make,i.frame,i.text,i.round
+local o,p,q=i.tween,i.prep,i.fade
+local r,s,t=i.root,i.cfg,i.images
+local u,v=i.FONT,i.FONT_BOLD
+local w=i.markBoldFont
+local x=s.NOTIF_W
+local y=s.NOTIF_TRANSPARENCY
+local z=s.NOTIF_COLOR
+local A=s.NOTIF_BLUR
+local B=260
+local C=28
+local D=4
+local E=a(255,255,255)
+local F=a(11,11,11)
+local G={key={t.KEY,18},submit={t.SUBMIT,18},link={t.LINK,18},discord={t.DISCORD,18},close={t.CLOSE_ICON,14},moon={t.MOON_ICON,14}}
 local function H(I)
-local J=0.299*I.R+0.587*I.G+0.114*I.B
-return J>0.55 and E or D
+if I=="success"then
+return j.success
+elseif I=="warn"then
+return j.warn
+elseif I=="error"then
+return j.error
 end
-local function I()
-return y=="bg"and i.card or i.btn2
+return j.accent
 end
-local J=j("Frame",{AnchorPoint=Vector2 .new(1,1),Position=UDim2 .new(1,-16,1,-8),Size=UDim2 .new(0,w,1,-16),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=20},q)
-j("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Bottom,HorizontalAlignment=Enum.HorizontalAlignment.Right},J)
-local K=j("Frame",{AnchorPoint=Vector2 .new(0.5,0),Position=UDim2 .new(0.5,0,0,12),Size=UDim2 .new(0,A,1,-24),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=20},q)
-j("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Top,HorizontalAlignment=Enum.HorizontalAlignment.Center},K)
-local L=0
-local M={}
-local N={effect=nil,users=0}
-function N.to(O,P)
-if z<=0 then
+local function I(J)
+local K=0.299*J.R+0.587*J.G+0.114*J.B
+return K>0.55 and F or E
+end
+local function J()
+return z=="bg"and j.card or j.btn2
+end
+local K=k("Frame",{AnchorPoint=Vector2 .new(1,1),Position=b(1,-16,1,-8),Size=b(0,x,1,-16),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=20},r)
+k("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Bottom,HorizontalAlignment=Enum.HorizontalAlignment.Right},K)
+local L=k("Frame",{AnchorPoint=Vector2 .new(0.5,0),Position=b(0.5,0,0,12),Size=b(0,B,1,-24),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=20},r)
+k("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Top,HorizontalAlignment=Enum.HorizontalAlignment.Center},L)
+local M=0
+local N={}
+local O={effect=nil,users=0}
+function O.to(P,Q)
+if A<=0 then
 return
 end
-if not N.effect then
-local Q,R=pcall(function()
-local Q=Instance.new("BlurEffect")
-Q.Name="AirflowBlur"
-Q.Size=0
-Q.Parent=e
-return Q
+if not O.effect then
+local R,S=pcall(function()
+local R=Instance.new("BlurEffect")
+R.Name="AirflowBlur"
+R.Size=0
+R.Parent=f
+return R
 end)
-if not Q then
+if not R then
 return
 end
-N.effect=R
+O.effect=S
 end
-n(N.effect,P,{Size=O})
+o(O.effect,Q,{Size=P})
 end
-function N.acquire()
-N.users+=1
-N.to(z,0.35)
+function O.acquire()
+O.users+=1
+O.to(A,0.35)
 end
-function N.release()
-N.users=math.max(N.users-1,0)
-if N.users==0 and N.effect then
-N.to(0,0.5)
+function O.release()
+O.users=math.max(O.users-1,0)
+if O.users==0 and O.effect then
+O.to(0,0.5)
 end
 end
-q.Destroying:Connect(function()
-if N.effect then
-N.effect:Destroy()
-N.effect=nil
+r.Destroying:Connect(function()
+if O.effect then
+O.effect:Destroy()
+O.effect=nil
 end
 end)
-local function O(P,Q,R)
-return j("Frame",{LayoutOrder=L,Size=UDim2 .new(0,Q,0,R+8),BackgroundTransparency=1,BorderSizePixel=0},P)
+local function P(Q,R,S)
+return k("Frame",{LayoutOrder=M,Size=b(0,R,0,S+8),BackgroundTransparency=1,BorderSizePixel=0},Q)
 end
-local function P(Q,R,S,T)
-R.BorderSizePixel=0
-R.AutoButtonColor=false
-R.ClipsDescendants=true
-R.Text=""
-local U=j("TextButton",R,Q)
-m(U,S,T)
-local V=U:FindFirstChildOfClass("UIStroke")
-if V then
-V.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-V.Transparency=0.35
+local function Q(R,S,T,U)
+S.BorderSizePixel=0
+S.AutoButtonColor=false
+S.ClipsDescendants=true
+S.Text=""
+local V=k("TextButton",S,R)
+n(V,T,U)
+local W=V:FindFirstChildOfClass("UIStroke")
+if W then
+W.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+W.Transparency=0.35
 end
-return U
+return V
 end
-local function Q(R,S,T,U,V,W,X,Y,Z)
-local aa=l(R,S,T,U,V,W,X,Y)
-if Z then
-v(aa)
+local function R(S,T,U,V,W,X,Y,Z,aa)
+local ab=m(S,T,U,V,W,X,Y,Z)
+if aa then
+w(ab)
 end
-aa.TextTruncate=Enum.TextTruncate.AtEnd
-return aa
+ab.TextTruncate=Enum.TextTruncate.AtEnd
+return ab
 end
-local function R(S,T,U,V)
-return j("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,V,0,V),BackgroundTransparency=1,Image=T[1],ImageColor3=U},S)
+local function S(T,U,V,W)
+return k("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,W,0,W),BackgroundTransparency=1,Image=U[1],ImageColor3=V},T)
 end
-local function S(T,U,V)
-local W,X=w,62
-local Y=O(J,W,X)
-local Z=P(Y,{Position=UDim2 .new(0,40,0,0),Size=UDim2 .new(0,W,0,X),BackgroundColor3=i[y],BackgroundTransparency=x},10,i.stroke)
-m(k(Z,8,10,3,X-20,V,0),2)
-Q(Z,T,22,11,W-36,18,13,i.text,true)
-Q(Z,U,22,30,W-36,16,12,i.muted)
-local aa=W-44
-m(k(Z,22,X-9,aa,2,V,0.8),1)
-local ab=k(Z,22,X-9,aa,2,V,0)
-m(ab,1)
-return{wrapper=Y,toast=Z,startPos=UDim2 .new(0,40,0,0),restPos=UDim2 .new(0,0,0,0),baseColor=i[y],hoverColor=I(),progress=function(ac)
-n(ab,0.06,{Size=UDim2 .new(0,math.floor(aa*ac),0,2)},Enum.EasingStyle.Linear)
+local function T(U,V,W)
+local X,Y=x,62
+local Z=P(K,X,Y)
+local aa=Q(Z,{Position=b(0,40,0,0),Size=b(0,X,0,Y),BackgroundColor3=j[z],BackgroundTransparency=y},10,j.stroke)
+n(l(aa,8,10,3,Y-20,W,0),2)
+R(aa,U,22,11,X-36,18,13,j.text,true)
+R(aa,V,22,30,X-36,16,12,j.muted)
+local ab=X-44
+n(l(aa,22,Y-9,ab,2,W,0.8),1)
+local ac=l(aa,22,Y-9,ab,2,W,0)
+n(ac,1)
+return{wrapper=Z,toast=aa,startPos=b(0,40,0,0),restPos=b(0,0,0,0),baseColor=j[z],hoverColor=J(),progress=function(ad)
+o(ac,0.06,{Size=b(0,math.floor(ab*ad),0,2)},Enum.EasingStyle.Linear)
 end}
 end
-local function T(U)
-return(U:gsub("&","&amp;"):gsub("<","&lt;"):gsub(">","&gt;"))
-end
-local function U(V,W,X,Y)
-local Z=36
-local aa=j("Frame",{LayoutOrder=L,Size=UDim2 .new(0,w,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,BorderSizePixel=0},J)
-j("UIPadding",{PaddingBottom=UDim.new(0,8)},aa)
-local ab=P(aa,{AnchorPoint=Vector2 .new(1,0),Position=UDim2 .new(1,40,0,0),Size=UDim2 .new(0,0,0,0),AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=i[y],BackgroundTransparency=x},Z/2,i.stroke)
-j("UISizeConstraint",{MinSize=Vector2 .new(0,Z)},ab)
-j("UIPadding",{PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,14),PaddingTop=UDim.new(0,6),PaddingBottom=UDim.new(0,6)},ab)
-j("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,8)},ab)
-local ac=j("Frame",{LayoutOrder=1,Size=UDim2 .new(0,24,0,24),BackgroundColor3=X,BorderSizePixel=0},ab)
-j("UICorner",{CornerRadius=UDim.new(1,0)},ac)
-R(ac,Y,H(X),math.min(Y[2],14))
-local ad="<b>"..T(V).."</b>"
-if W~=""then
-ad=ad..'  <font color="#'..i.muted:ToHex()..'">'..T(W).."</font>"
-end
-local ae=j("TextLabel",{LayoutOrder=2,Size=UDim2 .new(0,0,0,0),AutomaticSize=Enum.AutomaticSize.XY,BackgroundTransparency=1,BorderSizePixel=0,RichText=true,TextWrapped=true,Text=ad,TextSize=13,TextColor3=i.text,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=t},ab)
-j("UISizeConstraint",{MaxSize=Vector2 .new(w-52,math.huge)},ae)
-return{wrapper=aa,toast=ab,startPos=UDim2 .new(1,40,0,0),restPos=UDim2 .new(1,0,0,0),baseColor=i[y],hoverColor=I()}
+local function U(V)
+return(V:gsub("&","&amp;"):gsub("<","&lt;"):gsub(">","&gt;"))
 end
 local function V(W,X,Y,Z)
-local aa,ab=A,52
-local ac=a(42,42,48)
-local ad=O(K,aa,ab)
-local ae=P(ad,{AnchorPoint=Vector2 .new(0.5,0),Position=UDim2 .new(0.5,0,0,-70),Size=UDim2 .new(0,ab,0,ab),BackgroundColor3=a(0,0,0),BackgroundTransparency=0.06},ab/2,ac)
-local af=k(ae,10,10,32,32,Y,0)
-j("UICorner",{CornerRadius=UDim.new(1,0)},af)
-R(af,Z,H(Y),Z[2])
-Q(ae,W,54,9,aa-70,16,13,a(244,244,245),true)
-Q(ae,X,54,27,aa-70,14,12,a(154,154,162))
-return{wrapper=ad,toast=ae,baseColor=a(0,0,0),hoverColor=a(22,22,26),enter=function(ag)
-p(ag,1,0.25)
-n(ae,0.4,{Position=UDim2 .new(0.5,0,0,0)},Enum.EasingStyle.Quint)
-task.delay(0.12,function()
-n(ae,0.5,{Size=UDim2 .new(0,aa,0,ab)},Enum.EasingStyle.Quint)
-end)
-end,leave=function(ag)
-p(ag,0,0.25)
-n(ae,0.3,{Size=UDim2 .new(0,ab,0,ab)},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
-task.delay(0.15,function()
-n(ae,0.3,{Position=UDim2 .new(0.5,0,0,-70)},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
-end)
-end}
+local aa=36
+local ab=k("Frame",{LayoutOrder=M,Size=b(0,x,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,BorderSizePixel=0},K)
+k("UIPadding",{PaddingBottom=UDim.new(0,8)},ab)
+local ac=Q(ab,{AnchorPoint=Vector2 .new(1,0),Position=b(1,40,0,0),Size=b(0,0,0,0),AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=j[z],BackgroundTransparency=y},aa/2,j.stroke)
+k("UISizeConstraint",{MinSize=Vector2 .new(0,aa)},ac)
+k("UIPadding",{PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,14),PaddingTop=UDim.new(0,6),PaddingBottom=UDim.new(0,6)},ac)
+k("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,8)},ac)
+local ad=k("Frame",{LayoutOrder=1,Size=b(0,24,0,24),BackgroundColor3=Y,BorderSizePixel=0},ac)
+k("UICorner",{CornerRadius=UDim.new(1,0)},ad)
+S(ad,Z,I(Y),math.min(Z[2],14))
+local ae="<b>"..U(W).."</b>"
+if X~=""then
+ae=ae..'  <font color="#'..j.muted:ToHex()..'">'..U(X).."</font>"
+end
+local af=k("TextLabel",{LayoutOrder=2,Size=b(0,0,0,0),AutomaticSize=Enum.AutomaticSize.XY,BackgroundTransparency=1,BorderSizePixel=0,RichText=true,TextWrapped=true,Text=ae,TextSize=13,TextColor3=j.text,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=u},ac)
+k("UISizeConstraint",{MaxSize=Vector2 .new(x-52,math.huge)},af)
+return{wrapper=ab,toast=ac,startPos=b(1,40,0,0),restPos=b(1,0,0,0),baseColor=j[z],hoverColor=J()}
 end
 local function W(X,Y,Z,aa)
-local ab,ac=w,60
-local ad=O(J,ab,ac)
-local ae=P(ad,{Position=UDim2 .new(0,40,0,0),Size=UDim2 .new(0,ab,0,ac),BackgroundColor3=i[y],BackgroundTransparency=x},10,i.stroke)
-local af=k(ae,10,10,40,40)
-local ag={}
-for ah=0,B-1 do
-local ai=(ah/B)*math.pi*2-math.pi/2
-local aj=j("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5+math.cos(ai)*0.425,0,0.5+math.sin(ai)*0.425,0),Size=UDim2 .new(0,3,0,3),BackgroundColor3=Z,BorderSizePixel=0},af)
-j("UICorner",{CornerRadius=UDim.new(1,0)},aj)
-ag[#ag+1]=aj
-end
-R(af,aa,h.tintIcons and Z or D,math.min(aa[2],18))
-Q(ae,X,62,11,ab-76,18,13,i.text,true)
-Q(ae,Y,62,31,ab-76,16,12,i.muted)
-local ah=B
-return{wrapper=ad,toast=ae,startPos=UDim2 .new(0,40,0,0),restPos=UDim2 .new(0,0,0,0),baseColor=i[y],hoverColor=I(),progress=function(ai)
-local aj=math.ceil(ai*B)
-if aj>=ah then
-return
-end
-for ak=aj+1,ah do
-n(ag[ak],0.15,{BackgroundTransparency=0.82})
-end
-ah=aj
+local ab,ac=B,52
+local ad=a(42,42,48)
+local ae=P(L,ab,ac)
+local af=Q(ae,{AnchorPoint=Vector2 .new(0.5,0),Position=b(0.5,0,0,-70),Size=b(0,ac,0,ac),BackgroundColor3=a(0,0,0),BackgroundTransparency=0.06},ac/2,ad)
+local ag=l(af,10,10,32,32,Z,0)
+k("UICorner",{CornerRadius=UDim.new(1,0)},ag)
+S(ag,aa,I(Z),aa[2])
+R(af,X,54,9,ab-70,16,13,a(244,244,245),true)
+R(af,Y,54,27,ab-70,14,12,a(154,154,162))
+return{wrapper=ae,toast=af,baseColor=a(0,0,0),hoverColor=a(22,22,26),enter=function(ah)
+q(ah,1,0.25)
+o(af,0.4,{Position=b(0.5,0,0,0)},Enum.EasingStyle.Quint)
+task.delay(0.12,function()
+o(af,0.5,{Size=b(0,ab,0,ac)},Enum.EasingStyle.Quint)
+end)
+end,leave=function(ah)
+q(ah,0,0.25)
+o(af,0.3,{Size=b(0,ac,0,ac)},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
+task.delay(0.15,function()
+o(af,0.3,{Position=b(0.5,0,0,-70)},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
+end)
 end}
 end
 local function X(Y,Z,aa,ab)
-local ac,ad=w,58
-local ae=H(aa)
-local af=O(J,ac,ad)
-local ag=P(af,{Position=UDim2 .new(0,40,0,0),Size=UDim2 .new(0,ac,0,ad),BackgroundColor3=aa,BackgroundTransparency=0.04},10,nil)
-local ah=k(ag,14,(ad-22)/2,22,22)
-R(ah,ab,ae,math.min(ab[2]+4,22))
-Q(ag,Y,48,10,ac-62,18,13,ae,true)
-Q(ag,Z,48,30,ac-62,16,12,ae:Lerp(aa,0.35))
-return{wrapper=af,toast=ag,startPos=UDim2 .new(0,40,0,0),restPos=UDim2 .new(0,0,0,0),baseColor=aa,hoverColor=aa:Lerp(D,0.12)}
+local ac,ad=x,60
+local ae=P(K,ac,ad)
+local af=Q(ae,{Position=b(0,40,0,0),Size=b(0,ac,0,ad),BackgroundColor3=j[z],BackgroundTransparency=y},10,j.stroke)
+local ag=l(af,10,10,40,40)
+local ah={}
+for ai=0,C-1 do
+local aj=(ai/C)*math.pi*2-math.pi/2
+local ak=k("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5+math.cos(aj)*0.425,0,0.5+math.sin(aj)*0.425,0),Size=b(0,3,0,3),BackgroundColor3=aa,BorderSizePixel=0},ag)
+k("UICorner",{CornerRadius=UDim.new(1,0)},ak)
+ah[#ah+1]=ak
 end
-local Y={["1"]=S,["2"]=U,["3"]=V,["4"]=W,["5"]=X}
-local function Z()
-local aa=h.getStyle and h.getStyle()or"1"
-local ab=(tostring(aa):lower():gsub("%s+",""))
-ab=g[ab]or ab
-return Y[ab]and ab or"1"
-end
-local function aa()
-return Y[Z()]
-end
-local function ab(ac,ad,ae,af,ag)
-ae=ae or"info"
-ag=ag or 3.5
-ac=tostring(ac or"")
-ad=tostring(ad or"")
-local ah=G(ae)
-local ai=F[af]or(ae=="error"and F.close or F.key)
-L+=1
-N.acquire()
-local aj=aa()(ac,ad,ah,ai)
-local ak,al=aj.wrapper,aj.toast
-local am=o(al)
-p(am,0)
-local an={}
-local ao=false
-function an.dismiss()
-if ao then
+S(ag,ab,i.tintIcons and aa or E,math.min(ab[2],18))
+R(af,Y,62,11,ac-76,18,13,j.text,true)
+R(af,Z,62,31,ac-76,16,12,j.muted)
+local ai=C
+return{wrapper=ae,toast=af,startPos=b(0,40,0,0),restPos=b(0,0,0,0),baseColor=j[z],hoverColor=J(),progress=function(aj)
+local ak=math.ceil(aj*C)
+if ak>=ai then
 return
 end
-ao=true
-N.release()
-local ap=table.find(M,an)
+for al=ak+1,ai do
+o(ah[al],0.15,{BackgroundTransparency=0.82})
+end
+ai=ak
+end}
+end
+local function Y(Z,aa,ab,ac)
+local ad,ae=x,58
+local af=I(ab)
+local ag=P(K,ad,ae)
+local ah=Q(ag,{Position=b(0,40,0,0),Size=b(0,ad,0,ae),BackgroundColor3=ab,BackgroundTransparency=0.04},10,nil)
+local ai=l(ah,14,(ae-22)/2,22,22)
+S(ai,ac,af,math.min(ac[2]+4,22))
+R(ah,Z,48,10,ad-62,18,13,af,true)
+R(ah,aa,48,30,ad-62,16,12,af:Lerp(ab,0.35))
+return{wrapper=ag,toast=ah,startPos=b(0,40,0,0),restPos=b(0,0,0,0),baseColor=ab,hoverColor=ab:Lerp(E,0.12)}
+end
+local Z={["1"]=T,["2"]=V,["3"]=W,["4"]=X,["5"]=Y}
+local function aa()
+local ab=i.getStyle and i.getStyle()or"1"
+local ac=(tostring(ab):lower():gsub("%s+",""))
+ac=h[ac]or ac
+return Z[ac]and ac or"1"
+end
+local function ab()
+return Z[aa()]
+end
+local function ac(ad,ae,af,ag,ah)
+af=af or"info"
+ah=ah or 3.5
+ad=tostring(ad or"")
+ae=tostring(ae or"")
+local ai=H(af)
+local aj=G[ag]or(af=="error"and G.close or G.key)
+M+=1
+O.acquire()
+local ak=ab()(ad,ae,ai,aj)
+local al,am=ak.wrapper,ak.toast
+local an=p(am)
+q(an,0)
+local ao={}
+local ap=false
+function ao.dismiss()
 if ap then
-table.remove(M,ap)
-end
-if aj.leave then
-aj.leave(am)
-else
-p(am,0,0.25)
-n(al,0.3,{Position=aj.startPos},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
-end
-task.delay(0.28,function()
-local aq=ak.Size
-local ar=ak.AbsoluteSize.Y
-ak.AutomaticSize=Enum.AutomaticSize.None
-ak.Size=UDim2 .new(aq.X.Scale,aq.X.Offset,0,ar)
-n(ak,0.2,{Size=UDim2 .new(aq.X.Scale,aq.X.Offset,0,0)})
-task.delay(0.22,function()
-ak:Destroy()
-end)
-end)
-end
-al.MouseButton1Click:Connect(an.dismiss)
-if aj.enter then
-aj.enter(am)
-else
-p(am,1,0.3)
-n(al,0.45,{Position=aj.restPos},Enum.EasingStyle.Quint)
-end
-local ap,aq=false,0
-al.MouseEnter:Connect(function()
-if ao then
 return
 end
 ap=true
-aq=os.clock()
-n(al,0.15,{BackgroundColor3=aj.hoverColor})
+O.release()
+local aq=table.find(N,ao)
+if aq then
+table.remove(N,aq)
+end
+if ak.leave then
+ak.leave(an)
+else
+q(an,0,0.25)
+o(am,0.3,{Position=ak.startPos},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
+end
+task.delay(0.28,function()
+local ar=al.Size
+local as=al.AbsoluteSize.Y
+al.AutomaticSize=Enum.AutomaticSize.None
+al.Size=b(ar.X.Scale,ar.X.Offset,0,as)
+o(al,0.2,{Size=b(ar.X.Scale,ar.X.Offset,0,0)})
+task.delay(0.22,function()
+al:Destroy()
 end)
-al.MouseLeave:Connect(function()
-if ao then
+end)
+end
+am.MouseButton1Click:Connect(ao.dismiss)
+if ak.enter then
+ak.enter(an)
+else
+q(an,1,0.3)
+o(am,0.45,{Position=ak.restPos},Enum.EasingStyle.Quint)
+end
+local aq,ar=false,0
+am.MouseEnter:Connect(function()
+if ap then
 return
 end
-ap=false
-n(al,0.15,{BackgroundColor3=aj.baseColor})
+aq=true
+ar=os.clock()
+o(am,0.15,{BackgroundColor3=ak.hoverColor})
+end)
+am.MouseLeave:Connect(function()
+if ap then
+return
+end
+aq=false
+o(am,0.15,{BackgroundColor3=ak.baseColor})
 end)
 task.spawn(function()
-local ar=ag
-local as=os.clock()
-local at=as
-while not ao do
+local as=ah
+local at=os.clock()
+local au=at
+while not ap do
 task.wait(0.05)
-local au=os.clock()
-if not(ap and au-aq<8)then
-ar-=au-at
+local av=os.clock()
+if not(aq and av-ar<8)then
+as-=av-au
 end
-at=au
-if aj.progress and au-as>0.35 then
-aj.progress(math.clamp(ar/ag,0,1))
+au=av
+if ak.progress and av-at>0.35 then
+ak.progress(math.clamp(as/ah,0,1))
 end
-if ar<=0 then
-an.dismiss()
+if as<=0 then
+ao.dismiss()
 break
 end
 end
 end)
-table.insert(M,an)
-while#M>C do
-M[1].dismiss()
+table.insert(N,ao)
+while#N>D do
+N[1].dismiss()
 end
-return an
+return ao
 end
-local function ac()
-for ad=#M,1,-1 do
-M[ad].dismiss()
+local function ad()
+for ae=#N,1,-1 do
+N[ae].dismiss()
 end
 end
-return{notify=ab,dismissAll=ac,styleKey=Z,blur=N}
+return{notify=ac,dismissAll=ad,styleKey=aa,blur=O}
 end
-return f
+return g
 end
-b["components/window/ui"]=function()
-local e=game:GetService("TweenService")
-local f=game:GetService("Players")
-local g=game:GetService("HttpService")
-local h=game:GetService("MarketplaceService")
-local i=f.LocalPlayer
-local j=d("images/images")
-local k=d("components/window/notification")
-local l=d("variables")
-local m=d("utilities/jnkie")
-local n=d("utilities/platoboost")
-local o=d("utilities/panda")
-local p=d("components/fx/themes")
-local q=d("components/fx/effects")
-local r=Font.new(j.FONT,Enum.FontWeight.Regular,Enum.FontStyle.Normal)
-local s=Font.new(j.FONT,Enum.FontWeight.Bold,Enum.FontStyle.Normal)
-local t=j.GLOW
-local u=j.CLOSE_ICON
-local v=j.MOON_ICON
-local w,x=460,260
-local y,z=300,70
-local A=0.28
-local B="bg"
-local C=6
-local D=1
-local E=0.15
-local F=a(255,255,255)
-local G={tintIcons=true,tintLogo=true}
-local function H(I,J)
-if I==nil then
-return J
-end
-if type(I)=="string"then
-return I:lower()=="true"
-end
-return I==true
-end
-local function I(J)
-if J==nil or J==""then
-return nil
-end
-local K=tostring(J)
-if K:match("^%d+$")then
-return"rbxassetid://"..K
-end
+c["components/window/ui"]=function()
+local f=game:GetService("TweenService")
+local g=game:GetService("Players")
+local h=game:GetService("HttpService")
+local i=game:GetService("MarketplaceService")
+local j=g.LocalPlayer
+local k=e("images/images")
+local l=e("components/window/notification")
+local m=e("variables")
+local n=e("utilities/jnkie")
+local o=e("utilities/platoboost")
+local p=e("utilities/panda")
+local q=e("components/fx/themes")
+local r=e("components/fx/effects")
+local s=Font.new(k.FONT,Enum.FontWeight.Regular,Enum.FontStyle.Normal)
+local t=Font.new(k.FONT,Enum.FontWeight.Bold,Enum.FontStyle.Normal)
+local u=k.GLOW
+local v=k.CLOSE_ICON
+local w=k.MOON_ICON
+local x,y=460,260
+local z,A=300,70
+local B=0.28
+local C="bg"
+local D=6
+local E=1
+local F=0.15
+local G=a(255,255,255)
+local H={tintIcons=true,tintLogo=true}
+local function I(J,K)
+if J==nil then
 return K
 end
+if type(J)=="string"then
+return J:lower()=="true"
+end
+return J==true
+end
 local function J(K)
-return G.tintIcons and K or F
+if K==nil or K==""then
+return nil
+end
+local L=tostring(K)
+if L:match("^%d+$")then
+return"rbxassetid://"..L
+end
+return L
 end
 local function K(L)
-return G.tintLogo and L or F
+return H.tintIcons and L or G
 end
-local L={"Carmim","Plant","Plant-Dark","Dark","Light","Violet","Midnight","Amber","Indigo","Amethyst"}
-local M={Amethyst={bg=a(20,16,20),input=a(24,19,24),card=a(28,22,28),stroke=a(40,32,41),btn2=a(42,36,43),btn2Hover=a(54,47,55),text=a(233,229,234),muted=a(125,115,126),accent=a(235,199,246),warn=a(240,176,108),success=a(120,210,140),error=a(240,120,120),submitBg=a(235,199,246),submitText=a(24,18,26),glowBase=a(226,218,230),glowFrom=a(255,255,255),glowTo=a(235,199,246),confetti={a(235,199,246),a(120,210,140),a(255,255,255),a(240,176,108),a(150,190,255)}},Carmim={bg=a(10,10,10),input=a(16,14,14),card=a(20,17,17),stroke=a(38,32,32),btn2=a(32,28,28),btn2Hover=a(46,40,40),text=a(240,236,236),muted=a(130,122,122),accent=a(230,45,55),warn=a(240,176,108),success=a(120,210,140),error=a(240,120,120),submitBg=a(139,17,27),submitText=a(255,255,255),glowBase=a(255,120,120),glowFrom=a(255,90,90),glowTo=a(200,20,35),confetti={a(230,45,55),a(255,120,120),a(255,255,255),a(240,176,108),a(150,20,30)}},Plant={bg=a(28,94,56),input=a(23,78,46),card=a(34,108,65),stroke=a(58,140,92),btn2=a(44,122,74),btn2Hover=a(56,140,88),text=a(255,255,255),muted=a(188,226,202),accent=a(255,255,255),warn=a(255,214,140),success=a(200,255,210),error=a(255,150,150),submitBg=a(96,205,122),submitText=a(14,66,36),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(235,255,240),confetti={a(255,255,255),a(150,235,170),a(96,205,122),a(255,214,140),a(210,255,220)}},["Plant-Dark"]={bg=a(10,10,10),input=a(14,16,14),card=a(18,22,19),stroke=a(34,42,36),btn2=a(28,34,29),btn2Hover=a(40,48,42),text=a(238,242,238),muted=a(122,132,124),accent=a(70,214,110),warn=a(240,176,108),success=a(120,220,150),error=a(240,120,120),submitBg=a(22,101,52),submitText=a(255,255,255),glowBase=a(110,255,150),glowFrom=a(90,240,130),glowTo=a(30,170,70),confetti={a(70,214,110),a(150,245,175),a(255,255,255),a(240,176,108),a(22,101,52)}},Dark={bg=a(10,10,10),input=a(18,18,18),card=a(23,23,23),stroke=a(46,46,46),btn2=a(34,34,34),btn2Hover=a(48,48,48),text=a(255,255,255),muted=a(150,150,150),accent=a(255,255,255),warn=a(240,176,108),success=a(120,210,140),error=a(240,120,120),submitBg=a(66,66,66),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(210,210,210),confetti={a(255,255,255),a(200,200,200),a(140,140,140),a(240,176,108),a(120,210,140)}},Light={bg=a(255,255,255),input=a(240,240,240),card=a(245,245,245),stroke=a(216,216,216),btn2=a(232,232,232),btn2Hover=a(218,218,218),text=a(10,10,10),muted=a(110,110,110),accent=a(10,10,10),warn=a(196,116,24),success=a(28,150,72),error=a(210,58,58),submitBg=a(20,20,20),submitText=a(255,255,255),glowBase=a(30,30,30),glowFrom=a(60,60,60),glowTo=a(0,0,0),confetti={a(10,10,10),a(90,90,90),a(160,160,160),a(230,150,50),a(50,170,100)}},Violet={bg=a(94,64,162),input=a(78,52,140),card=a(108,78,180),stroke=a(136,108,204),btn2=a(120,90,192),btn2Hover=a(136,106,208),text=a(255,255,255),muted=a(214,202,242),accent=a(255,255,255),warn=a(255,214,140),success=a(200,255,210),error=a(255,160,170),submitBg=a(58,32,112),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(240,232,255),confetti={a(255,255,255),a(214,190,255),a(170,130,255),a(255,214,140),a(58,32,112)}},Midnight={bg=a(26,44,104),input=a(18,32,80),card=a(34,56,124),stroke=a(62,88,158),btn2=a(44,70,142),btn2Hover=a(58,86,164),text=a(255,255,255),muted=a(190,204,240),accent=a(255,255,255),warn=a(255,214,140),success=a(190,255,215),error=a(255,150,160),submitBg=a(52,92,196),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(226,236,255),confetti={a(255,255,255),a(170,200,255),a(100,150,255),a(255,214,140),a(52,92,196)}},Amber={bg=a(160,84,16),input=a(132,68,10),card=a(176,98,28),stroke=a(206,132,62),btn2=a(186,108,38),btn2Hover=a(200,122,52),text=a(255,255,255),muted=a(255,228,196),accent=a(255,255,255),warn=a(255,240,170),success=a(215,255,205),error=a(110,18,18),submitBg=a(110,50,6),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(255,240,220),confetti={a(255,255,255),a(255,220,160),a(255,180,90),a(255,240,170),a(110,50,6)}},Indigo={bg=a(20,14,58),input=a(15,10,46),card=a(28,20,76),stroke=a(50,40,112),btn2=a(38,29,96),btn2Hover=a(52,42,122),text=a(240,238,255),muted=a(150,142,204),accent=a(150,132,255),warn=a(240,190,120),success=a(120,220,160),error=a(255,120,140),submitBg=a(84,64,210),submitText=a(255,255,255),glowBase=a(160,140,255),glowFrom=a(140,120,255),glowTo=a(90,70,230),confetti={a(150,132,255),a(200,190,255),a(255,255,255),a(240,190,120),a(84,64,210)}}}
-for N,O in ipairs(p.order)do
-M[O]=p.themes[O]
-table.insert(L,O)
+local function L(M)
+return H.tintLogo and M or G
 end
-local N=1
-local O={}
-local function P(Q)
-for R,S in pairs(Q)do
-O[R]=S
+local M={"Carmim","Plant","Plant-Dark","Dark","Light","Violet","Midnight","Amber","Indigo","Amethyst"}
+local N={}
+for O,P in pairs(q.themes)do
+N[O]=P
+end
+for O,P in ipairs(q.order)do
+table.insert(M,P)
+end
+local O=1
+local P={}
+local function Q(R)
+for S,T in pairs(R)do
+P[S]=T
 end
 end
-local Q={BackgroundColor3=true,TextColor3=true,ImageColor3=true,Color=true,PlaceholderColor3=true}
-local R={}
+local R={BackgroundColor3=true,TextColor3=true,ImageColor3=true,Color=true,PlaceholderColor3=true}
 local S={}
 local T={}
-local U={ui=nil,title=nil}
-local function V(W)
-if W.title and U.title then
-local X=U.title
-if W.bold then
-return Font.new(X.Family,Enum.FontWeight.Bold,X.Style)
+local U={}
+local V={ui=nil,title=nil}
+local function W(X)
+if X.title and V.title then
+local Y=V.title
+if X.bold then
+return Font.new(Y.Family,Enum.FontWeight.Bold,Y.Style)
 end
-return X
+return Y
 end
-if U.ui then
-local X=U.ui
-if W.bold then
-return Font.new(X.Family,Enum.FontWeight.Bold,X.Style)
+if V.ui then
+local Y=V.ui
+if X.bold then
+return Font.new(Y.Family,Enum.FontWeight.Bold,Y.Style)
 end
-return X
+return Y
 end
-return W.bold and s or r
+return X.bold and t or s
 end
-local function W()
-for X,Y in ipairs(T)do
-if Y.inst.Parent then
-Y.inst.FontFace=V(Y)
-end
-end
-end
-local function X(Y)
-for Z,aa in ipairs(T)do
-if aa.inst==Y then
-aa.title=true
-Y.FontFace=V(aa)
-return
+local function X()
+for Y,Z in ipairs(U)do
+if Z.inst.Parent then
+Z.inst.FontFace=W(Z)
 end
 end
 end
 local function Y(Z)
-for aa,ab in ipairs(T)do
+for aa,ab in ipairs(U)do
 if ab.inst==Z then
-ab.bold=true
-Z.FontFace=V(ab)
+ab.title=true
+Z.FontFace=W(ab)
 return
 end
 end
 end
 local function Z(aa)
-if aa==nil then
+for ab,ac in ipairs(U)do
+if ac.inst==aa then
+ac.bold=true
+aa.FontFace=W(ac)
+return
+end
+end
+end
+local function aa(ab)
+if ab==nil then
 return nil
 end
-if typeof(aa)=="Font"then
-return aa
+if typeof(ab)=="Font"then
+return ab
 end
-if type(aa)=="table"then
-return Font.new(aa.Family or aa.family,aa.Weight or Enum.FontWeight.Regular,aa.Style or Enum.FontStyle.Normal)
+if type(ab)=="table"then
+return Font.new(ab.Family or ab.family,ab.Weight or Enum.FontWeight.Regular,ab.Style or Enum.FontStyle.Normal)
 end
-local ab=tostring(aa)
-local ac,ad=pcall(function()
-return Enum.Font[ab]
+local ac=tostring(ab)
+local ad,ae=pcall(function()
+return Enum.Font[ac]
 end)
-if ac and typeof(ad)=="EnumItem"then
-return Font.fromEnum(ad)
+if ad and typeof(ae)=="EnumItem"then
+return Font.fromEnum(ae)
 end
-local ae=ab
-if ae:match("^%d+$")then
-ae="rbxassetid://"..ae
+local af=ac
+if af:match("^%d+$")then
+af="rbxassetid://"..af
 end
-return Font.new(ae,Enum.FontWeight.Regular,Enum.FontStyle.Normal)
+return Font.new(af,Enum.FontWeight.Regular,Enum.FontStyle.Normal)
 end
-local function aa(ab,ac,ad)
-local ae=Instance.new(ab)
-for af,ag in pairs(ac)do
-if type(ag)=="string"and Q[af]then
-R[#R+1]={ae,af,ag}
-ae[af]=O[ag]
-elseif af=="FontFace"and(ag==r or ag==s)then
-T[#T+1]={inst=ae,bold=(ag==s),title=false}
-ae[af]=ag
+local function ab(ac,ad,ae)
+local af=Instance.new(ac)
+for ag,ah in pairs(ad)do
+if type(ah)=="string"and R[ag]then
+S[#S+1]={af,ag,ah}
+af[ag]=P[ah]
+elseif ag=="FontFace"and(ah==s or ah==t)then
+U[#U+1]={inst=af,bold=(ah==t),title=false}
+af[ag]=ah
 else
-ae[af]=ag
+af[ag]=ah
 end
 end
-ae.Parent=ad
-return ae
+af.Parent=ae
+return af
 end
-local function ab(ac,ad)
-for ae=#R,1,-1 do
-local af=R[ae]
-if af[1]==ac and af[2]==ad then
-table.remove(R,ae)
+local function ac(ad,ae)
+for af=#S,1,-1 do
+local ag=S[af]
+if ag[1]==ad and ag[2]==ae then
+table.remove(S,af)
 end
 end
 end
-local function ac(ad,ae,af)
-local ag=false
-for ah,ai in ipairs(R)do
-if ai[1]==ad and ai[2]==ae then
-ai[3]=af
-ag=true
+local function ad(ae,af,ag)
+local ah=false
+for ai,aj in ipairs(S)do
+if aj[1]==ae and aj[2]==af then
+aj[3]=ag
+ah=true
 break
 end
 end
-if not ag then
-R[#R+1]={ad,ae,af}
+if not ah then
+S[#S+1]={ae,af,ag}
 end
-ad[ae]=O[af]
+ae[af]=P[ag]
 end
-local function ad(ae,af,ag,ah,ai,aj,ak)
-return aa("Frame",{Position=UDim2 .new(0,af,0,ag),Size=UDim2 .new(0,ah,0,ai),BackgroundColor3=aj or O.bg,BackgroundTransparency=ak or 1,BorderSizePixel=0},ae)
+local function ae(af,ag,ah,ai,aj,ak,al)
+return ab("Frame",{Position=b(0,ag,0,ah),Size=b(0,ai,0,aj),BackgroundColor3=ak or P.bg,BackgroundTransparency=al or 1,BorderSizePixel=0},af)
 end
-local function ae(af,ag,ah,ai,aj,ak,al,am,an)
-return aa("TextLabel",{Position=UDim2 .new(0,ah,0,ai),Size=UDim2 .new(0,aj,0,ak),BackgroundTransparency=1,BorderSizePixel=0,Text=ag,TextSize=al,TextColor3=am,TextXAlignment=an or Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=r},af)
+local function af(ag,ah,ai,aj,ak,al,am,an,ao)
+return ab("TextLabel",{Position=b(0,ai,0,aj),Size=b(0,ak,0,al),BackgroundTransparency=1,BorderSizePixel=0,Text=ah,TextSize=am,TextColor3=an,TextXAlignment=ao or Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=s},ag)
 end
-local function af(ag,ah,ai)
-aa("UICorner",{CornerRadius=UDim.new(0,ah)},ag)
-if ai then
-aa("UIStroke",{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Contextual,Color=ai},ag)
+local function ag(ah,ai,aj)
+ab("UICorner",{CornerRadius=UDim.new(0,ai)},ah)
+if aj then
+ab("UIStroke",{Thickness=1,ApplyStrokeMode=ah:IsA("TextButton")and Enum.ApplyStrokeMode.Border or Enum.ApplyStrokeMode.Contextual,Color=aj},ah)
 end
 end
-local function ag(ah,ai,aj,ak,al)
-local am=ad(ah,ai,aj,16,16)
-aa("ImageLabel",{Name="iconglow",Size=UDim2 .new(2,0,2,0),Position=UDim2 .new(0.5,0,0.5,0),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,Image=t,ImageColor3=ak,ImageTransparency=0.9,ZIndex=0},am)
-aa("ImageLabel",{Name="iconimage",Size=UDim2 .new(1,0,1,0),BackgroundTransparency=1,Image=al,ImageColor3=J(ak)},am)
-return am
+local function ah(ai,aj,ak,al,am)
+local an=ae(ai,aj,ak,16,16)
+ab("ImageLabel",{Name="iconglow",Size=b(2,0,2,0),Position=b(0.5,0,0.5,0),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,Image=u,ImageColor3=al,ImageTransparency=0.9,ZIndex=0},an)
+ab("ImageLabel",{Name="iconimage",Size=b(1,0,1,0),BackgroundTransparency=1,Image=am,ImageColor3=K(al)},an)
+return an
 end
-local function ah(ai,aj,ak,al,am,an,ao)
-local ap=aa("ImageLabel",{Size=UDim2 .new(0,aj,0,ak),Position=UDim2 .new(0,al,0,am),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,Image=t,ImageColor3="glowBase",ImageTransparency=an,ScaleType=Enum.ScaleType.Stretch},ai)
-local aq=aa("UIGradient",{Rotation=ao,Color=ColorSequence.new(O.glowFrom,O.glowTo)},ap)
-S[#S+1]=aq
-return ap
+local function ai(aj,ak,al,am,an,ao,ap)
+local aq=ab("ImageLabel",{Size=b(0,ak,0,al),Position=b(0,am,0,an),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,Image=u,ImageColor3="glowBase",ImageTransparency=ao,ScaleType=Enum.ScaleType.Stretch},aj)
+local ar=ab("UIGradient",{Rotation=ap,Color=ColorSequence.new(P.glowFrom,P.glowTo)},aq)
+T[#T+1]=ar
+return aq
 end
-local function ai(aj,ak,al)
-return aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,ak,0,al),BackgroundTransparency=1,BorderSizePixel=0},aj)
-end
-local function aj(ak,al,am,an,ao)
-local ap=e:Create(ak,TweenInfo.new(al,an or Enum.EasingStyle.Quad,ao or Enum.EasingDirection.Out),am)
-ap:Play()
-return ap
+local function aj(ak,al,am)
+return ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,al,0,am),BackgroundTransparency=1,BorderSizePixel=0},ak)
 end
 local function ak(al,am,an,ao,ap)
-local aq=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,am,0,am),BackgroundTransparency=1,BorderSizePixel=0},al)
-aa("UICorner",{CornerRadius=UDim.new(1,0)},aq)
-local ar=aa("UIStroke",{Thickness=an,Color=ao,Transparency=ap},aq)
-return aq,ar
+local aq=f:Create(al,TweenInfo.new(am,ao or Enum.EasingStyle.Quad,ap or Enum.EasingDirection.Out),an)
+aq:Play()
+return aq
 end
-local function al(am)
-aa("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.35,0),NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})},am)
+local function al(am,an,ao,ap,aq)
+local ar=ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,an,0,an),BackgroundTransparency=1,BorderSizePixel=0},am)
+ab("UICorner",{CornerRadius=UDim.new(1,0)},ar)
+local as=ab("UIStroke",{Thickness=ao,Color=ap,Transparency=aq},ar)
+return ar,as
 end
 local function am(an)
-local ao={}
-local function ap(aq)
-if aq:IsA("GuiObject")then
-ao[#ao+1]={aq,"BackgroundTransparency",aq.BackgroundTransparency}
-if aq:IsA("TextLabel")or aq:IsA("TextButton")or aq:IsA("TextBox")then
-ao[#ao+1]={aq,"TextTransparency",aq.TextTransparency}
-elseif aq:IsA("ImageLabel")or aq:IsA("ImageButton")then
-ao[#ao+1]={aq,"ImageTransparency",aq.ImageTransparency}
+ab("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.35,0),NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})},an)
 end
-elseif aq:IsA("UIStroke")then
-ao[#ao+1]={aq,"Transparency",aq.Transparency}
+local function an(ao)
+local ap={}
+local function aq(ar)
+if ar:IsA("GuiObject")then
+ap[#ap+1]={ar,"BackgroundTransparency",ar.BackgroundTransparency}
+if ar:IsA("TextLabel")or ar:IsA("TextButton")or ar:IsA("TextBox")then
+ap[#ap+1]={ar,"TextTransparency",ar.TextTransparency}
+elseif ar:IsA("ImageLabel")or ar:IsA("ImageButton")then
+ap[#ap+1]={ar,"ImageTransparency",ar.ImageTransparency}
+end
+elseif ar:IsA("UIStroke")then
+ap[#ap+1]={ar,"Transparency",ar.Transparency}
 end
 end
-ap(an)
-for aq,ar in ipairs(an:GetDescendants())do
-ap(ar)
+aq(ao)
+for ar,as in ipairs(ao:GetDescendants())do
+aq(as)
 end
-return ao
+return ap
 end
-local function an(ao,ap,aq)
-for ar,as in ipairs(ao)do
-local at,au,av=as[1],as[2],as[3]
-local aw=1-(1-av)*ap
-if aq and aq>0 then
-aj(at,aq,{[au]=aw})
+local function ao(ap,aq,ar)
+for as,at in ipairs(ap)do
+local au,av,aw=at[1],at[2],at[3]
+local ax=1-(1-aw)*aq
+if ar and ar>0 then
+ak(au,ar,{[av]=ax})
 else
-at[au]=aw
+au[av]=ax
 end
-end
-end
-local function ao(ap,aq)
-if G.tintIcons then
-aj(ap,0.15,{ImageColor3=aq})
 end
 end
 local function ap(aq,ar)
-local as=M[aq]
-if not as then
+if H.tintIcons then
+ak(aq,0.15,{ImageColor3=ar})
+end
+end
+local function aq(ar,as)
+local at=N[ar]
+if not at then
 return
 end
-local at,au=O.glowFrom,O.glowTo
-P(as)
-local av,aw=Enum.EasingStyle.Sine,Enum.EasingDirection.InOut
-for ax=#R,1,-1 do
-local ay=R[ax]
-local az=ay[1]
-if az.Parent==nil then
-table.remove(R,ax)
+local au,av=P.glowFrom,P.glowTo
+Q(at)
+local aw,ax=Enum.EasingStyle.Sine,Enum.EasingDirection.InOut
+for ay=#S,1,-1 do
+local az=S[ay]
+local aA=az[1]
+if aA.Parent==nil then
+table.remove(S,ay)
 else
-aj(az,ar,{[ay[2]]=O[ay[3]]},av,aw)
+ak(aA,as,{[az[2]]=P[az[3]]},aw,ax)
 end
 end
-local ax,ay=O.glowFrom,O.glowTo
-local az=Instance.new("NumberValue")
-local aA=az.Changed:Connect(function(aA)
-local aB=ColorSequence.new(at:Lerp(ax,aA),au:Lerp(ay,aA))
-for aC,aD in ipairs(S)do
-aD.Color=aB
-end
-end)
-local aB=aj(az,ar,{Value=1},av,aw)
-aB.Completed:Connect(function()
-aA:Disconnect()
-az:Destroy()
-for aC,aD in ipairs(S)do
-aD.Color=ColorSequence.new(ax,ay)
+local ay,az=P.glowFrom,P.glowTo
+local aA=Instance.new("NumberValue")
+local aB=aA.Changed:Connect(function(aB)
+local aC=ColorSequence.new(au:Lerp(ay,aB),av:Lerp(az,aB))
+for aD,aE in ipairs(T)do
+aE.Color=aC
 end
 end)
+local aC=ak(aA,as,{Value=1},aw,ax)
+aC.Completed:Connect(function()
+aB:Disconnect()
+aA:Destroy()
+for aD,aE in ipairs(T)do
+aE.Color=ColorSequence.new(ay,az)
 end
-local aq={}
-aq.Jnkie=m
-local ar={title=nil,icon=nil}
-local as={}
-local function at()
-for au,av in ipairs(as)do
-av()
+end)
+end
+local ar={}
+ar.Jnkie=n
+local as={title=nil,icon=nil}
+local at={}
+local function au()
+for av,aw in ipairs(at)do
+aw()
 end
 end
-local au={}
-local av=nil
-function aq.GetMethod(aw)
-aw=aw or{}
-local ax={title=aw.Title~=nil and tostring(aw.Title)or nil,icon=aw.Icon,url=aw.URL,getKeyLink=aw.GetKeyLink or aw.getKeyLink,fields=aw}
-table.insert(au,ax)
-if not av then
-av=1
+local av={}
+local aw=nil
+function ar.GetMethod(ax)
+ax=ax or{}
+local ay={title=ax.Title~=nil and tostring(ax.Title)or nil,icon=ax.Icon,url=ax.URL,getKeyLink=ax.GetKeyLink or ax.getKeyLink,fields=ax}
+table.insert(av,ay)
+if not aw then
+aw=1
 end
-at()
-return#au
+au()
+return#av
 end
-local function aw(ax)
-local ay=0.299*ax.R+0.587*ax.G+0.114*ax.B
-return ay>0.55 and a(11,11,11)or a(255,255,255)
+local function ax(ay)
+local az=0.299*ay.R+0.587*ay.G+0.114*ay.B
+return az>0.55 and a(11,11,11)or a(255,255,255)
 end
-local ax={style=nil}
-function aq.SetNotifStyle(ay)
-ax.style=ay~=nil and tostring(ay)or nil
+local ay={style=nil}
+function ar.SetNotifStyle(az)
+ay.style=az~=nil and tostring(az)or nil
 end
-function aq.SetUIFont(ay)
-U.ui=Z(ay)
-W()
+function ar.SetUIFont(az)
+V.ui=aa(az)
+X()
 end
-function aq.SetTitleFont(ay)
-U.title=Z(ay)
-W()
+function ar.SetTitleFont(az)
+V.title=aa(az)
+X()
 end
-function aq.SetGetkeyTitle(ay)
-ar.title=ay~=nil and tostring(ay)or nil
-at()
+function ar.SetGetkeyTitle(az)
+as.title=az~=nil and tostring(az)or nil
+au()
 end
-function aq.SetGetkeyIcon(ay)
-ar.icon=ay
-at()
+function ar.SetGetkeyIcon(az)
+as.icon=az
+au()
 end
-function aq.new(ay)
-local az={}
-for aA,aB in pairs(l)do
-az[aA]=aB
+function ar.new(az)
+local aA={}
+for aB,aC in pairs(m)do
+aA[aB]=aC
 end
-for aA,aB in pairs(ay or{})do
-az[aA]=aB
+for aB,aC in pairs(az or{})do
+aA[aB]=aC
 end
-local aA=tostring(az.Title)
-local aB=tostring(az.Description)
-local aC=az.Folder
-local aD=I(az.Logo)or j.LOGO
-local aE=false
+local aB=tostring(aA.Title)
+local aC=tostring(aA.Description)
+local aD=aA.Folder
+local aE=J(aA.Logo)or k.LOGO
+local aF=false
 task.spawn(function()
 pcall(function()
-local aF={}
-for aG,aH in pairs(j)do
-if type(aH)=="string"then
-table.insert(aF,aH)
+local aG={}
+for aH,aI in pairs(k)do
+if type(aI)=="string"then
+table.insert(aG,aI)
 end
 end
-table.insert(aF,aD)
-game:GetService("ContentProvider"):PreloadAsync(aF)
+table.insert(aG,aE)
+game:GetService("ContentProvider"):PreloadAsync(aG)
 end)
-aE=true
+aF=true
 end)
-local aF=tonumber(az.startintro_size)or 80
-local aG=3
-local aH=tonumber(az.squareintro_time)or 1.2
-local aI=H(az.squarecontorn,true)
-G.tintLogo=H(az.Changelogocolor,true)
-G.tintIcons=H(az.Changeiconscolor,true)
-local aJ=H(az.getkey,true)
-local aK=H(az.ChangeTheme,true)
-local aL=az.Theme
-if tostring(aL):lower()=="auto"then
-aL=p.seasonal()
+local aG=tonumber(aA.startintro_size)or 80
+local aH=3
+local aI=tonumber(aA.squareintro_time)or 1.2
+local aJ=I(aA.squarecontorn,true)
+H.tintLogo=I(aA.Changelogocolor,true)
+H.tintIcons=I(aA.Changeiconscolor,true)
+local aK=I(aA.getkey,true)
+local aL=I(aA.ChangeTheme,true)
+local aM=aA.Theme
+if tostring(aM):lower()=="auto"then
+aM=q.seasonal()
 end
-if not M[aL]then
-aL="Amethyst"
+if not N[aM]then
+aM="Amethyst"
 end
-local aM=tostring(az.discord_link or"")
-local aN=tostring(az.website_link or"")
-local aO=aM~=""
+local aN=tostring(aA.discord_link or"")
+local aO=tostring(aA.website_link or"")
 local aP=aN~=""
-local function aQ(aR,...)
-for aS,aT in ipairs({ay or{},l})do
-for aU,aV in ipairs({...})do
-if aT[aV]~=nil then
-return H(aT[aV],aR)
+local aQ=aO~=""
+local function aR(aS,...)
+for aT,aU in ipairs({az or{},m})do
+for aV,aW in ipairs({...})do
+if aU[aW]~=nil then
+return I(aU[aW],aS)
 end
 end
 end
-return aR
+return aS
 end
-local aR=aQ(true,"Discord","discord")
-local aS=aQ(aP,"Website","website")
-local aT=aQ(true,"Informations","Information","informations","information")
-local aU=aQ(true,"Intro","intro")
-local aV=aR and not aS and aO
-local aW="1"
-for aX,aY in ipairs({ay or{},l})do
-local aZ=aY.NotifStyle
-if aZ==nil then
-aZ=aY.notifstyle
+local aS=aR(true,"Discord","discord")
+local aT=aR(aQ,"Website","website")
+local aU=aR(true,"Informations","Information","informations","information")
+local aV=aR(true,"Intro","intro")
+local aW=aS and not aT and aP
+local aX="1"
+for aY,aZ in ipairs({az or{},m})do
+local a0=aZ.NotifStyle
+if a0==nil then
+a0=aZ.notifstyle
 end
-if aZ~=nil then
-aW=tostring(aZ)
+if a0~=nil then
+aX=tostring(a0)
 break
 end
 end
-local aX,aY,aZ="Not Configured","",""
-if aO then
-local a0=aM
-if not a0:find("[/.]")then
-a0="discord.gg/"..a0
-end
-aX=a0:gsub("^https?://","")
-aY=a0:match("^https?://")and a0 or("https://"..a0)
-aZ=(aX:gsub("[?#].*$","")):match("([^/]+)/*$")or aX
-end
-local a0,a1="Not Configured",""
+local aY,aZ,a0="Not Configured","",""
 if aP then
-a0=aN:gsub("^https?://","")
-a1=aN:match("^https?://")and aN or("https://"..aN)
+local a1=aN
+if not a1:find("[/.]")then
+a1="discord.gg/"..a1
 end
-local a2=az.KeySystem or{}
-local a3=a2 .Key
-local a4={platoboost=function(a4)
-return n.new(a4)
-end,panda=function(a4)
-return o.new(a4)
-end,jnkie=function(a4)
-local a5=m.new(a4)
-return{CheckKey=function(a6,a7)
-local a8=a5:CheckKey(a7)
-local a9=a8 and(a8 .error or a8 .message)
-return a8~=nil and a8 .valid==true,a9
+aY=a1:gsub("^https?://","")
+aZ=a1:match("^https?://")and a1 or("https://"..a1)
+a0=(aY:gsub("[?#].*$","")):match("([^/]+)/*$")or aY
+end
+local a1,a2="Not Configured",""
+if aQ then
+a1=aO:gsub("^https?://","")
+a2=aO:match("^https?://")and aO or("https://"..aO)
+end
+local a3=aA.KeySystem or{}
+local a4=a3 .Key
+local a5={platoboost=function(a5)
+return o.new(a5)
+end,panda=function(a5)
+return p.new(a5)
+end,jnkie=function(a5)
+local a6=n.new(a5)
+return{CheckKey=function(a7,a8)
+local a9=a6:CheckKey(a8)
+local a_=a9 and(a9 .error or a9 .message)
+return a9~=nil and a9 .valid==true,a_
 end,GetKeyLink=function()
-return a5:GetKeyLink()
+return a6:GetKeyLink()
 end}
 end}
-local function a5()
+local function a6()
 return request or http_request or(syn and syn.request)or(http and http.request)
 end
-a4 .custom=function(a6)
-local a7=a6 .CheckKey or a6 .checkKey
-if type(a7)~="function"then
+a5 .custom=function(a7)
+local a8=a7 .CheckKey or a7 .checkKey
+if type(a8)~="function"then
 error("KeySystem.API custom entry needs a CheckKey function")
 end
-local a8=a6 .GetKeyLink or a6 .getKeyLink
-local function a9()
-local a_={Request=a5()}
-for ba,bb in pairs(a6)do
-a_[ba]=bb
+local a9=a7 .GetKeyLink or a7 .getKeyLink
+local function a_()
+local ba={Request=a6()}
+for bb,bc in pairs(a7)do
+ba[bb]=bc
 end
-return a_
+return ba
 end
-return{CheckKey=function(a_,ba)
-local bb,bc=a7(ba,a9())
-return bb==true,bc
-end,GetKeyLink=(type(a8)=="function")and function()
-return a8(a9())
+return{CheckKey=function(ba,bb)
+local bc,bd=a8(bb,a_())
+return bc==true,bd
+end,GetKeyLink=(type(a9)=="function")and function()
+return a9(a_())
 end or nil}
 end
-a4 .pandaauth=a4 .panda
-local a6=type(a2 .API)=="table"and a2 .API or{}
-if a6 .Type~=nil or a6 .type~=nil then
-a6={a6}
+a5 .pandaauth=a5 .panda
+local a7=type(a3 .API)=="table"and a3 .API or{}
+if a7 .Type~=nil or a7 .type~=nil then
+a7={a7}
 end
-local a7={}
-for a8,a9 in ipairs(a6)do
-local a_=type(a9)=="table"and tostring(a9 .Type or a9 .type or""):lower()or""
-local ba=a4[a_]
-if ba then
-local bb,bc=pcall(ba,a9)
-if bb and bc then
-table.insert(a7,bc)
+local a8={}
+for a9,a_ in ipairs(a7)do
+local ba=type(a_)=="table"and tostring(a_.Type or a_.type or""):lower()or""
+local bb=a5[ba]
+if bb then
+local bc,bd=pcall(bb,a_)
+if bc and bd then
+table.insert(a8,bd)
 else
-warn("["..aA.."] KeySystem.API["..a8 .."] failed to load: "..tostring(bc))
+warn("["..aB.."] KeySystem.API["..a9 .."] failed to load: "..tostring(bd))
 end
 else
-warn("["..aA.."] KeySystem.API["..a8 .."] has an unknown Type: '"..a_.."'")
+warn("["..aB.."] KeySystem.API["..a9 .."] has an unknown Type: '"..ba.."'")
 end
 end
-if a3==nil and#a7==0 then
-a3={"key"}
+if a4==nil and#a8==0 then
+a4={"key"}
 end
-local a8=tostring(a2 .URL or"")
-local a9=H(a2 .SaveKey,false)
-local a_={getKey=a8,website=a1,discord=aY}
-local function ba(bb)
-if type(bb)=="function"then
+local a9=tostring(a3 .URL or"")
+local a_=I(a3 .SaveKey,false)
+local ba={getKey=a9,website=a2,discord=aZ}
+local function bb(bc)
+if type(bc)=="function"then
 return true
 end
-local bc=type(bb)=="table"and getmetatable(bb)
-return bc~=nil and bc.__call~=nil
+local bd=type(bc)=="table"and getmetatable(bc)
+return bd~=nil and bd.__call~=nil
 end
-if type(a3)=="table"and a3 .__isJnkieInstance and not a3 .__isJnkie then
-a3=a3:Validator()
+if type(a4)=="table"and a4 .__isJnkieInstance and not a4 .__isJnkie then
+a4=a4:Validator()
 end
-local bb=type(a3)=="table"and a3 .__isJnkie and a3 .__instance or nil
-local function bc(bd)
-local be
-if a3~=nil then
-if ba(a3)then
-local bf,bg=a3(bd)
-if bf then
-return true
-end
-be=bg
-elseif type(a3)=="table"then
-for bf,bg in ipairs(a3)do
-if tostring(bg)==bd then
-return true
-end
-end
-elseif tostring(a3)==bd then
-return true
-end
-end
-for bf,bg in ipairs(a7)do
-local bh,bi,bj=pcall(bg.CheckKey,bg,bd)
-if bh and bi then
-return true
-end
-be=(bh and bj)or(not bh and tostring(bi))or be
-end
-return false,be
-end
+local bc=type(a4)=="table"and a4 .__isJnkie and a4 .__instance or nil
 local function bd(be)
+local bf
+if a4~=nil then
+if bb(a4)then
+local bg,bh=a4(be)
+if bg then
+return true
+end
+bf=bh
+elseif type(a4)=="table"then
+for bg,bh in ipairs(a4)do
+if tostring(bh)==be then
+return true
+end
+end
+elseif tostring(a4)==be then
+return true
+end
+end
+for bg,bh in ipairs(a8)do
+local bi,bj,bk=pcall(bh.CheckKey,bh,be)
+if bi and bj then
+return true
+end
+bf=(bi and bk)or(not bi and tostring(bj))or bf
+end
+return false,bf
+end
+local function be(bf)
 if not isfile then
 return false
 end
-local bf,bg=pcall(isfile,be)
-return bf and bg==true
+local bg,bh=pcall(isfile,bf)
+return bg and bh==true
 end
-local function be(bf)
+local function bf(bg)
 if not readfile then
 return nil
 end
-local bg,bh=pcall(readfile,bf)
-if bg and type(bh)=="string"then
-return bh
+local bh,bi=pcall(readfile,bg)
+if bh and type(bi)=="string"then
+return bi
 end
 return nil
 end
-local function bf(bg,bh)
+local function bg(bh,bi)
 if not writefile then
 return false
 end
-if aC and aC~=""and isfolder and makefolder then
-local bi,bj=pcall(isfolder,aC)
-if bi and not bj then
-pcall(makefolder,aC)
+if aD and aD~=""and isfolder and makefolder then
+local bj,bk=pcall(isfolder,aD)
+if bj and not bk then
+pcall(makefolder,aD)
 end
 end
-return pcall(writefile,bg,bh)==true
+return pcall(writefile,bh,bi)==true
 end
-local function bg(bh)
-local bi=bit32 and bit32 .bxor
-local bj={}
-for bk=1,4 do
-local bl=(2166136261+bk*16777619)%4294967296
-local bm=bh.."|"..bk
-for bn=1,#bm do
-local bo=bm:byte(bn)
-bl=bi and bi(bl,bo)or((bl+bo)%4294967296)
-bl=(bl*16777619)%4294967296
+local function bh(bi)
+local bj=bit32 and bit32 .bxor
+local bk={}
+for bl=1,4 do
+local bm=(2166136261+bl*16777619)%4294967296
+local bn=bi.."|"..bl
+for bo=1,#bn do
+local bp=bn:byte(bo)
+bm=bj and bj(bm,bp)or((bm+bp)%4294967296)
+bm=(bm*16777619)%4294967296
 end
-bj[bk]=string.format("%08x",bl)
+bk[bl]=string.format("%08x",bm)
 end
-return table.concat(bj)
+return table.concat(bk)
 end
-local bh=bg(tostring(aC or"").."|"..aA)
-local bi=(aC and aC~=""and(aC.."/"..bh))or bh
-local bj=nil
-if a9 and bd(bi)then
-local bk=be(bi)
-if bk then
-bk=bk:match("^%s*(.-)%s*$")
-if bk~=""then
-bj=bk
+local bi=bh(tostring(aD or"").."|"..aB)
+local bj=(aD and aD~=""and(aD.."/"..bi))or bi
+local bk=nil
+if a_ and be(bj)then
+local bl=bf(bj)
+if bl then
+bl=bl:match("^%s*(.-)%s*$")
+if bl~=""then
+bk=bl
 end
 end
 end
-local bk=H(az.SaveTheme,true)
-local bl=bg(tostring(aC or"").."|"..aA.."|prefs")
-local bm=(aC and aC~=""and(aC.."/"..bl))or bl
-local bn={}
-if bk and bd(bm)then
-local bo,bp=pcall(function()
-return g:JSONDecode(be(bm))
+local bl=I(aA.SaveTheme,true)
+local bm=bh(tostring(aD or"").."|"..aB.."|prefs")
+local bn=(aD and aD~=""and(aD.."/"..bm))or bm
+local bo={}
+if bl and be(bn)then
+local bp,bq=pcall(function()
+return h:JSONDecode(bf(bn))
 end)
-if bo and type(bp)=="table"then
-bn=bp
+if bp and type(bq)=="table"then
+bo=bq
 end
 end
-if aK and bn.theme and M[bn.theme]then
-aL=bn.theme
+if aL and bo.theme and N[bo.theme]then
+aM=bo.theme
 end
-N=table.find(L,aL)or 1
-P(M[aL])
-local function bo()
-if not bk then
+O=table.find(M,aM)or 1
+Q(N[aM])
+local function bp()
+if not bl then
 return
 end
-local bp,bq=pcall(function()
-return g:JSONEncode(bn)
+local bq,br=pcall(function()
+return h:JSONEncode(bo)
 end)
-if bp then
-bf(bm,bq)
+if bq then
+bg(bn,br)
 end
 end
-local bp=bg(tostring(aC or"").."|"..aA.."|stats")
-local bq=(aC and aC~=""and(aC.."/"..bp))or bp
-local br={valid=0,expired=0,last=0}
+local bq=bh(tostring(aD or"").."|"..aB.."|stats")
+local br=(aD and aD~=""and(aD.."/"..bq))or bq
+local bs={valid=0,expired=0,last=0}
 do
-local bs=be(bq)
-if bs then
-local bt,bu=pcall(function()
-return g:JSONDecode(bs)
-end)
-if bt and type(bu)=="table"then
-br.valid=tonumber(bu.valid)or 0
-br.expired=tonumber(bu.expired)or 0
-br.last=tonumber(bu.last)or 0
-end
-end
-end
-local function bs()
-local bt,bu=pcall(function()
-return g:JSONEncode(br)
-end)
+local bt=bf(br)
 if bt then
-bf(bq,bu)
+local bu,bv=pcall(function()
+return h:JSONDecode(bt)
+end)
+if bu and type(bv)=="table"then
+bs.valid=tonumber(bv.valid)or 0
+bs.expired=tonumber(bv.expired)or 0
+bs.last=tonumber(bv.last)or 0
 end
 end
-local function bt(bu)
-if not bu or bu<=0 then
+end
+local function bt()
+local bu,bv=pcall(function()
+return h:JSONEncode(bs)
+end)
+if bu then
+bg(br,bv)
+end
+end
+local function bu(bv)
+if not bv or bv<=0 then
 return"Never"
 end
-local bv=os.time()-bu
-if bv<60 then
+local bw=os.time()-bv
+if bw<60 then
 return"Just now"
-elseif bv<3600 then
-return math.floor(bv/60).." min ago"
-elseif bv<86400 then
-return math.floor(bv/3600).." h ago"
+elseif bw<3600 then
+return math.floor(bw/60).." min ago"
+elseif bw<86400 then
+return math.floor(bw/3600).." h ago"
 else
-return math.floor(bv/86400).." d ago"
+return math.floor(bw/86400).." d ago"
 end
 end
-local bu={ready=false,closing=false}
-local bv=false
-local bw=Instance.new("ScreenGui")
-bw.Name="ophyn-ui-wow"
-bw.Enabled=true
-bw.DisplayOrder=999
-bw.IgnoreGuiInset=true
-bw.ResetOnSpawn=false
-bw.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-bw.ClipToDeviceSafeArea=true
-local bx=aa("Frame",{Name="Frame",Size=UDim2 .new(0,aF,0,aF),Position=UDim2 .new(0.5,0,0.5,0),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,BorderSizePixel=0},bw)
-local by=aa("ImageLabel",{Size=UDim2 .new(1,50,1,50),Position=UDim2 .new(0,-25,0,-25),BackgroundTransparency=1,Image=j.SHADOW,ImageColor3=a(0,0,0),ImageTransparency=1,ScaleType=Enum.ScaleType.Slice,SliceCenter=Rect.new(49,49,450,450)},bx)
-local bz=aa("Frame",{Size=UDim2 .new(1,0,1,0),BackgroundColor3="bg",BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true},bx)
-local bA=aa("UICorner",{CornerRadius=UDim.new(0,10)},bz)
-local bB=aa("UIStroke",{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color="accent",Transparency=1},bz)
-local bC=aa("CanvasGroup",{Size=UDim2 .new(1,0,1,0),BackgroundTransparency=1,BorderSizePixel=0,GroupTransparency=1},bz)
-aa("UICorner",{CornerRadius=UDim.new(0,10)},bC)
-local bD=ai(bC,w,x)
-ah(bD,380,140,230,266,0.86,270)
-ah(bD,100,46,-8,252,0.75,90)
-ah(bD,400,184,450,8,0.92,90)
-ah(bD,70,138,5,-5,0.78,90)
-bC.ZIndex=-1
-local bE=q.new({root=bw,canvas=bz,borderStroke=bB,tween=aj,C=O,state=bu,asBool=H,cfg=az,muted=bn.muted==true})
-local bF={C=O,make=aa,frame=ad,text=ae,round=af,tween=aj,prep=am,fade=an,images=j,FONT=r,FONT_BOLD=s,markBoldFont=Y,root=bw,canvas=bz,state=bu,tintIcons=G.tintIcons,getStyle=function()
-return ax.style or aW
-end,cfg={NOTIF_W=y,NOTIF_H=z,NOTIF_TRANSPARENCY=A,NOTIF_COLOR=B,NOTIF_BLUR=C}}
-local bG=k.new(bF)
-local function bH(bI,bJ,bK,bL,bM)
-bE.play((bK=="error"and"Error")or(bK=="warn"and"Warn")or(bK=="success"and"Notify")or"Theme")
-if(bI=="Invalid key"or bI=="Empty key")and bE.keyInput then
-bE.shake(bE.keyInput)
+local bv={ready=false,closing=false}
+local bw=false
+local bx=Instance.new("ScreenGui")
+bx.Name="ophyn-ui-wow"
+bx.Enabled=true
+bx.DisplayOrder=999
+bx.IgnoreGuiInset=true
+bx.ResetOnSpawn=false
+bx.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+bx.ClipToDeviceSafeArea=true
+local by=ab("Frame",{Name="Frame",Size=b(0,aG,0,aG),Position=b(0.5,0,0.5,0),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,BorderSizePixel=0},bx)
+local bz=ab("ImageLabel",{Size=b(1,50,1,50),Position=b(0,-25,0,-25),BackgroundTransparency=1,Image=k.SHADOW,ImageColor3=a(0,0,0),ImageTransparency=1,ScaleType=Enum.ScaleType.Slice,SliceCenter=Rect.new(49,49,450,450)},by)
+local bA=ab("Frame",{Size=b(1,0,1,0),BackgroundColor3="bg",BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true},by)
+local bB=ab("UICorner",{CornerRadius=UDim.new(0,10)},bA)
+local bC=ab("UIStroke",{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color="accent",Transparency=1},bA)
+local bD=ab("CanvasGroup",{Size=b(1,0,1,0),BackgroundTransparency=1,BorderSizePixel=0,GroupTransparency=1},bA)
+ab("UICorner",{CornerRadius=UDim.new(0,10)},bD)
+local bE=aj(bD,x,y)
+ai(bE,380,140,230,266,0.86,270)
+ai(bE,100,46,-8,252,0.75,90)
+ai(bE,400,184,450,8,0.92,90)
+ai(bE,70,138,5,-5,0.78,90)
+bD.ZIndex=-1
+local bF=r.new({root=bx,canvas=bA,borderStroke=bC,tween=ak,C=P,state=bv,asBool=I,cfg=aA,muted=bo.muted==true})
+local bG={C=P,make=ab,frame=ae,text=af,round=ag,tween=ak,prep=an,fade=ao,images=k,FONT=s,FONT_BOLD=t,markBoldFont=Z,root=bx,canvas=bA,state=bv,tintIcons=H.tintIcons,getStyle=function()
+return ay.style or aX
+end,cfg={NOTIF_W=z,NOTIF_H=A,NOTIF_TRANSPARENCY=B,NOTIF_COLOR=C,NOTIF_BLUR=D}}
+local bH=l.new(bG)
+local function bI(bJ,bK,bL,bM,bN)
+bF.play((bL=="error"and"Error")or(bL=="warn"and"Warn")or(bL=="success"and"Notify")or"Theme")
+if(bJ=="Invalid key"or bJ=="Empty key")and bF.keyInput then
+bF.shake(bF.keyInput)
 end
-return bG.notify(bI,bJ,bK,bL,bM)
+return bH.notify(bJ,bK,bL,bM,bN)
 end
-local bI=bG.blur
-local bJ=ai(bz,w,x)
-local bK=aa("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,64,0,58),BackgroundTransparency=1,Image=aD,ImageColor3=K("accent"),ImageTransparency=1,ScaleType=Enum.ScaleType.Fit},bJ)
-local bL=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,36),Size=UDim2 .new(0,36,0,36),BackgroundTransparency=1,BorderSizePixel=0},bJ)
-local bM=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,24,0,24),BackgroundTransparency=1,BorderSizePixel=0},bL)
-aa("UICorner",{CornerRadius=UDim.new(1,0)},bM)
-aa("UIStroke",{Thickness=2.5,Color="muted",Transparency=0.75},bM)
-local bN=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,24,0,24),BackgroundTransparency=1,BorderSizePixel=0},bL)
-aa("UICorner",{CornerRadius=UDim.new(1,0)},bN)
-local bO=aa("UIStroke",{Thickness=2.5,Color="accent"},bN)
-aa("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.35,0),NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})},bO)
-local bP=e:Create(bN,TweenInfo.new(0.9,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,-1),{Rotation=360})
-local bQ=ai(bz,w,x)
-bQ.Visible=false
-local bR=ai(bQ,64,64)
-bR.Position=UDim2 .new(0.5,0,0.5,-12)
-local bS=aa("UIScale",{Scale=1},bR)
-ak(bR,56,3,"accent",0)
-local bT,bU,bV=Vector2 .new(-12,0),Vector2 .new(-4,9),Vector2 .new(13,-9)
-local function bW(bX,bY)
-local bZ=bY-bX
-local b0=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,bX.X,0.5,bX.Y),Size=UDim2 .new(0,0,0,3),Rotation=math.deg(math.atan2(bZ.Y,bZ.X)),BackgroundColor3="accent",BorderSizePixel=0,Visible=false},bR)
-aa("UICorner",{CornerRadius=UDim.new(1,0)},b0)
-return{frame=b0,a=bX,b=bY,len=bZ.Magnitude}
+local bJ=bH.blur
+local bK=aj(bA,x,y)
+local bL=ab("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,64,0,58),BackgroundTransparency=1,Image=aE,ImageColor3=L("accent"),ImageTransparency=1,ScaleType=Enum.ScaleType.Fit},bK)
+local bM=ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,36),Size=b(0,36,0,36),BackgroundTransparency=1,BorderSizePixel=0},bK)
+local bN=ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,24,0,24),BackgroundTransparency=1,BorderSizePixel=0},bM)
+ab("UICorner",{CornerRadius=UDim.new(1,0)},bN)
+ab("UIStroke",{Thickness=2.5,Color="muted",Transparency=0.75},bN)
+local bO=ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,24,0,24),BackgroundTransparency=1,BorderSizePixel=0},bM)
+ab("UICorner",{CornerRadius=UDim.new(1,0)},bO)
+local bP=ab("UIStroke",{Thickness=2.5,Color="accent"},bO)
+ab("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.35,0),NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})},bP)
+local bQ=f:Create(bO,TweenInfo.new(0.9,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,-1),{Rotation=360})
+local bR=aj(bA,x,y)
+bR.Visible=false
+local bS=aj(bR,64,64)
+bS.Position=b(0.5,0,0.5,-12)
+local bT=ab("UIScale",{Scale=1},bS)
+al(bS,56,3,"accent",0)
+local bU,bV,bW=Vector2 .new(-12,0),Vector2 .new(-4,9),Vector2 .new(13,-9)
+local function bX(bY,bZ)
+local b0=bZ-bY
+local b1=ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,bY.X,0.5,bY.Y),Size=b(0,0,0,3),Rotation=math.deg(math.atan2(b0 .Y,b0 .X)),BackgroundColor3="accent",BorderSizePixel=0,Visible=false},bS)
+ab("UICorner",{CornerRadius=UDim.new(1,0)},b1)
+return{frame=b1,a=bY,b=bZ,len=b0 .Magnitude}
 end
-local bX=bW(bT,bU)
-local bY=bW(bU,bV)
-local bZ=ad(bQ,0,0,w,x)
-bZ.ZIndex=3
-local b0=ae(bQ,"Correct Key!",0,156,w,22,16,"text",Enum.TextXAlignment.Center)
-Y(b0)
-b0 .TextTransparency=1
-local b1=am(bR)
-an(b1,0)
-local b2=ai(bz,y,62)
-b2 .Visible=false
-local b3,b4="Loading Script..","Can take 1-2s..."
-local function b5(b6,b7,b8,b9,b_,ca)
-ak(b6,b7,b8,b_,ca)
-local cb,cc=ak(b6,b7,b8,b9,0)
-al(cc)
-return e:Create(cb,TweenInfo.new(0.8,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,-1),{Rotation=360})
+local bY=bX(bU,bV)
+local bZ=bX(bV,bW)
+local b0=ae(bR,0,0,x,y)
+b0 .ZIndex=3
+local b1=af(bR,"Correct Key!",0,156,x,22,16,"text",Enum.TextXAlignment.Center)
+Z(b1)
+b1 .TextTransparency=1
+local b2=an(bS)
+ao(b2,0)
+local b3=aj(bA,z,62)
+b3 .Visible=false
+local b4,b5="Loading Script..","Can take 1-2s..."
+local function b6(b7,b8,b9,b_,ca,cb)
+al(b7,b8,b9,ca,cb)
+local cc,cd=al(b7,b8,b9,b_,0)
+am(cd)
+return f:Create(cc,TweenInfo.new(0.8,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,-1),{Rotation=360})
 end
-local function b6(b7,b8,b9,b_,ca,cb,cc,cd)
-local ce=ae(b2,ca,b7,b8,b9,b_,cb,cc)
-if cd then
-Y(ce)
+local function b7(b8,b9,b_,ca,cb,cc,cd,ce)
+local cf=af(b3,cb,b8,b9,b_,ca,cc,cd)
+if ce then
+Z(cf)
 end
-return ce
+return cf
 end
-local function b7(b8)
-b2:ClearAllChildren()
-local b9,b_=y,62
-local ca={top=false,radius=10,bg=O[B],bgTransparency=A,border=O.stroke,borderTransparency=0.35}
-local cb
-if b8=="2"then
-b9,b_=240,36
-ca.radius=18
-local cc=ad(b2,6,6,24,24)
-cb=b5(cc,20,2,"accent","muted",0.75)
-aa("TextLabel",{Position=UDim2 .new(0,38,0,0),Size=UDim2 .new(0,b9-52,0,b_),BackgroundTransparency=1,BorderSizePixel=0,RichText=true,Text="<b>Loading script..</b>  <font color=\"#"..O.muted:ToHex().."\">1-2s</font>",TextSize=13,TextColor3="text",TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=r},b2)
-elseif b8=="3"then
-b9,b_=260,52
-ca.top=true
-ca.radius=26
-ca.bg=a(0,0,0)
-ca.bgTransparency=0.06
-ca.border=a(42,42,48)
-local cc=ad(b2,10,10,32,32,"accent",0.86)
-af(cc,16,"accent")
-cc.UIStroke.Transparency=0.6
-cb=b5(cc,16,2,"accent","muted",0.75)
-b6(54,9,b9-70,16,b3,13,a(244,244,245),true)
-b6(54,27,b9-70,14,b4,12,a(154,154,162))
-elseif b8=="4"then
-b_=60
-local cc=ad(b2,10,10,40,40)
-cb=b5(cc,34,3,"accent","muted",0.75)
-b6(62,11,b9-76,18,b3,13,"text",true)
-b6(62,31,b9-76,16,b4,12,"muted")
-elseif b8=="5"then
-b_=58
-local cc=O.accent
-local cd=aw(cc)
-ca.bg=cc
-ca.bgTransparency=0.04
-ca.borderTransparency=1
-local ce=ad(b2,14,(b_-22)/2,22,22)
-cb=b5(ce,20,3,cd,cd,0.75)
-b6(48,10,b9-62,18,b3,13,cd,true)
-b6(48,30,b9-62,16,b4,12,cd:Lerp(cc,0.35))
+local function b8(b9)
+b3:ClearAllChildren()
+local b_,ca=z,62
+local cb={top=false,radius=10,bg=P[C],bgTransparency=B,border=P.stroke,borderTransparency=0.35}
+local cc
+if b9=="2"then
+b_,ca=240,36
+cb.radius=18
+local cd=ae(b3,6,6,24,24)
+cc=b6(cd,20,2,"accent","muted",0.75)
+ab("TextLabel",{Position=b(0,38,0,0),Size=b(0,b_-52,0,ca),BackgroundTransparency=1,BorderSizePixel=0,RichText=true,Text="<b>Loading script..</b>  <font color=\"#"..P.muted:ToHex().."\">1-2s</font>",TextSize=13,TextColor3="text",TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=s},b3)
+elseif b9=="3"then
+b_,ca=260,52
+cb.top=true
+cb.radius=26
+cb.bg=a(0,0,0)
+cb.bgTransparency=0.06
+cb.border=a(42,42,48)
+local cd=ae(b3,10,10,32,32,"accent",0.86)
+ag(cd,16,"accent")
+cd.UIStroke.Transparency=0.6
+cc=b6(cd,16,2,"accent","muted",0.75)
+b7(54,9,b_-70,16,b4,13,a(244,244,245),true)
+b7(54,27,b_-70,14,b5,12,a(154,154,162))
+elseif b9=="4"then
+ca=60
+local cd=ae(b3,10,10,40,40)
+cc=b6(cd,34,3,"accent","muted",0.75)
+b7(62,11,b_-76,18,b4,13,"text",true)
+b7(62,31,b_-76,16,b5,12,"muted")
+elseif b9=="5"then
+ca=58
+local cd=P.accent
+local ce=ax(cd)
+cb.bg=cd
+cb.bgTransparency=0.04
+cb.borderTransparency=1
+local cf=ae(b3,14,(ca-22)/2,22,22)
+cc=b6(cf,20,3,ce,ce,0.75)
+b7(48,10,b_-62,18,b4,13,ce,true)
+b7(48,30,b_-62,16,b5,12,ce:Lerp(cd,0.35))
 else
-af(ad(b2,8,10,3,b_-20,"accent",0),2)
-b6(22,11,b9-36,18,b3,13,"text",true)
-b6(22,30,b9-36,16,b4,12,"muted")
-local cc=b9-44
-af(ad(b2,22,b_-9,cc,2,"accent",0.8),1)
-local cd=ad(b2,22,b_-9,0,2,"accent",0)
-af(cd,1)
-cb=e:Create(cd,TweenInfo.new(2.2,Enum.EasingStyle.Linear),{Size=UDim2 .new(0,cc,0,2)})
+ag(ae(b3,8,10,3,ca-20,"accent",0),2)
+b7(22,11,b_-36,18,b4,13,"text",true)
+b7(22,30,b_-36,16,b5,12,"muted")
+local cd=b_-44
+ag(ae(b3,22,ca-9,cd,2,"accent",0.8),1)
+local ce=ae(b3,22,ca-9,0,2,"accent",0)
+ag(ce,1)
+cc=f:Create(ce,TweenInfo.new(2.2,Enum.EasingStyle.Linear),{Size=b(0,cd,0,2)})
 end
-b2 .Size=UDim2 .new(0,b9,0,b_)
-local cc=am(b2)
-an(cc,0)
-ca.w,ca.h,ca.spin,ca.items=b9,b_,cb,cc
-return ca
+b3 .Size=b(0,b_,0,ca)
+local cd=an(b3)
+ao(cd,0)
+cb.w,cb.h,cb.spin,cb.items=b_,ca,cc,cd
+return cb
 end
-local b8=ai(bz,w,x)
-b8 .Visible=false
-local b9=ad(b8,0,0,272,260)
-bE.logo=aa("ImageLabel",{Position=UDim2 .new(0,22,0,20),Size=UDim2 .new(0,36,0,32),BackgroundTransparency=1,Image=aD,ImageColor3=K("accent"),ScaleType=Enum.ScaleType.Fit},b9)
-local b_=ae(b9,aA,66,20,190,22,20,"text")
-X(b_)
-b_.TextTruncate=Enum.TextTruncate.AtEnd
-local ca=ae(b9,aB,66,42,190,14,12,"muted")
+local b9=aj(bA,x,y)
+b9 .Visible=false
+local b_=ae(b9,0,0,272,260)
+bF.logo=ab("ImageLabel",{Position=b(0,22,0,20),Size=b(0,36,0,32),BackgroundTransparency=1,Image=aE,ImageColor3=L("accent"),ScaleType=Enum.ScaleType.Fit},b_)
+local ca=af(b_,aB,66,20,190,22,20,"text")
+Y(ca)
 ca.TextTruncate=Enum.TextTruncate.AtEnd
-ae(b9,"License key",22,78,228,14,11,"muted")
-local cb=ad(b9,22,96,228,36,"input",0)
-cb.ClipsDescendants=true
-af(cb,8,"stroke")
-ag(cb,12,10,"muted",j.KEY)
-local cc=256
-local cd=aa("TextBox",{Name="TextBox",Position=UDim2 .new(0,38,0,0),Size=UDim2 .new(1,-48,1,0),BackgroundTransparency=1,BorderSizePixel=0,Text="",TextSize=13,TextColor3="text",TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,PlaceholderText="Paste your key here",PlaceholderColor3="muted",ClearTextOnFocus=false,MultiLine=false,FontFace=r},cb)
-cd:GetPropertyChangedSignal("Text"):Connect(function()
-if#cd.Text>cc then
-cd.Text=cd.Text:sub(1,cc)
+local cb=af(b_,aC,66,42,190,14,12,"muted")
+cb.TextTruncate=Enum.TextTruncate.AtEnd
+af(b_,"License key",22,78,228,14,11,"muted")
+local cc=ae(b_,22,96,228,36,"input",0)
+cc.ClipsDescendants=true
+ag(cc,8,"stroke")
+ah(cc,12,10,"muted",k.KEY)
+local cd=256
+local ce=ab("TextBox",{Name="TextBox",Position=b(0,38,0,0),Size=b(1,-48,1,0),BackgroundTransparency=1,BorderSizePixel=0,Text="",TextSize=13,TextColor3="text",TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,PlaceholderText="Paste your key here",PlaceholderColor3="muted",ClearTextOnFocus=false,MultiLine=false,FontFace=s},cc)
+ce:GetPropertyChangedSignal("Text"):Connect(function()
+if#ce.Text>cd then
+ce.Text=ce.Text:sub(1,cd)
 end
 end)
-local ce=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,22,0,142),Size=UDim2 .new(0,110,0,34),BackgroundColor3="submitBg",BackgroundTransparency=0.12,BorderSizePixel=0,AutoButtonColor=false,Text="Submit",TextSize=13,TextColor3="submitText",FontFace=r},b9)
-af(ce,8)
-aa("UIPadding",{PaddingLeft=UDim.new(0,24)},ce)
-ag(ce,-12,9,"submitText",j.SUBMIT)
-local cf=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,140,0,142),Size=UDim2 .new(0,110,0,34),BackgroundColor3="btn2",BorderSizePixel=0,AutoButtonColor=false,Text="Get a key",TextTruncate=Enum.TextTruncate.AtEnd,TextSize=13,TextColor3="text",FontFace=r},b9)
-af(cf,8,"stroke")
-local cg=aa("UIPadding",{PaddingLeft=UDim.new(0,24)},cf)
-local ch=ag(cf,-12,9,"text",j.KEY)
-local ci=aa("TextButton",{Name="TextButton",Position=UDim2 .new(1,-26,0,0),Size=UDim2 .new(0,26,1,0),BackgroundTransparency=1,AutoButtonColor=false,Text="\226\150\190",TextSize=11,TextColor3="text",FontFace=r,Visible=false},cf)
-local cj=aa("Frame",{Name="GetKeyDropdown",BackgroundColor3="card",BorderSizePixel=0,Visible=false,ZIndex=50,ClipsDescendants=true},bx)
-af(cj,8,"stroke")
-local function ck()
-cj.Visible=false
-end
+local cf=ab("TextButton",{Name="TextButton",Position=b(0,22,0,142),Size=b(0,110,0,34),BackgroundColor3="submitBg",BackgroundTransparency=0.12,BorderSizePixel=0,AutoButtonColor=false,Text="Submit",TextSize=13,TextColor3="submitText",FontFace=s},b_)
+ag(cf,8)
+ab("UIPadding",{PaddingLeft=UDim.new(0,24)},cf)
+ah(cf,-12,9,"submitText",k.SUBMIT)
+local cg=ab("TextButton",{Name="TextButton",Position=b(0,140,0,142),Size=b(0,110,0,34),BackgroundColor3="btn2",BorderSizePixel=0,AutoButtonColor=false,Text="Get a key",TextTruncate=Enum.TextTruncate.AtEnd,TextSize=13,TextColor3="text",FontFace=s},b_)
+ag(cg,8,"stroke")
+local ch=ab("UIPadding",{PaddingLeft=UDim.new(0,24)},cg)
+local ci=ah(cg,-12,9,"text",k.KEY)
+local cj=ab("TextButton",{Name="TextButton",Position=b(1,-26,0,0),Size=b(0,26,1,0),BackgroundTransparency=1,AutoButtonColor=false,Text="\226\150\190",TextSize=11,TextColor3="text",FontFace=s,Visible=false},cg)
+local ck=ab("Frame",{Name="GetKeyDropdown",BackgroundColor3="card",BorderSizePixel=0,Visible=false,ZIndex=50,ClipsDescendants=true},by)
+ag(ck,8,"stroke")
 local function cl()
-for cm,cn in ipairs(cj:GetChildren())do
-if cn:IsA("GuiObject")then
-cn:Destroy()
+ck.Visible=false
 end
-end
-local cm=32
-for cn,co in ipairs(au)do
-local cp=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,0,0,(cn-1)*cm),Size=UDim2 .new(1,0,0,cm),BackgroundTransparency=1,AutoButtonColor=false,Text="",ZIndex=51},cj)
-ag(cp,10,8,"text",I(co.icon)or j.KEY)
-local cq=ae(cp,co.title or("Method "..cn),34,0,96,cm,12,"text")
-cq.ZIndex=52
-cp.MouseButton1Click:Connect(function()
-av=cn
-at()
-ck()
-end)
-bE.button(cp,{})
-end
-cj.Size=UDim2 .new(0,140,0,cm*math.max(#au,1))
-end
-ci.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing or#au<2 then
-return
-end
-if cj.Visible then
-ck()
-return
-end
-cl()
-local cm=cf.AbsolutePosition-bx.AbsolutePosition
-local cn=cj.AbsoluteSize.Y
-cj.Position=UDim2 .new(0,cm.X,0,cm.Y-cn-6)
-cj.Visible=true
-end)
 local function cm()
-local cn=au[av or 0]
-local co=cn and cn.title
-local cp=cn and cn.icon
-if not co or co==""then
-co=ar.title
+for cn,co in ipairs(ck:GetChildren())do
+if co:IsA("GuiObject")then
+co:Destroy()
 end
-cf.Text=(co and co~="")and co or"Get a key"
-local cq=ch:FindFirstChild("iconimage")
-if cq then
-cq.Image=I(cp)or I(ar.icon)or j.KEY
 end
-local cr=#au>1
-ci.Visible=cr
-cg.PaddingRight=cr and UDim.new(0,20)or UDim.new(0,0)
-if not cr then
-ck()
+local cn=32
+for co,cp in ipairs(av)do
+local cq=ab("TextButton",{Name="TextButton",Position=b(0,0,0,(co-1)*cn),Size=b(1,0,0,cn),BackgroundTransparency=1,AutoButtonColor=false,Text="",ZIndex=51},ck)
+ah(cq,10,8,"text",J(cp.icon)or k.KEY)
+local cr=af(cq,cp.title or("Method "..co),34,0,96,cn,12,"text")
+cr.ZIndex=52
+cq.MouseButton1Click:Connect(function()
+aw=co
+au()
+cl()
+end)
+bF.button(cq,{})
 end
+ck.Size=b(0,140,0,cn*math.max(#av,1))
+end
+cj.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing or#av<2 then
+return
+end
+if ck.Visible then
+cl()
+return
 end
 cm()
-table.insert(as,cm)
-bw.Destroying:Connect(function()
-local cn=table.find(as,cm)
-if cn then
-table.remove(as,cn)
+local cn=cg.AbsolutePosition-by.AbsolutePosition
+local co=ck.AbsoluteSize.Y
+ck.Position=b(0,cn.X,0,cn.Y-co-6)
+ck.Visible=true
+end)
+local function cn()
+local co=av[aw or 0]
+local cp=co and co.title
+local cq=co and co.icon
+if not cp or cp==""then
+cp=as.title
+end
+cg.Text=(cp and cp~="")and cp or"Get a key"
+local cr=ci:FindFirstChild("iconimage")
+if cr then
+cr.Image=J(cq)or J(as.icon)or k.KEY
+end
+local cs=#av>1
+cj.Visible=cs
+ch.PaddingRight=cs and UDim.new(0,20)or UDim.new(0,0)
+if not cs then
+cl()
+end
+end
+cn()
+table.insert(at,cn)
+bx.Destroying:Connect(function()
+local co=table.find(at,cn)
+if co then
+table.remove(at,co)
 end
 end)
-if not aJ then
-cf.Visible=false
-ce.Size=UDim2 .new(0,228,0,34)
+if not aK then
+cg.Visible=false
+cf.Size=b(0,228,0,34)
 end
-local cn=aa("ImageLabel",{Position=UDim2 .new(0,22,0,214),Size=UDim2 .new(0,32,0,32),BackgroundColor3="input",BorderSizePixel=0,Image=i and("rbxthumb://type=AvatarHeadShot&id="..i.UserId.."&w=150&h=150")or"",ScaleType=Enum.ScaleType.Crop},b9)
-af(cn,16,"stroke")
-bE.greet=ae(b9,"Welcome Back",62,215,188,14,11,"muted")
-local co=ae(b9,((i and i.DisplayName)or"User").."!",62,229,188,16,14,"text")
-Y(co)
-co.TextTruncate=Enum.TextTruncate.AtEnd
-ad(b8,272,20,1,220,"stroke",0)
-local cp=ad(b8,273,0,187,260)
-ae(cp,"Detected game",20,24,147,14,11,"muted")
-local cq=ad(cp,20,42,147,52,"card",0)
-af(cq,8)
-local cr=aa("ImageLabel",{Position=UDim2 .new(0,9,0,9),Size=UDim2 .new(0,34,0,34),BackgroundColor3="input",BorderSizePixel=0,Image=j.GAME_PLACEHOLDER,ScaleType=Enum.ScaleType.Stretch},cq)
-af(cr,7,"stroke")
-local cs=ae(cq,"Loading...",52,10,90,14,12,"text")
-cs.TextTruncate=Enum.TextTruncate.AtEnd
-local ct=ae(cq,"Checking...",52,27,90,13,11,"muted")
-local cu=ad(cp,0,0,187,260)
-ae(cu,"Executor",20,106,60,14,11,"muted")
-local cv=ae(cu,"Detecting...",80,106,87,14,11,"text",Enum.TextXAlignment.Right)
-cv.TextTruncate=Enum.TextTruncate.AtEnd
-ae(cu,"Status",20,126,60,14,11,"muted")
-local cw=ae(cu,"Key required",80,126,87,14,11,"warn",Enum.TextXAlignment.Right)
-local cx=ad(cp,20,148,147,1,"stroke",0)
-local function cy(cz,cA,cB,cC)
-local cD=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,20,0,cz),Size=UDim2 .new(0,147,0,40),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text=""},cp)
-af(cD,8,"stroke")
-local cE=ag(cD,11,12,"accent",cC)
-local cF=ae(cD,cA,36,6,106,14,12,"text")
-local cG=ae(cD,cB,36,21,106,13,11,"muted")
-cG.TextTruncate=Enum.TextTruncate.AtEnd
-return cD,cE,cF,cG
+local co=ab("ImageLabel",{Position=b(0,22,0,214),Size=b(0,32,0,32),BackgroundColor3="input",BorderSizePixel=0,Image=j and("rbxthumb://type=AvatarHeadShot&id="..j.UserId.."&w=150&h=150")or"",ScaleType=Enum.ScaleType.Crop},b_)
+ag(co,16,"stroke")
+bF.greet=af(b_,"Welcome Back",62,215,188,14,11,"muted")
+local cp=af(b_,((j and j.DisplayName)or"User").."!",62,229,188,16,14,"text")
+Z(cp)
+cp.TextTruncate=Enum.TextTruncate.AtEnd
+ae(b9,272,20,1,220,"stroke",0)
+local cq=ae(b9,273,0,187,260)
+af(cq,"Detected game",20,24,147,14,11,"muted")
+local cr=ae(cq,20,42,147,52,"card",0)
+ag(cr,8)
+local cs=ab("ImageLabel",{Position=b(0,9,0,9),Size=b(0,34,0,34),BackgroundColor3="input",BorderSizePixel=0,Image=k.GAME_PLACEHOLDER,ScaleType=Enum.ScaleType.Stretch},cr)
+ag(cs,7,"stroke")
+local ct=af(cr,"Loading...",52,10,90,14,12,"text")
+ct.TextTruncate=Enum.TextTruncate.AtEnd
+local cu=af(cr,"Checking...",52,27,90,13,11,"muted")
+local cv=ae(cq,0,0,187,260)
+af(cv,"Executor",20,106,60,14,11,"muted")
+local cw=af(cv,"Detecting...",80,106,87,14,11,"text",Enum.TextXAlignment.Right)
+cw.TextTruncate=Enum.TextTruncate.AtEnd
+af(cv,"Status",20,126,60,14,11,"muted")
+local cx=af(cv,"Key required",80,126,87,14,11,"warn",Enum.TextXAlignment.Right)
+local cy=ae(cq,20,148,147,1,"stroke",0)
+local function cz(cA,cB,cC,cD)
+local cE=ab("TextButton",{Name="TextButton",Position=b(0,20,0,cA),Size=b(0,147,0,40),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text=""},cq)
+ag(cE,8,"stroke")
+local cF=ah(cE,11,12,"accent",cD)
+local cG=af(cE,cB,36,6,106,14,12,"text")
+local cH=af(cE,cC,36,21,106,13,11,"muted")
+cH.TextTruncate=Enum.TextTruncate.AtEnd
+return cE,cF,cG,cH
 end
-local cz,cA,cB,cC=cy(158,"Discord",aX,j.DISCORD)
-local cD=cy(206,"Website",a0,j.LINK)
-cz.Visible=aR
-cD.Visible=aS
-cB.TextTruncate=Enum.TextTruncate.AtEnd
-cz.ClipsDescendants=true
-local cE=ad(cz,0,0,147,82)
-cE.Visible=false
-local cF=aa("ImageLabel",{Position=UDim2 .new(0,9,0,7),Size=UDim2 .new(0,26,0,26),BackgroundColor3="input",BorderSizePixel=0,Image=aD,ImageColor3=K("accent"),ScaleType=Enum.ScaleType.Fit},cE)
-af(cF,8,"stroke")
-local cG=aa("TextButton",{Position=UDim2 .new(0,40,0,19),Size=UDim2 .new(0,102,0,17),BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text=""},cE)
-ad(cE,10,41,127,1,"stroke",0)
-local function cH(cI,cJ,cK)
-local cL=ae(cE,"...",cI,47,62,16,13,"text")
-Y(cL)
-local cM=ad(cE,cI,66,6,6,cK,0)
-aa("UICorner",{CornerRadius=UDim.new(1,0)},cM)
-ae(cE,cJ,cI+10,62,50,14,10,"muted")
-return cL
+local cA,cB,cC,cD=cz(158,"Discord",aY,k.DISCORD)
+local cE=cz(206,"Website",a1,k.LINK)
+cA.Visible=aS
+cE.Visible=aT
+cC.TextTruncate=Enum.TextTruncate.AtEnd
+cA.ClipsDescendants=true
+local cF=ae(cA,0,0,147,82)
+cF.Visible=false
+local cG=ab("ImageLabel",{Position=b(0,9,0,7),Size=b(0,26,0,26),BackgroundColor3="input",BorderSizePixel=0,Image=aE,ImageColor3=L("accent"),ScaleType=Enum.ScaleType.Fit},cF)
+ag(cG,8,"stroke")
+local cH=ab("TextButton",{Position=b(0,40,0,19),Size=b(0,102,0,17),BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text=""},cF)
+ae(cF,10,41,127,1,"stroke",0)
+local function cI(cJ,cK,cL)
+local cM=af(cF,"...",cJ,47,62,16,13,"text")
+Z(cM)
+local cN=ae(cF,cJ,66,6,6,cL,0)
+ab("UICorner",{CornerRadius=UDim.new(1,0)},cN)
+af(cF,cK,cJ+10,62,50,14,10,"muted")
+return cM
 end
-local cI=cH(12,"Online","success")
-local cJ=cH(80,"Offline","muted")
-local cK=am(cE)
-local cL=am(cu)
-local cM=am(cA)
-local cN,cO,cP,cQ=cy(254,"Information","Tap to view",j.KEY)
-cN.Visible=aT
-local cR=aa("TextButton",{Name="CloseButton",AnchorPoint=Vector2 .new(1,0),Position=UDim2 .new(1,-12,0,12),Size=UDim2 .new(0,26,0,26),BackgroundColor3="card",BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text="",ZIndex=5},b8)
-aa("UICorner",{CornerRadius=UDim.new(0,7)},cR)
-local cS=aa("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,12,0,12),BackgroundTransparency=1,Image=u,ImageColor3=J("muted"),ZIndex=6},cR)
-local cT=aa("TextButton",{Name="ThemeButton",AnchorPoint=Vector2 .new(1,0),Position=UDim2 .new(1,-38,0,12),Size=UDim2 .new(0,26,0,26),BackgroundColor3="card",BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text="",ZIndex=5},b8)
-aa("UICorner",{CornerRadius=UDim.new(0,7)},cT)
-local cU=aa("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,12,0,12),BackgroundTransparency=1,Image=v,ImageColor3=J("muted"),ZIndex=6},cT)
-cT.Visible=aK
+local cJ=cI(12,"Online","success")
+local cK=cI(80,"Offline","muted")
+local cL=an(cF)
+local cM=an(cv)
+local cN=an(cB)
+local cO,cP,cQ,cR=cz(254,"Information","Tap to view",k.KEY)
+cO.Visible=aU
+local cS=ab("TextButton",{Name="CloseButton",AnchorPoint=Vector2 .new(1,0),Position=b(1,-12,0,12),Size=b(0,26,0,26),BackgroundColor3="card",BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text="",ZIndex=5},b9)
+ab("UICorner",{CornerRadius=UDim.new(0,7)},cS)
+local cT=ab("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,12,0,12),BackgroundTransparency=1,Image=v,ImageColor3=K("muted"),ZIndex=6},cS)
+local cU=ab("TextButton",{Name="ThemeButton",AnchorPoint=Vector2 .new(1,0),Position=b(1,-38,0,12),Size=b(0,26,0,26),BackgroundColor3="card",BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text="",ZIndex=5},b9)
+ab("UICorner",{CornerRadius=UDim.new(0,7)},cU)
+local cV=ab("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,0),Size=b(0,12,0,12),BackgroundTransparency=1,Image=w,ImageColor3=K("muted"),ZIndex=6},cU)
+cU.Visible=aL
 do
-local function cV(cW,cX,cY)
-local cZ=aa("TextButton",{Name=cW,Position=UDim2 .new(0,cY,0,71),Size=UDim2 .new(0,22,0,22),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text=cX,TextSize=12,TextColor3="text",FontFace=r,ZIndex=5},b9)
-af(cZ,7,"stroke")
-cZ:FindFirstChildOfClass("UIStroke").ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-return cZ
+local function cW(cX,cY,cZ,c0)
+local c1=ab("TextButton",{Name=cX,Position=b(0,cZ,0,182),Size=b(0,c0,0,26),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text=cY,TextSize=12,TextColor3="text",FontFace=s},b_)
+ag(c1,8,"stroke")
+return c1
 end
-bE.paletteBtn=cV("PaletteButton","🎨",202)
-bE.paletteBtn.Visible=aK
-bE.muteBtn=cV("MuteButton",bE.sounds.enabled and"🔊"or"🔇",228)
-bE.muteBtn.Visible=az.Sounds~=false and H(az.SoundEnabled,true)
+local cX=aA.Sounds~=false and I(aA.SoundEnabled,true)
+bF.paletteBtn=cW("PaletteButton","🎨  Themes",22,cX and 110 or 228)
+bF.paletteBtn.Visible=aL
+bF.muteBtn=cW("MuteButton","",aL and 140 or 22,aL and 110 or 228)
+bF.muteBtn.Visible=cX
+function bF.muteLabel()
+bF.muteBtn.Text=bF.sounds.enabled and"🔊  Sound on"or"🔇  Muted"
 end
-local cV
-local cW=am(bL)
-local cX=am(b8)
-an(cW,0)
-an(cX,0)
-local cY={}
-for cZ,c0 in ipairs({ay or{},l})do
-local c1=c0 .SupportedGames
-if c1==nil then
-c1=c0 .supportedgames
+bF.muteLabel()
 end
-if type(c1)=="table"then
-for c2,c3 in pairs(c1)do
-if type(c3)=="number"then
-cY[c3]=true
-elseif c3 then
-cY[tonumber(c2)or c2]=true
+local cW
+local cX=an(bM)
+local cY=an(b9)
+ao(cX,0)
+ao(cY,0)
+local cZ={}
+for c0,c1 in ipairs({az or{},m})do
+local c2=c1 .SupportedGames
+if c2==nil then
+c2=c1 .supportedgames
+end
+if type(c2)=="table"then
+for c3,c4 in pairs(c2)do
+if type(c4)=="number"then
+cZ[c4]=true
+elseif c4 then
+cZ[tonumber(c3)or c3]=true
 end
 end
 break
 end
 end
 task.spawn(function()
-local cZ,c0=pcall(function()
-return h:GetProductInfo(game.PlaceId)
+local c0,c1=pcall(function()
+return i:GetProductInfo(game.PlaceId)
 end)
-if bu.closing then
+if bv.closing then
 return
 end
-cs.Text=(cZ and type(c0)=="table"and c0 .Name)or"Unknown game"
+ct.Text=(c0 and type(c1)=="table"and c1 .Name)or"Unknown game"
 if game.GameId~=0 then
-cr.Image="rbxthumb://type=GameIcon&id="..game.GameId.."&w=150&h=150"
+cs.Image="rbxthumb://type=GameIcon&id="..game.GameId.."&w=150&h=150"
 end
-if cY[game.PlaceId]then
-ct.Text="Supported"
-ac(ct,"TextColor3","success")
+if cZ[game.PlaceId]then
+cu.Text="Supported"
+ad(cu,"TextColor3","success")
 else
-ct.Text="Not in our list"
-ac(ct,"TextColor3","muted")
+cu.Text="Not in our list"
+ad(cu,"TextColor3","muted")
 end
 end)
-local function cZ()
-local c0,c1=pcall(function()
+local function c0()
+local c1,c2=pcall(function()
 if identifyexecutor then
 return identifyexecutor()
 elseif getexecutorname then
 return getexecutorname()
 end
 end)
-if c0 and c1 and tostring(c1)~=""then
-return tostring(c1)
+if c1 and c2 and tostring(c2)~=""then
+return tostring(c2)
 end
 return"Unknown"
 end
-cv.Text=cZ()
-local function c0(c1,c2,c3)
-if not bu.ready or bu.closing then
+cw.Text=c0()
+local function c1(c2,c3,c4)
+if not bv.ready or bv.closing then
 return false
 end
-local c4=setclipboard or toclipboard
-local c5=c4 and pcall(c4,c1)
-if c5 then
-bH(c2 .." copied","The link is in your clipboard.","success",c3)
+local c5=setclipboard or toclipboard
+local c6=c5 and pcall(c5,c2)
+if c6 then
+if c4=="link"and c3=="Key link"then
+cg.Text="Copied ✓"
+task.delay(1.6,cn)
+end
+bI(c3 .." copied","The link is in your clipboard.","success",c4)
 return true
 end
-bH("Couldn't copy",c1,"warn",c3,5)
+bI("Couldn't copy",c2,"warn",c4,5)
 return false
 end
-local c1=false
-cf.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing then
+local c2=false
+cg.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-if#au>0 then
-local c2=au[av or 1]
-if not c2 then
+if#av>0 then
+local c3=av[aw or 1]
+if not c3 then
 return
 end
-if c2 .url and c2 .url~=""then
-c0(c2 .url,"Key link","link")
+if c3 .url and c3 .url~=""then
+c1(c3 .url,"Key link","link")
 return
 end
-if type(c2 .getKeyLink)=="function"then
-if c1 then
+if type(c3 .getKeyLink)=="function"then
+if c2 then
 return
 end
-c1=true
+c2=true
 task.spawn(function()
-local c3=request or http_request or(syn and syn.request)or(http and http.request)
-local c4={Request=c3}
-for c5,c6 in pairs(c2 .fields or{})do
-c4[c5]=c6
+local c4=request or http_request or(syn and syn.request)or(http and http.request)
+local c5={Request=c4}
+for c6,c7 in pairs(c3 .fields or{})do
+c5[c6]=c7
 end
-local c5,c6,c7=pcall(c2 .getKeyLink,c4)
-c1=false
-if not bu.ready or bu.closing then
+local c6,c7,c8=pcall(c3 .getKeyLink,c5)
+c2=false
+if not bv.ready or bv.closing then
 return
 end
-if c5 and c6 then
-c0(c6,"Key link","link")
+if c6 and c7 then
+c1(c7,"Key link","link")
 else
-bH("Couldn't get a key",tostring((not c5)and c6 or c7 or"Try again."),"warn","link",5)
+bI("Couldn't get a key",tostring((not c6)and c7 or c8 or"Try again."),"warn","link",5)
 end
 end)
 end
 return
 end
-if a_.getKey~=""then
-c0(a_.getKey,"Key link","link")
+if ba.getKey~=""then
+c1(ba.getKey,"Key link","link")
 return
 end
-local c2={}
-for c3,c4 in ipairs(a7)do
-if c4 .GetKeyLink then
-table.insert(c2,function()
-return c4:GetKeyLink()
+local c3={}
+for c4,c5 in ipairs(a8)do
+if c5 .GetKeyLink then
+table.insert(c3,function()
+return c5:GetKeyLink()
 end)
 end
 end
-if bb then
-table.insert(c2,function()
-return bb:GetKeyLink()
+if bc then
+table.insert(c3,function()
+return bc:GetKeyLink()
 end)
 end
-if#c2>0 then
-if c1 then
+if#c3>0 then
+if c2 then
 return
 end
-c1=true
+c2=true
 task.spawn(function()
-local c3,c4
-for c5,c6 in ipairs(c2)do
-local c7,c8,c9=pcall(c6)
-if c7 and c8 then
-c3=c8
+local c4,c5
+for c6,c7 in ipairs(c3)do
+local c8,c9,c_=pcall(c7)
+if c8 and c9 then
+c4=c9
 break
 end
-c4=c7 and c9 or(not c7 and c8)or c4
+c5=c8 and c_ or(not c8 and c9)or c5
 end
-c1=false
-if not bu.ready or bu.closing then
+c2=false
+if not bv.ready or bv.closing then
 return
 end
-if c3 then
-c0(c3,"Key link","link")
-elseif c4=="RATE_LIMITED"then
-bH("Slow down","Wait 5 minutes before requesting another link.","warn","link",5)
+if c4 then
+c1(c4,"Key link","link")
+elseif c5=="RATE_LIMITED"then
+bI("Slow down","Wait 5 minutes before requesting another link.","warn","link",5)
 else
-bH("Couldn't get a link",tostring(c4 or"Unknown error"),"warn","link",5)
+bI("Couldn't get a link",tostring(c5 or"Unknown error"),"warn","link",5)
 end
 end)
 return
 end
-if a_.website~=""then
-c0(a_.website,"Key link","link")
+if ba.website~=""then
+c1(ba.website,"Key link","link")
 return
 end
-bH("No link set","The key link isn't set.","warn","link")
+bI("No link set","The key link isn't set.","warn","link")
 end)
-local c2=request or http_request or(syn and syn.request)or(http and http.request)
-local c3={fetching=false,ok=false,iconLoaded=false,last=0,online=0,offline=0}
-local c4=false
-local function c5()
-local c6=(c4 and c3 .name)or"Discord"
-if cB.Text==c6 then
+local c3=request or http_request or(syn and syn.request)or(http and http.request)
+local c4={fetching=false,ok=false,iconLoaded=false,last=0,online=0,offline=0}
+local c5=false
+local function c6()
+local c7=(c5 and c4 .name)or"Discord"
+if cC.Text==c7 then
 return
 end
-if not bu.ready then
-cB.Text=c6
+if not bv.ready then
+cC.Text=c7
 return
 end
-aj(cB,0.12,{TextTransparency=1})
+ak(cC,0.12,{TextTransparency=1})
 task.delay(0.12,function()
-if bu.closing then
+if bv.closing then
 return
 end
-cB.Text=(c4 and c3 .name)or"Discord"
-aj(cB,0.15,{TextTransparency=0})
+cC.Text=(c5 and c4 .name)or"Discord"
+ak(cC,0.15,{TextTransparency=0})
 end)
 end
-local function c6(c7)
-local c8=tostring(math.floor(c7)):reverse():gsub("(%d%d%d)","%1,"):reverse()
-return(c8:gsub("^,",""))
-end
-local function c7()
-if c3 .ok then
-cI.Text=c6(c3 .online)
-cJ.Text=c6(c3 .offline)
-elseif c3 .fetching then
-cI.Text="..."
-cJ.Text="..."
-else
-cI.Text="N/A"
-cJ.Text="N/A"
-end
+local function c7(c8)
+local c9=tostring(math.floor(c8)):reverse():gsub("(%d%d%d)","%1,"):reverse()
+return(c9:gsub("^,",""))
 end
 local function c8()
-if c3 .fetching then
+if c4 .ok then
+cJ.Text=c7(c4 .online)
+cK.Text=c7(c4 .offline)
+elseif c4 .fetching then
+cJ.Text="..."
+cK.Text="..."
+else
+cJ.Text="N/A"
+cK.Text="N/A"
+end
+end
+local function c9()
+if c4 .fetching then
 return
 end
-c3 .fetching=true
-c7()
-if c2 then
-local c9,c_=pcall(c2,{Url="https://discord.com/api/v10/invites/"..aZ.."?with_counts=true",Method="GET"})
-if c9 and c_ and c_.StatusCode==200 and c_.Body then
-local da,db=pcall(function()
-return g:JSONDecode(c_.Body)
+c4 .fetching=true
+c8()
+if c3 then
+local c_,da=pcall(c3,{Url="https://discord.com/api/v10/invites/"..a0 .."?with_counts=true",Method="GET"})
+if c_ and da and da.StatusCode==200 and da.Body then
+local db,dc=pcall(function()
+return h:JSONDecode(da.Body)
 end)
-if da and type(db)=="table"and db.approximate_member_count then
-local dc=db.approximate_presence_count or 0
-c3 .online=dc
-c3 .offline=math.max(db.approximate_member_count-dc,0)
-c3 .ok=true
-c3 .last=os.clock()
-if type(db.guild)=="table"and db.guild.name then
-c3 .name=db.guild.name
+if db and type(dc)=="table"and dc.approximate_member_count then
+local dd=dc.approximate_presence_count or 0
+c4 .online=dd
+c4 .offline=math.max(dc.approximate_member_count-dd,0)
+c4 .ok=true
+c4 .last=os.clock()
+if type(dc.guild)=="table"and dc.guild.name then
+c4 .name=dc.guild.name
 end
-local dd=db.guild
-local de=getcustomasset or getsynasset
-if dd and dd.icon and not c3 .iconLoaded and writefile and de then
-local df=("https://cdn.discordapp.com/icons/%s/%s.png?size=128"):format(dd.id,dd.icon)
-local dg,dh=pcall(c2,{Url=df,Method="GET"})
-if dg and dh and dh.StatusCode==200 and dh.Body and#dh.Body>0 then
-local di,dj=pcall(function()
-local di="discord_"..aZ..".png"
-if aC and aC~=""then
-if isfolder and makefolder and not isfolder(aC)then
-makefolder(aC)
+local de=dc.guild
+local df=getcustomasset or getsynasset
+if de and de.icon and not c4 .iconLoaded and writefile and df then
+local dg=("https://cdn.discordapp.com/icons/%s/%s.png?size=128"):format(de.id,de.icon)
+local dh,di=pcall(c3,{Url=dg,Method="GET"})
+if dh and di and di.StatusCode==200 and di.Body and#di.Body>0 then
+local dj,dk=pcall(function()
+local dj="discord_"..a0 ..".png"
+if aD and aD~=""then
+if isfolder and makefolder and not isfolder(aD)then
+makefolder(aD)
 end
-di=aC.."/"..di
+dj=aD.."/"..dj
 end
-writefile(di,dh.Body)
-return de(di)
+writefile(dj,di.Body)
+return df(dj)
 end)
-if di and dj then
-cF.Image=dj
-ab(cF,"ImageColor3")
-cF.ImageColor3=a(255,255,255)
-cF.ScaleType=Enum.ScaleType.Crop
-c3 .iconLoaded=true
+if dj and dk then
+cG.Image=dk
+ac(cG,"ImageColor3")
+cG.ImageColor3=a(255,255,255)
+cG.ScaleType=Enum.ScaleType.Crop
+c4 .iconLoaded=true
 end
 end
 end
 end
 end
 end
-c3 .fetching=false
-c7()
-c5()
+c4 .fetching=false
+c8()
+c6()
 end
-if aO then
-task.spawn(c8)
+if aP then
+task.spawn(c9)
 end
-local c9=8
-local c_={}
-if aR then
-table.insert(c_,cz)
-end
+local c_=8
+local da={}
 if aS then
-table.insert(c_,cD)
+table.insert(da,cA)
 end
 if aT then
-table.insert(c_,cN)
+table.insert(da,cE)
 end
-local function da(db)
-local dc=Enum.EasingStyle.Quint
-local dd=c4 and 106 or 148
-if db then
-cx.Position=UDim2 .new(0,20,0,dd)
+if aU then
+table.insert(da,cO)
+end
+local function db(dc)
+local dd=Enum.EasingStyle.Quint
+local de=c5 and 106 or 148
+if dc then
+cy.Position=b(0,20,0,de)
 else
-aj(cx,0.55,{Position=UDim2 .new(0,20,0,dd)},dc)
+ak(cy,0.55,{Position=b(0,20,0,de)},dd)
 end
-local de=c4 and 114 or 158
-for df,dg in ipairs(c_)do
-local dh=(dg==cz and c4)and 82 or 40
-if db then
-dg.Position=UDim2 .new(0,20,0,de)
-dg.Size=UDim2 .new(0,147,0,dh)
+local df=c5 and 114 or 158
+for dg,dh in ipairs(da)do
+local di=(dh==cA and c5)and 82 or 40
+if dc then
+dh.Position=b(0,20,0,df)
+dh.Size=b(0,147,0,di)
 else
-aj(dg,0.55,{Position=UDim2 .new(0,20,0,de),Size=UDim2 .new(0,147,0,dh)},dc)
+ak(dh,0.55,{Position=b(0,20,0,df),Size=b(0,147,0,di)},dd)
 end
-de=de+dh+c9
+df=df+di+c_
 end
 end
-da(true)
-local db=0
-local function dc(dd)
-c4=dd
-c5()
-db+=1
-local de=db
-local df=Enum.EasingStyle.Quint
-da()
-local dg=dd and 40 or 36
-aj(cB,0.4,{Position=UDim2 .new(0,dg,0,6)},df)
-aj(cC,0.4,{Position=UDim2 .new(0,dg,0,21),Size=UDim2 .new(0,dd and 102 or 106,0,13)},df)
-an(cL,dd and 0 or 1,0.25)
-an(cM,dd and 0 or 1,0.2)
-if dd then
-cE.Visible=true
-an(cK,0)
+db(true)
+local dc=0
+local function dd(de)
+c5=de
+c6()
+dc+=1
+local df=dc
+local dg=Enum.EasingStyle.Quint
+db()
+local dh=de and 40 or 36
+ak(cC,0.4,{Position=b(0,dh,0,6)},dg)
+ak(cD,0.4,{Position=b(0,dh,0,21),Size=b(0,de and 102 or 106,0,13)},dg)
+ao(cM,de and 0 or 1,0.25)
+ao(cN,de and 0 or 1,0.2)
+if de then
+cF.Visible=true
+ao(cL,0)
 task.delay(0.15,function()
-if de==db then
-an(cK,1,0.3)
+if df==dc then
+ao(cL,1,0.3)
 end
 end)
-if not c3 .fetching and(not c3 .ok or os.clock()-c3 .last>60)then
-task.spawn(c8)
+if not c4 .fetching and(not c4 .ok or os.clock()-c4 .last>60)then
+task.spawn(c9)
 end
 else
-an(cK,0,0.15)
-aj(cC,0.15,{TextColor3=O.muted})
+ao(cL,0,0.15)
+ak(cD,0.15,{TextColor3=P.muted})
 task.delay(0.17,function()
-if de==db then
-cE.Visible=false
+if df==dc then
+cF.Visible=false
 end
 end)
 end
 end
-if aV then
-c4=true
-db+=1
-da(true)
-cB.Position=UDim2 .new(0,40,0,6)
-cC.Position=UDim2 .new(0,40,0,21)
-cC.Size=UDim2 .new(0,102,0,13)
-an(cL,0)
-an(cM,0)
-cE.Visible=true
+if aW then
+c5=true
+dc+=1
+db(true)
+cC.Position=b(0,40,0,6)
+cD.Position=b(0,40,0,21)
+cD.Size=b(0,102,0,13)
+ao(cM,0)
+ao(cN,0)
+cF.Visible=true
 end
-cz.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing then
-return
-end
-if not aO then
-bH("Not configured","No Discord link has been set.","warn","discord")
-return
-end
-dc(not c4)
-end)
-cG.MouseButton1Click:Connect(function()
-c0(a_.discord,"Discord invite","discord")
-end)
-cG.MouseEnter:Connect(function()
-if c4 then
-aj(cC,0.15,{TextColor3=O.accent})
-end
-end)
-cG.MouseLeave:Connect(function()
-aj(cC,0.15,{TextColor3=O.muted})
-end)
-cD.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing then
+cA.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
 if not aP then
-bH("Not configured","No website link has been set.","warn","link")
+bI("Not configured","No Discord link has been set.","warn","discord")
 return
 end
-c0(a_.website,"Website link","link")
+dd(not c5)
 end)
-cN.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing then
+cH.MouseButton1Click:Connect(function()
+c1(ba.discord,"Discord invite","discord")
+end)
+cH.MouseEnter:Connect(function()
+if c5 then
+ak(cD,0.15,{TextColor3=P.accent})
+end
+end)
+cH.MouseLeave:Connect(function()
+ak(cD,0.15,{TextColor3=P.muted})
+end)
+cE.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-bH("Key history",("Valid: %d   Expired: %d   Last used: %s"):format(br.valid,br.expired,bt(br.last)),"success","key",6)
+if not aQ then
+bI("Not configured","No website link has been set.","warn","link")
+return
+end
+c1(ba.website,"Website link","link")
 end)
-local dd=false
-local de={}
-for df,dg in ipairs(cL)do
-de[dg[1]]=true
+cO.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing then
+return
 end
-for df,dg in ipairs(cM)do
-de[dg[1]]=true
+bI("Key history",("Valid: %d   Expired: %d   Last used: %s"):format(bs.valid,bs.expired,bu(bs.last)),"success","key",6)
+end)
+local de=false
+local df={}
+for dg,dh in ipairs(cM)do
+df[dh[1]]=true
 end
-local function df(dg,dh)
-if c4 and dg>0 then
-local di={}
-for dj,dk in ipairs(cX)do
-if not de[dk[1]]then
-di[#di+1]=dk
+for dg,dh in ipairs(cN)do
+df[dh[1]]=true
+end
+local function dg(dh,di)
+if c5 and dh>0 then
+local dj={}
+for dk,dl in ipairs(cY)do
+if not df[dl[1]]then
+dj[#dj+1]=dl
 end
 end
-an(di,dg,dh)
+ao(dj,dh,di)
 else
-an(cX,dg,dh)
+ao(cY,dh,di)
 end
 end
-local function dg()
-bS.Scale=0.6
-for dh,di in ipairs({bX,bY})do
-di.frame.Visible=false
-di.frame.Size=UDim2 .new(0,0,0,3)
+local function dh()
+bT.Scale=0.6
+for di,dj in ipairs({bY,bZ})do
+dj.frame.Visible=false
+dj.frame.Size=b(0,0,0,3)
 end
-b0 .TextTransparency=1
-b0 .Position=UDim2 .new(0,0,0,162)
-an(b1,0)
-end
-local function dh(di,dj)
-di.frame.Size=UDim2 .new(0,0,0,3)
-di.frame.Position=UDim2 .new(0.5,di.a.X,0.5,di.a.Y)
-di.frame.Visible=true
-local dk=(di.a+di.b)/2
-aj(di.frame,dj,{Size=UDim2 .new(0,di.len,0,3),Position=UDim2 .new(0.5,dk.X,0.5,dk.Y)})
+b1 .TextTransparency=1
+b1 .Position=b(0,0,0,162)
+ao(b2,0)
 end
 local function di(dj,dk)
-local dl=O.confetti
-for dm=1,dj do
-local dn=(dm/dj)*math.pi*2+math.random()*0.3
-local dp=70+math.random()*45
-local dq=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,-12),Size=UDim2 .new(0,math.random(4,7),0,math.random(3,5)),BackgroundColor3=dl[math.random(#dl)],BorderSizePixel=0,Rotation=math.random(0,360),ZIndex=3},bZ)
-aa("UICorner",{CornerRadius=UDim.new(0,2)},dq)
-local dr=0.55+math.random()*0.3
-aj(dq,dr,{Position=UDim2 .new(0.5,math.cos(dn)*dp,0.5,-12+math.sin(dn)*dp*0.85+14),Rotation=dq.Rotation+math.random(-260,260)},Enum.EasingStyle.Quint)
-task.delay(dr*0.6,function()
-aj(dq,dr*0.8,{BackgroundTransparency=1})
-end)
-task.delay(dr*1.5+0.2,function()
-dq:Destroy()
-end)
-end
-if dk then
-local dm,dn=ak(bZ,56,2,O.accent,0.2)
-dm.Position=UDim2 .new(0.5,0,0.5,-12)
-aj(dm,0.7,{Size=UDim2 .new(0,150,0,150)},Enum.EasingStyle.Quint)
-aj(dn,0.7,{Transparency=1})
-task.delay(0.8,function()
-dm:Destroy()
-end)
-end
+dj.frame.Size=b(0,0,0,3)
+dj.frame.Position=b(0.5,dj.a.X,0.5,dj.a.Y)
+dj.frame.Visible=true
+local dl=(dj.a+dj.b)/2
+ak(dj.frame,dk,{Size=b(0,dj.len,0,3),Position=b(0.5,dl.X,0.5,dl.Y)})
 end
 local function dj(dk,dl)
-dd=true
-bu.ready=false
-bG.dismissAll()
-local dm
-task.spawn(function()
-local dn,dp,dq=pcall(bc,dk)
-dm={ok=dn,valid=dp,reason=dq}
+local dm=P.confetti
+for dn=1,dk do
+local dp=(dn/dk)*math.pi*2+math.random()*0.3
+local dq=70+math.random()*45
+local dr=ab("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=b(0.5,0,0.5,-12),Size=b(0,math.random(4,7),0,math.random(3,5)),BackgroundColor3=dm[math.random(#dm)],BorderSizePixel=0,Rotation=math.random(0,360),ZIndex=3},b0)
+ab("UICorner",{CornerRadius=UDim.new(0,2)},dr)
+local ds=0.55+math.random()*0.3
+ak(dr,ds,{Position=b(0.5,math.cos(dp)*dq,0.5,-12+math.sin(dp)*dq*0.85+14),Rotation=dr.Rotation+math.random(-260,260)},Enum.EasingStyle.Quint)
+task.delay(ds*0.6,function()
+ak(dr,ds*0.8,{BackgroundTransparency=1})
 end)
-df(0,0.25)
+task.delay(ds*1.5+0.2,function()
+dr:Destroy()
+end)
+end
+if dl then
+local dn,dp=al(b0,56,2,P.accent,0.2)
+dn.Position=b(0.5,0,0.5,-12)
+ak(dn,0.7,{Size=b(0,150,0,150)},Enum.EasingStyle.Quint)
+ak(dp,0.7,{Transparency=1})
+task.delay(0.8,function()
+dn:Destroy()
+end)
+end
+end
+local function dk(dl,dm)
+de=true
+bv.ready=false
+bH.dismissAll()
+local dn
+task.spawn(function()
+local dp,dq,dr=pcall(bd,dl)
+dn={ok=dp,valid=dq,reason=dr}
+end)
+dg(0,0.25)
 task.wait(0.25)
-b8 .Visible=false
-bL.Position=UDim2 .new(0.5,0,0.5,0)
-bP:Play()
-an(cW,1,0.25)
-local dn=dl and E or D
-local dp=os.clock()
+b9 .Visible=false
+bM.Position=b(0.5,0,0.5,0)
+bQ:Play()
+ao(cX,1,0.25)
+local dp=dm and F or E
+local dq=os.clock()
 repeat
 task.wait()
-until(dm and os.clock()-dp>=dn)or os.clock()-dp>15
-if not(dm and dm.ok and dm.valid)then
-an(cW,0,0.25)
+until(dn and os.clock()-dq>=dp)or os.clock()-dq>15
+if not(dn and dn.ok and dn.valid)then
+ao(cX,0,0.25)
 task.wait(0.25)
-bP:Cancel()
-b8 .Visible=true
-df(1,0.35)
-if dm and dm.ok then
-local dq=dm.reason and tostring(dm.reason)or"That key isn't valid. Get a new one."
-if dq:lower():find("expir")then
-br.expired+=1
-bs()
+bQ:Cancel()
+b9 .Visible=true
+dg(1,0.35)
+if dn and dn.ok then
+local dr=dn.reason and tostring(dn.reason)or"That key isn't valid. Get a new one."
+if dr:lower():find("expir")then
+bs.expired+=1
+bt()
 end
-bH("Invalid key",dq,"error")
+bI("Invalid key",dr,"error")
 else
-local dq=dm and dm.valid and tostring(dm.valid)or"Couldn't check your key. Try again."
-bH("Something went wrong",dq,"error")
+local dr=dn and dn.valid and tostring(dn.valid)or"Couldn't check your key. Try again."
+bI("Something went wrong",dr,"error")
 end
 task.wait(0.35)
-bu.ready=true
-dd=false
+bv.ready=true
+de=false
 return
 end
-cw.Text="Key valid"
-ac(cw,"TextColor3","success")
-b0 .Text=dl and"Saved Key Found!"or"Correct Key!"
-if a9 then
-bf(bi,dk)
+cx.Text="Key valid"
+ad(cx,"TextColor3","success")
+b1 .Text=dm and"Saved Key Found!"or"Correct Key!"
+if a_ then
+bg(bj,dl)
 end
-br.valid+=1
-br.last=os.time()
-bs()
-an(cW,0,0.25)
+bs.valid+=1
+bs.last=os.time()
+bt()
+ao(cX,0,0.25)
 task.wait(0.25)
-bP:Cancel()
-dg()
-bQ.Visible=true
-an(b1,1,0.25)
-aj(bS,0.45,{Scale=1},Enum.EasingStyle.Back)
-task.wait(dl and 0.15 or 0.4)
-dh(bX,0.14)
+bQ:Cancel()
+dh()
+bR.Visible=true
+ao(b2,1,0.25)
+ak(bT,0.45,{Scale=1},Enum.EasingStyle.Back)
+task.wait(dm and 0.15 or 0.4)
+di(bY,0.14)
 task.wait(0.14)
-dh(bY,0.22)
+di(bZ,0.22)
 task.wait(0.22)
-bE.celebrate(bZ)
-if dl then
-di(10,false)
+bF.celebrate(b0)
+if dm then
+dj(10,false)
 else
-di(22,true)
+dj(22,true)
 task.delay(0.3,function()
-di(12,false)
+dj(12,false)
 end)
 end
-task.wait(dl and 0.2 or 1)
-aj(b0,0.3,{TextTransparency=0,Position=UDim2 .new(0,0,0,156)},Enum.EasingStyle.Quint)
-task.wait(dl and 0.35 or 1)
-bv=true
-an(b1,0,0.2)
-aj(b0,0.2,{TextTransparency=1})
+task.wait(dm and 0.2 or 1)
+ak(b1,0.3,{TextTransparency=0,Position=b(0,0,0,156)},Enum.EasingStyle.Quint)
+task.wait(dm and 0.35 or 1)
+bw=true
+ao(b2,0,0.2)
+ak(b1,0.2,{TextTransparency=1})
 task.wait(0.2)
-bQ.Visible=false
-bE.show(false)
-bE.border(false)
-local dq=b7(bG.styleKey())
-b2 .Visible=true
-dq.spin:Play()
-bI.acquire()
-local dr=bw.AbsoluteSize
-local ds,dt
-if dq.top then
-ds=dr.X/2
-dt=12+dq.h/2
+bR.Visible=false
+bF.show(false)
+bF.border(false)
+local dr=b8(bH.styleKey())
+b3 .Visible=true
+dr.spin:Play()
+bJ.acquire()
+local ds=bx.AbsoluteSize
+local dt,du
+if dr.top then
+dt=ds.X/2
+du=12+dr.h/2
 else
-ds=dr.X-16-dq.w/2
-dt=dr.Y-16-dq.h/2
+dt=ds.X-16-dr.w/2
+du=ds.Y-16-dr.h/2
 end
-aj(bx,0.7,{Size=UDim2 .new(0,dq.w,0,dq.h),Position=UDim2 .new(0,ds,0,dt)},Enum.EasingStyle.Quart,Enum.EasingDirection.InOut)
-aj(bz,0.7,{BackgroundColor3=dq.bg,BackgroundTransparency=dq.bgTransparency})
-aj(bA,0.7,{CornerRadius=UDim.new(0,dq.radius)})
-aj(bC,0.4,{GroupTransparency=1})
-aj(by,0.5,{ImageTransparency=1})
-aj(bB,0.5,{Transparency=dq.borderTransparency,Color=dq.border})
+ak(by,0.7,{Size=b(0,dr.w,0,dr.h),Position=b(0,dt,0,du)},Enum.EasingStyle.Quart,Enum.EasingDirection.InOut)
+ak(bA,0.7,{BackgroundColor3=dr.bg,BackgroundTransparency=dr.bgTransparency})
+ak(bB,0.7,{CornerRadius=UDim.new(0,dr.radius)})
+ak(bD,0.4,{GroupTransparency=1})
+ak(bz,0.5,{ImageTransparency=1})
+ak(bC,0.5,{Transparency=dr.borderTransparency,Color=dr.border})
 task.delay(0.35,function()
-an(dq.items,1,0.3)
+ao(dr.items,1,0.3)
 end)
 task.wait(0.75)
-task.wait(dl and 0.2 or 1)
-local du
+task.wait(dm and 0.2 or 1)
+local dv
 task.spawn(function()
-local dv=az.Callback
-if type(dv)=="string"and dv~=""then
+local dw=aA.Callback
+if type(dw)=="string"and dw~=""then
 if not loadstring then
-du="loadstring is not available"
+dv="loadstring is not available"
 return
 end
-local dw,dx=loadstring(dv)
-if not dw then
-du=dx
+local dx,dy=loadstring(dw)
+if not dx then
+dv=dy
 return
 end
-dv=dw
+dw=dx
 end
-if type(dv)=="function"then
-local dw,dx=pcall(dv,dk)
-if not dw then
-du=dx
+if type(dw)=="function"then
+local dx,dy=pcall(dw,dl)
+if not dx then
+dv=dy
 end
 end
 end)
 task.wait(0.3)
-dq.spin:Cancel()
-bI.release()
-an(dq.items,0,0.25)
-aj(bz,0.3,{BackgroundTransparency=1})
-aj(bB,0.3,{Transparency=1})
+dr.spin:Cancel()
+bJ.release()
+ao(dr.items,0,0.25)
+ak(bA,0.3,{BackgroundTransparency=1})
+ak(bC,0.3,{Transparency=1})
 task.wait(0.35)
-if du then
-bH("Script error",tostring(du):sub(1,80),"error",nil,5)
+if dv then
+bI("Script error",tostring(dv):sub(1,80),"error",nil,5)
 task.wait(5.5)
 end
-bw:Destroy()
+bx:Destroy()
 end
-ce.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing or dd then
+local function dl()
+if not bv.ready or bv.closing or de then
 return
 end
-local dk=cd.Text:match("^%s*(.-)%s*$")
-if dk==""then
-bH("Empty key","Paste your key in the box first.","warn","key")
+local dm=ce.Text:match("^%s*(.-)%s*$")
+if dm==""then
+bI("Empty key","Paste your key in the box first.","warn","key")
 return
 end
-dj(dk)
+dk(dm)
+end
+cf.MouseButton1Click:Connect(dl)
+ce.FocusLost:Connect(function(dm)
+if dm then
+dl()
+end
 end)
-cV=function()
-if bu.closing then
+cW=function()
+if bv.closing then
 return
 end
-bu.closing=true
-bu.ready=false
-bG.dismissAll()
-bE.play("Close")
-bE.show(false)
-bE.border(false)
-ao(cS,O.muted)
-aj(cR,0.15,{BackgroundTransparency=1})
-if not aU then
-df(0,0.3)
-aj(bz,0.35,{BackgroundTransparency=1})
-aj(bC,0.35,{GroupTransparency=1})
-aj(bB,0.35,{Transparency=1})
-aj(by,0.35,{ImageTransparency=1})
+bv.closing=true
+bv.ready=false
+bH.dismissAll()
+bF.play("Close")
+bF.show(false)
+bF.border(false)
+ap(cT,P.muted)
+ak(cS,0.15,{BackgroundTransparency=1})
+if not aV then
+dg(0,0.3)
+ak(bA,0.35,{BackgroundTransparency=1})
+ak(bD,0.35,{GroupTransparency=1})
+ak(bC,0.35,{Transparency=1})
+ak(bz,0.35,{ImageTransparency=1})
 task.wait(0.4)
-bw:Destroy()
+bx:Destroy()
 return
 end
-df(0,0.2)
+dg(0,0.2)
 task.wait(0.2)
-b8 .Visible=false
-bK.Position=UDim2 .new(0.5,0,0.5,0)
-aj(bK,0.4,{ImageTransparency=0})
-aj(bB,0.5,{Transparency=0.55})
-aj(bx,0.65,{Size=UDim2 .new(0,aF,0,aF)},Enum.EasingStyle.Quart,Enum.EasingDirection.InOut)
+b9 .Visible=false
+bL.Position=b(0.5,0,0.5,0)
+ak(bL,0.4,{ImageTransparency=0})
+ak(bC,0.5,{Transparency=0.55})
+ak(by,0.65,{Size=b(0,aG,0,aG)},Enum.EasingStyle.Quart,Enum.EasingDirection.InOut)
 task.wait(0.7)
-aj(bz,0.35,{BackgroundTransparency=1})
-aj(bC,0.35,{GroupTransparency=1})
-aj(bK,0.35,{ImageTransparency=1})
-aj(bB,0.35,{Transparency=1})
-aj(by,0.35,{ImageTransparency=1})
+ak(bA,0.35,{BackgroundTransparency=1})
+ak(bD,0.35,{GroupTransparency=1})
+ak(bL,0.35,{ImageTransparency=1})
+ak(bC,0.35,{Transparency=1})
+ak(bz,0.35,{ImageTransparency=1})
 task.wait(0.4)
-bw:Destroy()
+bx:Destroy()
 end
-cR.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing then
+cS.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-task.spawn(cV)
+task.spawn(cW)
 end)
-cR.MouseEnter:Connect(function()
-if not bu.ready or bu.closing then
+cS.MouseEnter:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-aj(cR,0.15,{BackgroundTransparency=0})
-ao(cS,O.text)
+ak(cS,0.15,{BackgroundTransparency=0})
+ap(cT,P.text)
 end)
-cR.MouseLeave:Connect(function()
-if not bu.ready or bu.closing then
+cS.MouseLeave:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-aj(cR,0.15,{BackgroundTransparency=1})
-ao(cS,O.muted)
+ak(cS,0.15,{BackgroundTransparency=1})
+ap(cT,P.muted)
 end)
-cT.MouseEnter:Connect(function()
-if not bu.ready or bu.closing then
+cU.MouseEnter:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-aj(cT,0.15,{BackgroundTransparency=0})
-ao(cU,O.text)
+ak(cU,0.15,{BackgroundTransparency=0})
+ap(cV,P.text)
 end)
-cT.MouseLeave:Connect(function()
-aj(cT,0.15,{BackgroundTransparency=1})
-ao(cU,O.muted)
+cU.MouseLeave:Connect(function()
+ak(cU,0.15,{BackgroundTransparency=1})
+ap(cV,P.muted)
 end)
-local dk=0.8
-local dl=false
-local function dm(dn)
-if not bu.ready or bu.closing or dd or dl then
+local dm=0.8
+local dn=false
+local function dp(dq)
+if not bv.ready or bv.closing or de or dn then
 return
 end
-dl=true
-bu.ready=false
-bG.dismissAll()
-ao(cU,O.muted)
-aj(cT,0.15,{BackgroundTransparency=1})
-df(0,0.25)
+dn=true
+bv.ready=false
+bH.dismissAll()
+ap(cV,P.muted)
+ak(cU,0.15,{BackgroundTransparency=1})
+dg(0,0.25)
 task.wait(0.25)
-b8 .Visible=false
-bL.Position=UDim2 .new(0.5,0,0.5,0)
-bP:Play()
-an(cW,1,0.25)
+b9 .Visible=false
+bM.Position=b(0.5,0,0.5,0)
+bQ:Play()
+ao(cX,1,0.25)
 task.wait(0.4)
-N=(dn and table.find(L,dn))or(N%#L+1)
-local dp=L[N]
-bE.play("Theme")
-bE.show(false)
-ap(dp,dk)
-bE.setTheme(dp)
-bE.show(true)
-bn.theme=dp
-bo()
-task.wait(dk+0.3)
-an(cW,0,0.25)
+O=(dq and table.find(M,dq))or(O%#M+1)
+local dr=M[O]
+bF.play("Theme")
+bF.show(false)
+aq(dr,dm)
+bF.setTheme(dr)
+bF.show(true)
+bo.theme=dr
+bp()
+task.wait(dm+0.3)
+ao(cX,0,0.25)
 task.wait(0.25)
-bP:Cancel()
-b8 .Visible=true
-df(1,0.35)
-bE.typewriter(bE.greet)
-bE.border(true)
-bH("Theme: "..dp,"Theme applied.","info","moon")
+bQ:Cancel()
+b9 .Visible=true
+bF.intro()
+dg(1,0.35)
+bF.typewriter(bF.greet)
+bF.border(true)
+bI("Theme: "..dr,"Theme applied.","info","moon")
 task.wait(0.35)
-bu.ready=true
-dl=false
+bv.ready=true
+dn=false
 end
-cT.MouseButton1Click:Connect(function()
-task.spawn(dm)
+cU.MouseButton1Click:Connect(function()
+task.spawn(dp)
 end)
-bE.switchTheme=dm
+bF.switchTheme=dp
 do
-local dn=aa("CanvasGroup",{Name="ThemePicker",Size=UDim2 .new(1,0,1,0),BackgroundColor3="bg",BorderSizePixel=0,GroupTransparency=1,Visible=false,ZIndex=30},bz)
-aa("UICorner",{CornerRadius=UDim.new(0,10)},dn)
-aa("TextButton",{Size=UDim2 .new(1,0,1,0),BackgroundTransparency=1,Text=""},dn)
-Y(ae(dn,"Choose a theme",18,12,220,22,15,"text"))
-local dp=aa("TextButton",{Position=UDim2 .new(1,-38,0,11),Size=UDim2 .new(0,26,0,26),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text="✕",TextSize=13,TextColor3="text",FontFace=r},dn)
-af(dp,7,"stroke")
-dp:FindFirstChildOfClass("UIStroke").ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-local dq=aa("ScrollingFrame",{Position=UDim2 .new(0,14,0,46),Size=UDim2 .new(1,-24,1,-56),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,ScrollBarImageColor3=a(140,140,140),CanvasSize=UDim2 .new(0,0,0,math.ceil(#L/4)*46+8)},dn)
-aa("UIPadding",{PaddingLeft=UDim.new(0,4),PaddingTop=UDim.new(0,4)},dq)
-aa("UIGridLayout",{CellSize=UDim2 .new(0,100,0,38),CellPadding=UDim2 .new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder},dq)
-local function dr(ds)
-ck()
-bE.pickerOpen=ds
-bE.play(ds and"Open"or"Toggle")
-if ds then
-dn.Visible=true
+local dq=ab("CanvasGroup",{Name="ThemePicker",Size=b(1,0,1,0),BackgroundColor3="bg",BorderSizePixel=0,GroupTransparency=1,Visible=false,ZIndex=30},bA)
+ab("UICorner",{CornerRadius=UDim.new(0,10)},dq)
+ab("TextButton",{Size=b(1,0,1,0),BackgroundTransparency=1,Text=""},dq)
+Z(af(dq,"Choose a theme",18,12,220,22,15,"text"))
+local dr=ab("TextButton",{Position=b(1,-38,0,11),Size=b(0,26,0,26),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text="✕",TextSize=13,TextColor3="text",FontFace=s},dq)
+ag(dr,7,"stroke")
+dr:FindFirstChildOfClass("UIStroke").ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+local ds=ab("ScrollingFrame",{Position=b(0,14,0,46),Size=b(1,-24,1,-56),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,ScrollBarImageColor3=a(140,140,140),CanvasSize=b(0,0,0,math.ceil(#M/4)*46+8)},dq)
+ab("UIPadding",{PaddingLeft=UDim.new(0,4),PaddingTop=UDim.new(0,4)},ds)
+ab("UIGridLayout",{CellSize=b(0,100,0,38),CellPadding=b(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder},ds)
+local dt={}
+local function du(dv)
+cl()
+bF.pickerOpen=dv
+bF.play(dv and"Open"or"Toggle")
+if dv then
+dq.Visible=true
 end
-aj(dn,0.25,{GroupTransparency=ds and 0 or 1})
-if not ds then
+ak(dq,0.25,{GroupTransparency=dv and 0 or 1})
+if dv then
+for dw,dx in ipairs(dt)do
+local dy=dx.name==M[O]
+dx.stroke.Thickness=dy and 3 or 1.5
+dx.button.Text=(dy and"✓ "or dx.icon)..dx.name
+dx.scale.Scale=0.7
+task.delay(math.min(dw,16)*0.015,function()
+ak(dx.scale,0.3,{Scale=1},Enum.EasingStyle.Back)
+end)
+end
+end
+if not dv then
 task.delay(0.27,function()
-if not bE.pickerOpen then
-dn.Visible=false
+if not bF.pickerOpen then
+dq.Visible=false
 end
 end)
 end
 end
-for ds,dt in ipairs(L)do
-local du=M[dt]
-local dv=p.fx[dt]
-local dw=aa("TextButton",{Name=dt,LayoutOrder=ds<=#L-#p.order and 100+ds or ds,BackgroundColor3=du.bg,BorderSizePixel=0,AutoButtonColor=false,Text=(dv and(dv.glyphs[1].." ")or"")..dt,TextSize=12,TextColor3=du.text,TextTruncate=Enum.TextTruncate.AtEnd,FontFace=r},dq)
-aa("UICorner",{CornerRadius=UDim.new(0,8)},dw)
-aa("UIStroke",{Thickness=1.5,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=du.accent},dw)
-local dx=aa("UIScale",{Scale=1},dw)
-dw.MouseEnter:Connect(function()
-bE.play("Hover")
-aj(dx,0.15,{Scale=1.05})
+for dv,dw in ipairs(M)do
+local dx=N[dw]
+local dy=q.fx[dw]
+local dz=ab("TextButton",{Name=dw,LayoutOrder=dv<=#M-#q.order and 100+dv or dv,BackgroundColor3=dx.bg,BorderSizePixel=0,AutoButtonColor=false,Text=(dy and(dy.glyphs[1].." ")or"")..dw,TextSize=11,TextColor3=dx.text,TextTruncate=Enum.TextTruncate.AtEnd,FontFace=s},ds)
+ab("UICorner",{CornerRadius=UDim.new(0,8)},dz)
+local dA=ab("UIStroke",{Thickness=1.5,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=dx.accent},dz)
+local dB=ab("UIScale",{Scale=1},dz)
+table.insert(dt,{name=dw,button=dz,stroke=dA,scale=dB,icon=dy and(dy.glyphs[1].." ")or""})
+dz.MouseEnter:Connect(function()
+bF.play("Hover")
+ak(dB,0.15,{Scale=1.05})
 end)
-dw.MouseLeave:Connect(function()
-aj(dx,0.15,{Scale=1})
+dz.MouseLeave:Connect(function()
+ak(dB,0.15,{Scale=1})
 end)
-dw.MouseButton1Click:Connect(function()
-if not bE.pickerOpen then
+dz.MouseButton1Click:Connect(function()
+if not bF.pickerOpen then
 return
 end
-dr(false)
-task.spawn(dm,dt)
+du(false)
+task.spawn(dp,dw)
 end)
 end
-bE.paletteBtn.MouseButton1Click:Connect(function()
-if bu.ready and not bu.closing and not dd then
-dr(true)
+bF.paletteBtn.MouseButton1Click:Connect(function()
+if bv.ready and not bv.closing and not de then
+du(true)
 end
 end)
-dp.MouseButton1Click:Connect(function()
-dr(false)
+dr.MouseButton1Click:Connect(function()
+du(false)
 end)
 end
-bE.muteBtn.MouseButton1Click:Connect(function()
-if not bu.ready or bu.closing then
+bF.muteBtn.MouseButton1Click:Connect(function()
+if not bv.ready or bv.closing then
 return
 end
-bE.sounds.enabled=not bE.sounds.enabled
-bE.muteBtn.Text=bE.sounds.enabled and"🔊"or"🔇"
-bn.muted=not bE.sounds.enabled
-bo()
-bE.play("Toggle")
+bF.sounds.enabled=not bF.sounds.enabled
+bF.muteLabel()
+bo.muted=not bF.sounds.enabled
+bp()
+bF.play("Toggle")
 end)
 do
-bE.button(ce,{scale=1.06,ripple=true})
-bE.shine(ce)
-bE.button(cf,{scale=1.06,ripple=true,wiggle=ch})
-bE.button(ci,{ripple=true})
-bE.button(cR,{scale=1.18})
-bE.button(cT,{scale=1.18,wiggle=cU})
-bE.button(bE.paletteBtn,{scale=1.18,glow=true})
-bE.button(bE.muteBtn,{scale=1.18,glow=true})
-bE.button(cz,{ripple=true,glow=true})
-bE.button(cD,{ripple=true,glow=true,wiggle=cD:FindFirstChildOfClass("Frame")})
-bE.button(cN,{ripple=true,glow=true,wiggle=cO})
-bE.button(cG,{})
-bE.input(cd,cb)
-bE.keyInput=cb
-bE.shimmer(b_)
+bF.button(cf,{scale=1.06,ripple=true})
+bF.shine(cf)
+bF.button(cg,{scale=1.06,ripple=true,glow=true,wiggle=ci})
+bF.hover(cg,"btn2","btn2Hover")
+bF.button(cj,{ripple=true})
+bF.button(cS,{scale=1.18})
+bF.button(cU,{scale=1.18,wiggle=cV})
+for dq,dr in ipairs({bF.paletteBtn,bF.muteBtn})do
+bF.button(dr,{scale=1.05,glow=true,ripple=true})
+bF.hover(dr,"card","btn2Hover")
+bF.polish(dr)
 end
-bE.setTheme(L[N])
-bw.Parent=game:GetService("CoreGui")
-local function dn()
-if bv then
+bF.polish(cf)
+bF.polish(cg)
+cf.MouseEnter:Connect(function()
+ak(cf,0.15,{BackgroundTransparency=0})
+end)
+cf.MouseLeave:Connect(function()
+ak(cf,0.2,{BackgroundTransparency=0.12})
+end)
+for dq,dr in ipairs({cA,cE,cO})do
+bF.hover(dr,"card","btn2")
+end
+bF.button(cA,{ripple=true,glow=true})
+bF.button(cE,{ripple=true,glow=true,wiggle=cE:FindFirstChildOfClass("Frame")})
+bF.button(cO,{ripple=true,glow=true,wiggle=cP})
+bF.button(cH,{})
+bF.input(ce,cc)
+bF.keyInput=cc
+bF.shimmer(ca)
+function bF.intro()
+local dq={}
+for dr,ds in ipairs(b_:GetChildren())do
+if ds:IsA("GuiObject")and ds~=bF.logo then
+dq[#dq+1]=ds
+end
+end
+dq[#dq+1]=cr
+dq[#dq+1]=cv
+bF.entrance(dq)
+end
+end
+bF.setTheme(M[O])
+pcall(function()
+local dq=game:GetService("CoreGui"):FindFirstChild(bx.Name)
+if dq then
+dq:Destroy()
+end
+end)
+bx.Parent=game:GetService("CoreGui")
+local function dq()
+if bw then
 return
 end
-local dp=bw.AbsoluteSize
-bx.Position=UDim2 .new(0,math.floor(dp.X/2),0,math.floor(dp.Y/2))
+local dr=bx.AbsoluteSize
+by.Position=b(0,math.floor(dr.X/2),0,math.floor(dr.Y/2))
 end
-dn()
-bw:GetPropertyChangedSignal("AbsoluteSize"):Connect(dn)
+dq()
+bx:GetPropertyChangedSignal("AbsoluteSize"):Connect(dq)
 task.spawn(function()
-bE.play("Open")
-if aU then
-bE.show(true)
-bx.Size=UDim2 .new(0,aF-20,0,aF-20)
-aj(bx,0.6,{Size=UDim2 .new(0,aF,0,aF)},Enum.EasingStyle.Quint)
-aj(bz,0.5,{BackgroundTransparency=0})
-aj(bC,0.5,{GroupTransparency=0})
-aj(bK,0.5,{ImageTransparency=0})
-if aI then
-aj(bB,0.5,{Transparency=0.55})
+bF.play("Open")
+if aV then
+bF.show(true)
+by.Size=b(0,aG-20,0,aG-20)
+ak(by,0.6,{Size=b(0,aG,0,aG)},Enum.EasingStyle.Quint)
+ak(bA,0.5,{BackgroundTransparency=0})
+ak(bD,0.5,{GroupTransparency=0})
+ak(bL,0.5,{ImageTransparency=0})
+if aJ then
+ak(bC,0.5,{Transparency=0.55})
 end
-aj(by,0.5,{ImageTransparency=0.6})
-task.wait(aH)
-aj(bB,0.7,{Transparency=1})
-aj(bx,0.85,{Size=UDim2 .new(0,w,0,x)},Enum.EasingStyle.Quint)
-aj(bK,0.7,{Position=UDim2 .new(0.5,0,0.5,-20)},Enum.EasingStyle.Quint)
+ak(bz,0.5,{ImageTransparency=0.6})
+task.wait(aI)
+ak(bC,0.7,{Transparency=1})
+ak(by,0.85,{Size=b(0,x,0,y)},Enum.EasingStyle.Quint)
+ak(bL,0.7,{Position=b(0.5,0,0.5,-20)},Enum.EasingStyle.Quint)
 task.wait(0.35)
-bP:Play()
-an(cW,1,0.4)
-task.wait(aG)
-an(cW,0,0.3)
-aj(bK,0.3,{ImageTransparency=1})
+bQ:Play()
+ao(cX,1,0.4)
+task.wait(aH)
+ao(cX,0,0.3)
+ak(bL,0.3,{ImageTransparency=1})
 task.wait(0.2)
-bP:Cancel()
+bQ:Cancel()
 else
-bx.Size=UDim2 .new(0,w,0,x)
-task.wait(aG)
-aj(bz,0.5,{BackgroundTransparency=0})
-aj(bC,0.5,{GroupTransparency=0})
-aj(by,0.5,{ImageTransparency=0.6})
+by.Size=b(0,x,0,y)
+task.wait(aH)
+ak(bA,0.5,{BackgroundTransparency=0})
+ak(bD,0.5,{GroupTransparency=0})
+ak(bz,0.5,{ImageTransparency=0.6})
 task.wait(0.25)
 end
-while not aE do
+while not aF do
 task.wait()
 end
-b8 .Visible=true
-bE.show(true)
-bE.border(true)
-df(1,0.45)
-bE.typewriter(b_,0.07)
-bE.typewriter(ca)
-bE.typewriter(bE.greet)
+b9 .Visible=true
+bF.show(true)
+bF.border(true)
+bF.intro()
+dg(1,0.45)
+bF.typewriter(ca,0.07)
+bF.typewriter(cb)
+bF.typewriter(bF.greet)
 task.wait(0.3)
-bu.ready=true
-if bj and not dd then
-cd.Text=bj
+bv.ready=true
+if bk and not de then
+ce.Text=bk
 task.wait(0.15)
-dj(bj,true)
+dk(bk,true)
 end
 end)
-local dp={}
-function dp:SetGetkeyTitle(dr)
-aq.SetGetkeyTitle(dr)
+local dr={}
+function dr:SetGetkeyTitle(dt)
+ar.SetGetkeyTitle(dt)
 return self
 end
-function dp:SetGetkeyIcon(dr)
-aq.SetGetkeyIcon(dr)
+function dr:SetGetkeyIcon(dt)
+ar.SetGetkeyIcon(dt)
 return self
 end
-function dp:SetNotifStyle(dr)
-aq.SetNotifStyle(dr)
+function dr:SetNotifStyle(dt)
+ar.SetNotifStyle(dt)
 return self
 end
-dp.NotifStyle=dp.SetNotifStyle
-function dp:GetMethod(dr)
-aq.GetMethod(dr)
+dr.NotifStyle=dr.SetNotifStyle
+function dr:GetMethod(dt)
+ar.GetMethod(dt)
 return self
 end
-function dp:SetUIFont(dr)
-aq.SetUIFont(dr)
+function dr:SetUIFont(dt)
+ar.SetUIFont(dt)
 return self
 end
-function dp:SetTitleFont(dr)
-aq.SetTitleFont(dr)
+function dr:SetTitleFont(dt)
+ar.SetTitleFont(dt)
 return self
 end
-function dp:SetTheme(dr)
+function dr:SetTheme(dt)
 task.spawn(function()
-while bw.Parent and not bu.closing and not bu.ready do
+while bx.Parent and not bv.closing and not bv.ready do
 task.wait(0.1)
 end
-if M[dr]and bw.Parent then
-bE.switchTheme(dr)
+if N[dt]and bx.Parent then
+bF.switchTheme(dt)
 end
 end)
 return self
 end
-function dp:SetSoundEnabled(dr)
-bE.sounds.enabled=dr==true
-bE.muteBtn.Text=bE.sounds.enabled and"🔊"or"🔇"
+function dr:SetSoundEnabled(dt)
+bF.sounds.enabled=dt==true
+bF.muteLabel()
 return self
 end
-function dp:SetVolume(dr)
-bE.sounds.volume=math.clamp(tonumber(dr)or 0.5,0,1)
+function dr:SetVolume(dt)
+bF.sounds.volume=math.clamp(tonumber(dt)or 0.5,0,1)
 return self
 end
-dp.Gui=bw
-return setmetatable(dp,{__index=function(dq,dr)
-local ds=bw[dr]
-if type(ds)=="function"then
-return function(dt,...)
-return ds(bw,...)
+dr.Gui=bx
+return setmetatable(dr,{__index=function(ds,dt)
+local du=bx[dt]
+if type(du)=="function"then
+return function(dv,...)
+return du(bx,...)
 end
 end
-return ds
-end,__newindex=function(dq,dr,ds)
-bw[dr]=ds
+return du
+end,__newindex=function(ds,dt,du)
+bx[dt]=du
 end})
 end
-return aq
+return ar
 end
-b["images/images"]=function()
-local e={FONT="rbxassetid://12187365364",KEY="rbxassetid://96510194465420",SUBMIT="rbxassetid://113692007244654",LINK="rbxassetid://114238209622913",DISCORD="rbxassetid://127255077587058",GLOW="rbxassetid://8992230677",LOGO="rbxassetid://135012855003966",CLOSE_ICON="rbxassetid://110786993356448",MOON_ICON="rbxassetid://83380517901735",SHADOW="rbxassetid://6014261993",GAME_PLACEHOLDER="rbxassetid://74584987850498"}
-return e
+c["images/images"]=function()
+local f={FONT="rbxassetid://12187365364",KEY="rbxassetid://96510194465420",SUBMIT="rbxassetid://113692007244654",LINK="rbxassetid://114238209622913",DISCORD="rbxassetid://127255077587058",GLOW="rbxassetid://8992230677",LOGO="rbxassetid://135012855003966",CLOSE_ICON="rbxassetid://110786993356448",MOON_ICON="rbxassetid://83380517901735",SHADOW="rbxassetid://6014261993",GAME_PLACEHOLDER="rbxassetid://74584987850498"}
+return f
 end
-b["utilities/jnkie"]=function()
-local e="https://jnkie.com/sdk/library.lua"
-local f={}
-f.__index=f
-local function g(h)
+c["utilities/jnkie"]=function()
+local f="https://jnkie.com/sdk/library.lua"
+local g={}
+g.__index=g
+local function h(i)
 if not loadstring then
 return nil,"loadstring is not available"
 end
-local i,j=pcall(function()
-return game:HttpGet(h)
+local j,k=pcall(function()
+return game:HttpGet(i)
 end)
-if not i then
-return nil,tostring(j)
+if not j then
+return nil,tostring(k)
 end
-local k,l=loadstring(j)
-if not k then
-return nil,tostring(l)
+local l,m=loadstring(k)
+if not l then
+return nil,tostring(m)
 end
-local m,n=pcall(k)
-if not m then
-return nil,tostring(n)
+local n,o=pcall(l)
+if not n then
+return nil,tostring(o)
 end
-return n
+return o
 end
-function f.new(h)
-h=h or{}
-local self=setmetatable({},f)
+function g.new(i)
+i=i or{}
+local self=setmetatable({},g)
 self.__isJnkieInstance=true
-self.service=h.Service or h.service
-self.identifier=h.Identifier or h.identifier
-self.provider=h.Provider or h.provider or"Mixed"
+self.service=i.Service or i.service
+self.identifier=i.Identifier or i.identifier
+self.provider=i.Provider or i.provider or"Mixed"
 self.client=nil
 self.loadError=nil
 if not self.service or self.service==""then
@@ -2244,82 +2308,82 @@ warn("[Jnkie] Identifier is missing — check your dashboard for your user ID")
 end
 return self
 end
-function f:_client()
+function g:_client()
 if self.client then
 return self.client
 end
-local i,j=g(e)
-if not i then
-self.loadError=j
-warn("[Jnkie] failed to load SDK: "..tostring(j))
+local j,k=h(f)
+if not j then
+self.loadError=k
+warn("[Jnkie] failed to load SDK: "..tostring(k))
 return nil
 end
-i.service=self.service
-i.identifier=self.identifier
-i.provider=self.provider
-self.client=i
-return i
+j.service=self.service
+j.identifier=self.identifier
+j.provider=self.provider
+self.client=j
+return j
 end
-local function h(i)
-if type(i)~="table"then
+local function i(j)
+if type(j)~="table"then
 return false
 end
-if i.valid==true or i.success==true then
+if j.valid==true or j.success==true then
 return true
 end
-if i.message=="KEY_VALID"or i.message=="KEYLESS"then
+if j.message=="KEY_VALID"or j.message=="KEYLESS"then
 return true
 end
 return false
 end
-function f:CheckKey(j)
-local k=self:_client()
-if not k then
+function g:CheckKey(k)
+local l=self:_client()
+if not l then
 return{valid=false,error=self.loadError or"SDK_LOAD_FAILED"}
 end
-local l,m=pcall(k.check_key,j)
-if not l then
-return{valid=false,error=tostring(m)}
+local m,n=pcall(l.check_key,k)
+if not m then
+return{valid=false,error=tostring(n)}
 end
-if type(m)~="table"then
-return{valid=false,error="UNEXPECTED_RESPONSE: "..tostring(m)}
+if type(n)~="table"then
+return{valid=false,error="UNEXPECTED_RESPONSE: "..tostring(n)}
 end
-m.valid=h(m)
-return m
+n.valid=i(n)
+return n
 end
-function f:GetKeyLink()
-local j=self:_client()
-if not j then
+function g:GetKeyLink()
+local k=self:_client()
+if not k then
 return nil,self.loadError or"SDK_LOAD_FAILED"
 end
-local k,l,m=pcall(j.get_key_link)
-if not k then
-return nil,tostring(l)
+local l,m,n=pcall(k.get_key_link)
+if not l then
+return nil,tostring(m)
 end
-return l,m
+return m,n
 end
-function f:Validator()
-local j=self
-local k=setmetatable({__isJnkie=true,__instance=j},{__call=function(k,l)
-local m=j:CheckKey(l)
-local n=m and(m.error or m.message)
-return m and m.valid==true,n
+function g:Validator()
+local k=self
+local l=setmetatable({__isJnkie=true,__instance=k},{__call=function(l,m)
+local n=k:CheckKey(m)
+local o=n and(n.error or n.message)
+return n and n.valid==true,o
 end})
-return k
+return l
 end
-return f
+return g
 end
-b["utilities/panda"]=function()
-local e="https://secure.pandauth.com/pv4/lib"
-local f={INVALID_KEY="key is invalid or expired.",RATE_LIMITED="you are being rate limited, please wait a moment and try again.",NETWORK="network error, please try again.",NO_SERVICE="Panda ServiceId is missing or invalid.",NO_KEY="key is empty.",NO_HTTP="your executor doesn't support HTTP requests.",IDENTITY="couldn't verify the Panda server identity, please try again later.",PROTOCOL="Panda protocol error, please try again later."}
-local g={}
-g.__index=g
-function g.new(h)
-h=h or{}
-local self=setmetatable({},g)
-local j=h.ServiceId or h.Service or h.serviceId
-self.serviceId=j~=nil and tostring(j)or""
-self.debug=h.Debug==true
+c["utilities/panda"]=function()
+local f="https://secure.pandauth.com/pv4/lib"
+local g={INVALID_KEY="key is invalid or expired.",RATE_LIMITED="you are being rate limited, please wait a moment and try again.",NETWORK="network error, please try again.",NO_SERVICE="Panda ServiceId is missing or invalid.",NO_KEY="key is empty.",NO_HTTP="your executor doesn't support HTTP requests.",IDENTITY="couldn't verify the Panda server identity, please try again later.",PROTOCOL="Panda protocol error, please try again later."}
+local h={}
+h.__index=h
+function h.new(i)
+i=i or{}
+local self=setmetatable({},h)
+local k=i.ServiceId or i.Service or i.serviceId
+self.serviceId=k~=nil and tostring(k)or""
+self.debug=i.Debug==true
 self.lib=nil
 self.loading=false
 if self.serviceId==""then
@@ -2327,7 +2391,7 @@ warn("[Panda] ServiceId is missing — check your Panda dashboard")
 end
 return self
 end
-function g:_load()
+function h:_load()
 while self.loading do
 task.wait(0.1)
 end
@@ -2335,148 +2399,148 @@ if self.lib then
 return self.lib
 end
 if self.serviceId==""then
-return nil,f.NO_SERVICE
+return nil,g.NO_SERVICE
 end
 self.loading=true
-local i,j
-local k,l=pcall(function()
-return game:HttpGet(e)
+local j,k
+local l,m=pcall(function()
+return game:HttpGet(f)
 end)
-if not k or type(l)~="string"or l==""then
-j="couldn't download the Panda library."
+if not l or type(m)~="string"or m==""then
+k="couldn't download the Panda library."
 elseif not loadstring then
-j="loadstring is not available."
+k="loadstring is not available."
 else
-local m,n=loadstring(l)
-if not m then
-j="couldn't load the Panda library: "..tostring(n)
+local n,o=loadstring(m)
+if not n then
+k="couldn't load the Panda library: "..tostring(o)
 else
-local o,p=pcall(m)
-if o and type(p)=="table"and type(p.configure)=="function"then
-local q,r=pcall(p.configure,{serviceId=self.serviceId,debug=self.debug,kickOnDetect=false})
-if q then
-i=p
+local p,q=pcall(n)
+if p and type(q)=="table"and type(q.configure)=="function"then
+local r,s=pcall(q.configure,{serviceId=self.serviceId,debug=self.debug,kickOnDetect=false})
+if r then
+j=q
 else
-j="couldn't configure the Panda library: "..tostring(r)
+k="couldn't configure the Panda library: "..tostring(s)
 end
 else
-j="Panda library failed to initialize."
+k="Panda library failed to initialize."
 end
 end
 end
 self.loading=false
-if i then
-self.lib=i
-return i
+if j then
+self.lib=j
+return j
 end
-return nil,j
+return nil,k
 end
-function g:CheckKey(i)
-i=tostring(i or""):match("^%s*(.-)%s*$")
-if i==""then
-return false,f.NO_KEY
+function h:CheckKey(j)
+j=tostring(j or""):match("^%s*(.-)%s*$")
+if j==""then
+return false,g.NO_KEY
 end
+local k,l=self:_load()
+if not k then
+return false,l
+end
+if type(k.validateEx)=="function"then
+local m,n,o=pcall(k.validateEx,j)
+if not m then
+return false,tostring(n)
+end
+if n==true then
+return true
+end
+return false,g[o]or("Panda error: "..tostring(o))
+end
+local m,n=pcall(k.validate,j)
+if not m then
+return false,tostring(n)
+end
+if type(n)=="table"and n.success==true then
+return true
+end
+local o=type(n)=="table"and(n.reason or n.error)or nil
+return false,g[o]or tostring(o or"key is invalid.")
+end
+function h:GetKeyLink()
 local j,k=self:_load()
 if not j then
-return false,k
+return nil,k
 end
-if type(j.validateEx)=="function"then
-local l,m,n=pcall(j.validateEx,i)
-if not l then
-return false,tostring(m)
-end
-if m==true then
-return true
-end
-return false,f[n]or("Panda error: "..tostring(n))
-end
-local l,m=pcall(j.validate,i)
-if not l then
-return false,tostring(m)
-end
-if type(m)=="table"and m.success==true then
-return true
-end
-local n=type(m)=="table"and(m.reason or m.error)or nil
-return false,f[n]or tostring(n or"key is invalid.")
-end
-function g:GetKeyLink()
-local i,j=self:_load()
-if not i then
-return nil,j
-end
-if type(i.getKeyUrl)~="function"then
+if type(j.getKeyUrl)~="function"then
 return nil,"Panda library has no getKeyUrl."
 end
-local k,l=pcall(i.getKeyUrl)
-if k and type(l)=="string"and l~=""then
-return l
+local l,m=pcall(j.getKeyUrl)
+if l and type(m)=="string"and m~=""then
+return m
 end
 return nil,"Failed to get link."
 end
-return g
+return h
 end
-b["utilities/platoboost"]=function()
-local e=game:GetService("HttpService")
-local f=game:GetService("Players")
-local g=(function()
-local g=2^32;local h=g-1;local function i(j,k)local l,m=0,1;while j~=0 or k~=0 do local n,o=j%2,k%2;local p=(n+o)%2;l=l+p*m;j=math.floor(j/2)k=math.floor(k/2)m=m*2 end;return l%g end;local function j(k,l,m,...)local n;if l then k=k%g;l=l%g;n=i(k,l)if m then n=j(n,m,...)end;return n elseif k then return k%g else return 0 end end;local function k(l,m,n,...)local o;if m then l=l%g;m=m%g;o=(l+m-i(l,m))/2;if n then o=k(o,n,...)end;return o elseif l then return l%g else return h end end;local function l(m)return h-m end;local function m(n,o)if o<0 then return lshift(n,-o)end;return math.floor(n%2^32/2^o)end;local function n(o,p)if p>31 or p<-31 then return 0 end;return m(o%g,p)end;local function o(p,q)if q<0 then return n(p,-q)end;return p*2^q%2^32 end;local function p(q,r)q=q%g;r=r%32;local s=k(q,2^r-1)return n(q,r)+o(s,32-r)end;local q={0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2}local function r(s)return string.gsub(s,".",function(t)return string.format("%02x",string.byte(t))end)end;local function s(t,u)local v=""for w=1,u do local x=t%256;v=string.char(x)..v;t=(t-x)/256 end;return v end;local function t(u,v)local w=0;for x=v,v+3 do w=w*256+string.byte(u,x)end;return w end;local function u(v,w)local x=64-(w+9)%64;w=s(8*w,8)v=v.."\128"..string.rep("\0",x)..w;assert(#v%64==0)return v end;local function v(w)w[1]=0x6a09e667;w[2]=0xbb67ae85;w[3]=0x3c6ef372;w[4]=0xa54ff53a;w[5]=0x510e527f;w[6]=0x9b05688c;w[7]=0x1f83d9ab;w[8]=0x5be0cd19;return w end;local function w(x,y,z)local A={}for B=1,16 do A[B]=t(x,y+(B-1)*4)end;for B=17,64 do local C=A[B-15]local D=j(p(C,7),p(C,18),n(C,3))C=A[B-2]A[B]=(A[B-16]+D+A[B-7]+j(p(C,17),p(C,19),n(C,10)))%g end;local B,C,D,E,F,G,H,I=z[1],z[2],z[3],z[4],z[5],z[6],z[7],z[8]for J=1,64 do local K=j(p(B,2),p(B,13),p(B,22))local L=j(k(B,C),k(B,D),k(C,D))local M=(K+L)%g;local N=j(p(F,6),p(F,11),p(F,25))local O=j(k(F,G),k(l(F),H))local P=(I+N+O+q[J]+A[J])%g;I=H;H=G;G=F;F=(E+P)%g;E=D;D=C;C=B;B=(P+M)%g end;z[1]=(z[1]+B)%g;z[2]=(z[2]+C)%g;z[3]=(z[3]+D)%g;z[4]=(z[4]+E)%g;z[5]=(z[5]+F)%g;z[6]=(z[6]+G)%g;z[7]=(z[7]+H)%g;z[8]=(z[8]+I)%g end;local function x(y)y=u(y,#y)local z=v({})for A=1,#y,64 do w(y,A,z)end;return r(s(z[1],4)..s(z[2],4)..s(z[3],4)..s(z[4],4)..s(z[5],4)..s(z[6],4)..s(z[7],4)..s(z[8],4))end;
-return x
+c["utilities/platoboost"]=function()
+local f=game:GetService("HttpService")
+local g=game:GetService("Players")
+local h=(function()
+local h=2^32;local i=h-1;local function j(k,l)local m,n=0,1;while k~=0 or l~=0 do local o,p=k%2,l%2;local q=(o+p)%2;m=m+q*n;k=math.floor(k/2)l=math.floor(l/2)n=n*2 end;return m%h end;local function k(l,m,n,...)local o;if m then l=l%h;m=m%h;o=j(l,m)if n then o=k(o,n,...)end;return o elseif l then return l%h else return 0 end end;local function l(m,n,o,...)local p;if n then m=m%h;n=n%h;p=(m+n-j(m,n))/2;if o then p=l(p,o,...)end;return p elseif m then return m%h else return i end end;local function m(n)return i-n end;local function n(o,p)if p<0 then return lshift(o,-p)end;return math.floor(o%2^32/2^p)end;local function o(p,q)if q>31 or q<-31 then return 0 end;return n(p%h,q)end;local function p(q,r)if r<0 then return o(q,-r)end;return q*2^r%2^32 end;local function q(r,s)r=r%h;s=s%32;local t=l(r,2^s-1)return o(r,s)+p(t,32-s)end;local r={0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2}local function s(t)return string.gsub(t,".",function(u)return string.format("%02x",string.byte(u))end)end;local function t(u,v)local w=""for x=1,v do local y=u%256;w=string.char(y)..w;u=(u-y)/256 end;return w end;local function u(v,w)local x=0;for y=w,w+3 do x=x*256+string.byte(v,y)end;return x end;local function v(w,x)local y=64-(x+9)%64;x=t(8*x,8)w=w.."\128"..string.rep("\0",y)..x;assert(#w%64==0)return w end;local function w(x)x[1]=0x6a09e667;x[2]=0xbb67ae85;x[3]=0x3c6ef372;x[4]=0xa54ff53a;x[5]=0x510e527f;x[6]=0x9b05688c;x[7]=0x1f83d9ab;x[8]=0x5be0cd19;return x end;local function x(y,z,A)local B={}for C=1,16 do B[C]=u(y,z+(C-1)*4)end;for C=17,64 do local D=B[C-15]local E=k(q(D,7),q(D,18),o(D,3))D=B[C-2]B[C]=(B[C-16]+E+B[C-7]+k(q(D,17),q(D,19),o(D,10)))%h end;local C,D,E,F,G,H,I,J=A[1],A[2],A[3],A[4],A[5],A[6],A[7],A[8]for K=1,64 do local L=k(q(C,2),q(C,13),q(C,22))local M=k(l(C,D),l(C,E),l(D,E))local N=(L+M)%h;local O=k(q(G,6),q(G,11),q(G,25))local P=k(l(G,H),l(m(G),I))local Q=(J+O+P+r[K]+B[K])%h;J=I;I=H;H=G;G=(F+Q)%h;F=E;E=D;D=C;C=(Q+N)%h end;A[1]=(A[1]+C)%h;A[2]=(A[2]+D)%h;A[3]=(A[3]+E)%h;A[4]=(A[4]+F)%h;A[5]=(A[5]+G)%h;A[6]=(A[6]+H)%h;A[7]=(A[7]+I)%h;A[8]=(A[8]+J)%h end;local function y(z)z=v(z,#z)local A=w({})for B=1,#z,64 do x(z,B,A)end;return s(t(A[1],4)..t(A[2],4)..t(A[3],4)..t(A[4],4)..t(A[5],4)..t(A[6],4)..t(A[7],4)..t(A[8],4))end;
+return y
 end)()
-local h={}
-h.__index=h
-local i={"https://api.platoboost.app","https://api.platoboost.com","https://api.platoboost.net"}
-local j=10*60
-local k="you are being rate limited, please wait 20 seconds and try again."
-local l="server returned an invalid status code, please try again later."
-local m={["Content-Type"]="application/json"}
-local n=Random.new()
-local function o()
+local i={}
+i.__index=i
+local j={"https://api.platoboost.app","https://api.platoboost.com","https://api.platoboost.net"}
+local k=10*60
+local l="you are being rate limited, please wait 20 seconds and try again."
+local m="server returned an invalid status code, please try again later."
+local n={["Content-Type"]="application/json"}
+local o=Random.new()
+local function p()
 return request or http_request or(syn and syn.request)or(http and http.request)
 end
-local function p()
-if gethwid then
-local q,r=pcall(gethwid)
-if q and r~=nil and tostring(r)~=""then
-return tostring(r)
-end
-end
-local q=f.LocalPlayer
-return tostring(q and q.UserId or 0)
-end
 local function q()
-local r=table.create(16)
-for s=1,16 do
-r[s]=string.char(n:NextInteger(97,122))
+if gethwid then
+local r,s=pcall(gethwid)
+if r and s~=nil and tostring(s)~=""then
+return tostring(s)
 end
-return table.concat(r)
 end
-local function r(s)
-local t,u=pcall(e.JSONDecode,e,s)
-if t and type(u)=="table"then
-return u
+local r=g.LocalPlayer
+return tostring(r and r.UserId or 0)
+end
+local function r()
+local s=table.create(16)
+for t=1,16 do
+s[t]=string.char(o:NextInteger(97,122))
+end
+return table.concat(s)
+end
+local function s(t)
+local u,v=pcall(f.JSONDecode,f,t)
+if u and type(v)=="table"then
+return v
 end
 return nil
 end
-function h.new(s)
-s=s or{}
-local self=setmetatable({},h)
+function i.new(t)
+t=t or{}
+local self=setmetatable({},i)
 self.__isPlatoboostInstance=true
-local u=s.ServiceId or s.Service or s.service
-self.service=tonumber(u)or u
-self.secret=s.Secret or s.secret
-local v=s.UseNonce
-if v==nil then
-v=s.useNonce
+local v=t.ServiceId or t.Service or t.service
+self.service=tonumber(v)or v
+self.secret=t.Secret or t.secret
+local w=t.UseNonce
+if w==nil then
+w=t.useNonce
 end
-self.useNonce=v~=false
-local w=s.Host or s.host
-if type(w)=="string"and w~=""then
-w=w:gsub("/+$","")
-if not w:match("^https?://")then
-w="https://"..w
+self.useNonce=w~=false
+local x=t.Host or t.host
+if type(x)=="string"and x~=""then
+x=x:gsub("/+$","")
+if not x:match("^https?://")then
+x="https://"..x
 end
-self.host=w
+self.host=x
 end
 self.identifier=nil
 self.requestSending=false
@@ -2490,155 +2554,155 @@ warn("[Platoboost] Secret is missing — keys can't be verified without it")
 end
 return self
 end
-function h:_host()
+function i:_host()
 if self.host then
 return self.host
 end
-local t=o()
-if t then
-for u,v in ipairs(i)do
-local w,x=pcall(t,{Url=v.."/public/connectivity",Method="GET"})
-if w and type(x)=="table"and(x.StatusCode==200 or x.StatusCode==429)then
-self.host=v
+local u=p()
+if u then
+for v,w in ipairs(j)do
+local x,y=pcall(u,{Url=w.."/public/connectivity",Method="GET"})
+if x and type(y)=="table"and(y.StatusCode==200 or y.StatusCode==429)then
+self.host=w
 return self.host
 end
 end
 end
-self.host=i[1]
+self.host=j[1]
 return self.host
 end
-function h:_identifier()
+function i:_identifier()
 if not self.identifier then
-self.identifier=g(p())
+self.identifier=h(q())
 end
 return self.identifier
 end
-function h:_send(t)
-local u=o()
-if not u then
+function i:_send(u)
+local v=p()
+if not v then
 return nil,"your executor doesn't support HTTP requests."
 end
-local v,w=pcall(u,t)
-if not v then
-return nil,tostring(w)
+local w,x=pcall(v,u)
+if not w then
+return nil,tostring(x)
 end
-if type(w)~="table"then
+if type(x)~="table"then
 return nil,"invalid response from server."
 end
-return w
+return x
 end
-function h:GetKeyLink()
-if self.cachedLink and self.cachedTime+j>os.time()then
+function i:GetKeyLink()
+if self.cachedLink and self.cachedTime+k>os.time()then
 return self.cachedLink
 end
 if self.service==nil or self.service==""then
 return nil,"Platoboost ServiceId is missing."
 end
-local t,u=self:_send({Url=self:_host().."/public/start",Method="POST",Body=e:JSONEncode({service=self.service,identifier=self:_identifier()}),Headers=m})
-if not t then
-return nil,u
+local u,v=self:_send({Url=self:_host().."/public/start",Method="POST",Body=f:JSONEncode({service=self.service,identifier=self:_identifier()}),Headers=n})
+if not u then
+return nil,v
 end
-if t.StatusCode==200 then
-local v=r(t.Body)
-if v then
-if v.success==true and type(v.data)=="table"and v.data.url then
-self.cachedLink=v.data.url
+if u.StatusCode==200 then
+local w=s(u.Body)
+if w then
+if w.success==true and type(w.data)=="table"and w.data.url then
+self.cachedLink=w.data.url
 self.cachedTime=os.time()
 return self.cachedLink
 end
-return nil,tostring(v.message or"Failed to get link.")
+return nil,tostring(w.message or"Failed to get link.")
 end
-elseif t.StatusCode==429 then
-return nil,k
+elseif u.StatusCode==429 then
+return nil,l
 end
 return nil,"Failed to get link."
 end
-function h:_integrityOk(t,u)
+function i:_integrityOk(u,v)
 if not self.useNonce then
 return true
 end
-return t.hash==g("true".."-"..u.."-"..tostring(self.secret))
+return u.hash==h("true".."-"..v.."-"..tostring(self.secret))
 end
-function h:_redeem(t)
-local u=q()
-local v={identifier=self:_identifier(),key=t}
+function i:_redeem(u)
+local v=r()
+local w={identifier=self:_identifier(),key=u}
 if self.useNonce then
-v.nonce=u
+w.nonce=v
 end
-local w,x=self:_send({Url=self:_host().."/public/redeem/"..tostring(self.service),Method="POST",Body=e:JSONEncode(v),Headers=m})
-if not w then
-return false,x
+local x,y=self:_send({Url=self:_host().."/public/redeem/"..tostring(self.service),Method="POST",Body=f:JSONEncode(w),Headers=n})
+if not x then
+return false,y
 end
-if w.StatusCode==429 then
-return false,k
-end
-if w.StatusCode~=200 then
+if x.StatusCode==429 then
 return false,l
 end
-local y=r(w.Body)
-if not y then
+if x.StatusCode~=200 then
+return false,m
+end
+local z=s(x.Body)
+if not z then
 return false,"invalid response from server."
 end
-if y.success~=true then
-local z=tostring(y.message or"request failed.")
-if z:sub(1,27)=="unique constraint violation"then
+if z.success~=true then
+local A=tostring(z.message or"request failed.")
+if A:sub(1,27)=="unique constraint violation"then
 return false,"you already have an active key, please wait for it to expire before redeeming it."
 end
-return false,z
+return false,A
 end
-local z=type(y.data)=="table"and y.data or{}
-if z.valid~=true then
+local A=type(z.data)=="table"and z.data or{}
+if A.valid~=true then
 return false,"key is invalid."
 end
-if not self:_integrityOk(z,u)then
+if not self:_integrityOk(A,v)then
 return false,"failed to verify integrity."
 end
 return true
 end
-function h:_verify(t)
-local u=q()
-local v=self:_host()
+function i:_verify(u)
+local v=r()
+local w=self:_host()
 .."/public/whitelist/"
 ..tostring(self.service)
 .."?identifier="
 ..self:_identifier()
 .."&key="
-..e:UrlEncode(t)
+..f:UrlEncode(u)
 if self.useNonce then
-v=v.."&nonce="..u
+w=w.."&nonce="..v
 end
-local w,x=self:_send({Url=v,Method="GET"})
-if not w then
-return false,x
+local x,y=self:_send({Url=w,Method="GET"})
+if not x then
+return false,y
 end
-if w.StatusCode==429 then
-return false,k
-end
-if w.StatusCode~=200 then
+if x.StatusCode==429 then
 return false,l
 end
-local y=r(w.Body)
-if not y then
+if x.StatusCode~=200 then
+return false,m
+end
+local z=s(x.Body)
+if not z then
 return false,"invalid response from server."
 end
-if y.success~=true then
-return false,tostring(y.message or"request failed.")
+if z.success~=true then
+return false,tostring(z.message or"request failed.")
 end
-local z=type(y.data)=="table"and y.data or{}
-if z.valid==true then
-if not self:_integrityOk(z,u)then
+local A=type(z.data)=="table"and z.data or{}
+if A.valid==true then
+if not self:_integrityOk(A,v)then
 return false,"failed to verify integrity."
 end
 return true
 end
-if t:sub(1,4)=="KEY_"then
-return self:_redeem(t)
+if u:sub(1,4)=="KEY_"then
+return self:_redeem(u)
 end
 return false,"key is invalid."
 end
-function h:CheckKey(t)
-t=tostring(t or""):match("^%s*(.-)%s*$")
-if t==""then
+function i:CheckKey(u)
+u=tostring(u or""):match("^%s*(.-)%s*$")
+if u==""then
 return false,"key is empty."
 end
 if self.service==nil or self.service==""then
@@ -2651,668 +2715,710 @@ if self.requestSending then
 return false,"a request is already being sent, please slow down."
 end
 self.requestSending=true
-local u,v,w=pcall(self._verify,self,t)
+local v,w,x=pcall(self._verify,self,u)
 self.requestSending=false
-if not u then
-return false,tostring(v)
+if not v then
+return false,tostring(w)
 end
-return v==true,w
+return w==true,x
 end
-function h:Validator()
-local t=self
-return setmetatable({__isPlatoboost=true,__instance=t},{__call=function(u,v)
-return t:CheckKey(v)
+function i:Validator()
+local u=self
+return setmetatable({__isPlatoboost=true,__instance=u},{__call=function(v,w)
+return u:CheckKey(w)
 end})
 end
-return h
+return i
 end
-b["components/fx/themes"]=function()
-local e=a
-local function f(g,h,i,j,k,l,m,n,o,p,q,r)
-return{bg=g,input=h,card=i,stroke=j,btn2=k,btn2Hover=l,text=m,muted=n,accent=o,warn=e(255,200,110),success=e(125,220,145),error=e(255,115,115),submitBg=p,submitText=q,glowBase=o,glowFrom=o,glowTo=p,confetti=r}
-end
-local g=e(255,255,255)
+c["components/fx/themes"]=function()
+local f=a
+local g=f(255,255,255)
 local h={}
 h.order={"Christmas","Snow","Thanksgiving","Halloween","NewYear","Valentine","Easter","Sakura","Summer","Autumn","Ocean","Galaxy","Neon","Matrix","Sunset","Gold"}
-h.themes={Christmas=f(e(14,32,22),e(10,25,17),e(22,45,31),e(52,86,62),e(32,58,42),e(44,76,56),e(250,246,236),e(160,190,168),e(255,82,82),e(190,30,45),g,{e(230,50,60),e(60,190,100),g,e(255,214,90),e(150,20,35)}),Snow=f(e(22,36,56),e(17,29,47),e(31,48,72),e(62,90,124),e(42,64,92),e(56,82,114),e(240,248,255),e(160,188,214),e(170,225,255),e(120,190,240),e(10,30,50),{g,e(200,232,255),e(140,200,255),e(225,240,255),e(100,160,220)}),Thanksgiving=f(e(38,22,12),e(30,17,9),e(52,31,17),e(94,59,33),e(68,42,23),e(88,55,30),e(255,240,220),e(204,168,132),e(245,158,66),e(184,90,28),g,{e(245,158,66),e(200,70,30),e(255,205,90),e(140,90,40),e(160,40,30)}),Halloween=f(e(18,10,26),e(13,7,20),e(30,17,42),e(62,38,84),e(42,25,58),e(58,35,78),e(245,235,255),e(160,135,185),e(255,138,28),e(230,108,8),e(25,10,4),{e(255,138,28),e(150,70,220),e(110,230,80),g,e(60,30,80)}),NewYear=f(e(9,10,24),e(6,7,18),e(18,20,42),e(54,50,82),e(30,31,60),e(44,45,82),e(255,248,225),e(168,162,190),e(255,207,80),e(228,176,48),e(30,20,0),{e(255,207,80),e(255,90,160),e(80,210,255),g,e(150,110,255)}),Valentine=f(e(46,12,28),e(37,9,22),e(62,18,39),e(108,40,70),e(80,26,51),e(102,36,66),e(255,236,243),e(220,158,184),e(255,105,150),e(224,52,108),g,{e(255,105,150),e(255,180,205),g,e(224,52,108),e(255,60,90)}),Easter=f(e(250,244,255),e(239,231,248),e(243,236,251),e(213,197,232),e(232,221,246),e(219,204,240),e(60,42,82),e(126,108,148),e(150,92,214),e(150,92,214),g,{e(255,160,190),e(150,215,180),e(255,214,110),e(150,190,255),e(190,140,240)}),Sakura=f(e(52,28,40),e(42,22,32),e(68,38,53),e(112,68,90),e(86,50,68),e(106,64,85),e(255,240,245),e(214,170,190),e(255,170,200),e(246,136,178),e(52,14,30),{e(255,170,200),e(255,215,228),g,e(246,136,178),e(170,220,150)}),Summer=f(e(8,54,70),e(6,45,59),e(13,70,89),e(36,112,134),e(19,86,108),e(28,104,128),e(255,250,232),e(160,208,218),e(255,205,66),e(255,150,50),e(46,20,0),{e(255,205,66),e(255,150,50),e(70,220,220),g,e(255,95,120)}),Autumn=f(e(34,26,18),e(27,20,13),e(47,36,24),e(86,68,44),e(62,48,31),e(80,62,40),e(250,238,218),e(188,168,136),e(222,130,56),e(150,72,32),g,{e(222,130,56),e(190,60,40),e(230,190,70),e(120,130,50),e(150,72,32)}),Ocean=f(e(5,24,44),e(3,18,35),e(9,36,62),e(24,70,108),e(13,48,80),e(19,64,104),e(230,248,255),e(130,180,206),e(60,214,226),e(18,140,170),g,{e(60,214,226),e(140,240,235),g,e(50,130,220),e(255,170,120)}),Galaxy=f(e(12,8,28),e(9,6,22),e(22,15,46),e(52,38,96),e(32,23,66),e(46,34,90),e(238,232,255),e(152,140,196),e(190,130,255),e(124,66,220),g,{e(190,130,255),e(100,180,255),e(255,120,220),g,e(124,66,220)}),Neon=f(e(8,8,14),e(5,5,10),e(16,16,28),e(44,44,78),e(24,24,42),e(36,36,62),e(240,255,255),e(136,148,180),e(0,255,224),e(255,40,170),g,{e(0,255,224),e(255,40,170),e(255,240,60),e(130,90,255),g}),Matrix=f(e(2,10,4),e(1,7,2),e(5,20,9),e(18,58,28),e(8,30,13),e(13,44,20),e(200,255,210),e(92,160,108),e(50,255,100),e(20,150,60),g,{e(50,255,100),e(150,255,175),e(20,150,60),g,e(10,90,40)}),Sunset=f(e(40,18,44),e(32,14,36),e(56,26,58),e(102,54,94),e(72,34,72),e(94,46,90),e(255,238,232),e(214,164,178),e(255,142,100),e(232,78,104),g,{e(255,142,100),e(232,78,104),e(255,206,110),e(170,80,190),g}),Gold=f(e(14,12,8),e(10,9,6),e(25,21,13),e(66,55,28),e(36,30,17),e(52,43,22),e(255,244,214),e(168,152,112),e(240,196,76),e(200,156,40),e(24,16,0),{e(240,196,76),e(255,232,150),e(200,156,40),g,e(140,104,20)})}
-h.fx={Christmas={glyphs={"❄","❄","❄","•","🎄","🎁","⭐"},mode="fall",count=34,lights={e(255,60,60),e(70,220,100),e(255,214,70),e(80,170,255)},greet="Merry Christmas 🎄"},Snow={glyphs={"❄","❅","❆","•","•"},mode="fall",count=46,color=g,greet="Stay warm ⛄"},Thanksgiving={glyphs={"🍂","🍁","🍂","🍁","🦃","🌽","🥧"},mode="fall",count=22,greet="Happy Thanksgiving 🦃"},Halloween={glyphs={"🦇","👻","🎃","🕷","•"},mode="rise",count=20,lights={e(255,138,28),e(150,70,220)},greet="Happy Halloween 🎃"},NewYear={glyphs={"✨","•","✦","🎉"},mode="twinkle",count=28,color=e(255,214,110),fireworks=true,lights={e(255,214,80),g},greet="Happy New Year 🎆"},Valentine={glyphs={"❤","💖","💕","🌹"},mode="rise",count=24,color=e(255,105,150),greet="Happy Valentine's 💘"},Easter={glyphs={"🥚","🐰","🌷","🌼","🐣"},mode="fall",count=18,greet="Happy Easter 🐰"},Sakura={glyphs={"🌸","🌸","🌸","•"},mode="fall",count=28,color=e(255,190,212),greet="Hello Spring 🌸"},Summer={glyphs={"○","○","☀","🌴","🍉"},mode="rise",count=22,color=e(190,240,245),greet="Enjoy Summer ☀"},Autumn={glyphs={"🍂","🍁","🍃"},mode="fall",count=24,greet="Cozy Autumn 🍁"},Ocean={glyphs={"○","○","•","🐠","🐚"},mode="rise",count=26,color=e(150,230,240),greet="Dive In 🌊"},Galaxy={glyphs={"✦","✧","•","•","🪐"},mode="twinkle",count=44,color=e(220,200,255),shooting=true,greet="To The Stars 🚀"},Neon={glyphs={"■","▲","●","◆"},mode="rise",count=24,rainbow=true,greet="Welcome Back ⚡"},Matrix={glyphs={"0","1","ア","カ","サ","7","Z"},mode="matrix",count=46,color=e(50,255,100),greet="Wake up..."},Sunset={glyphs={"•","•","✦"},mode="rise",count=30,color=e(255,190,150),shooting=true,greet="Good Evening 🌇"},Gold={glyphs={"✦","✨","•"},mode="twinkle",count=30,color=e(255,220,120),greet="Welcome, VIP 👑"}}
+local i={"bg","input","card","stroke","btn2","btn2Hover","text","muted","accent","warn","success","error","submitBg","submitText","glowBase","glowFrom","glowTo"}
+h.themes={}
+for j,k in pairs({["Amber"]="a0541084440ab0621cce843eba6c26c87a34ffffffffe4c4fffffffff0aad7ffcd6e12126e3206fffffffffffffffffffff0dcffffffffdca0ffb45afff0aa6e3206",["Amethyst"]="1410141813181c161c2820292a242b362f37e9e5ea7d737eebc7f6f0b06c78d28cf07878ebc7f618121ae2dae6ffffffebc7f6ebc7f678d28cfffffff0b06c96beff",["Autumn"]="221a121b140d2f241856442c3e301f503e28faeedabca888de8238ffc86e7ddc91ff7373964820ffffffde8238de8238964820de8238be3c28e6be46788232964820",["Carmim"]="0a0a0a100e0e141111262020201c1c2e2828f0ecec827a7ae62d37f0b06c78d28cf078788b111bffffffff7878ff5a5ac81423e62d37ff7878fffffff0b06c96141e",["Christmas"]="0e20160a1911162d1f34563e203a2a2c4c38faf6eca0bea8ff5252ffc86e7ddc91ff7373be1e2dffffffff5252ff5252be1e2de6323c3cbe64ffffffffd65a961423",["Dark"]="0a0a0a1212121717172e2e2e222222303030ffffff969696fffffff0b06c78d28cf07878424242ffffffffffffffffffd2d2d2ffffffc8c8c88c8c8cf0b06c78d28c",["Easter"]="faf4ffefe7f8f3ecfbd5c5e8e8ddf6dbccf03c2a527e6c94965cd6ffc86e7ddc91ff7373965cd6ffffff965cd6965cd6965cd6ffa0be96d7b4ffd66e96beffbe8cf0",["Galaxy"]="0c081c090616160f2e3426602017422e225aeee8ff988cc4be82ffffc86e7ddc91ff73737c42dcffffffbe82ffbe82ff7c42dcbe82ff64b4ffff78dcffffff7c42dc",["Gold"]="0e0c080a090619150d42371c241e11342b16fff4d6a89870f0c44cffc86e7ddc91ff7373c89c28181000f0c44cf0c44cc89c28f0c44cffe896c89c28ffffff8c6814",["Halloween"]="120a1a0d07141e112a3e26542a193a3a234ef5ebffa087b9ff8a1cffc86e7ddc91ff7373e66c08190a04ff8a1cff8a1ce66c08ff8a1c9646dc6ee650ffffff3c1e50",["Indigo"]="140e3a0f0a2e1c144c322870261d60342a7af0eeff968ecc9684fff0be7878dca0ff788c5440d2ffffffa08cff8c78ff5a46e69684ffc8befffffffff0be785440d2",["Light"]="fffffff0f0f0f5f5f5d8d8d8e8e8e8dadada0a0a0a6e6e6e0a0a0ac474181c9648d23a3a141414ffffff1e1e1e3c3c3c0000000a0a0a5a5a5aa0a0a0e6963232aa64",["Matrix"]="020a04010702051409123a1c081e0d0d2c14c8ffd25ca06c32ff64ffc86e7ddc91ff737314963cffffff32ff6432ff6414963c32ff6496ffaf14963cffffff0a5a28",["Midnight"]="1a2c6812205022387c3e589e2c468e3a56a4ffffffbeccf0ffffffffd68cbeffd7ff96a0345cc4ffffffffffffffffffe2ecffffffffaac8ff6496ffffd68c345cc4",["Neon"]="08080e05050a10101c2c2c4e18182a24243ef0ffff8894b400ffe0ffc86e7ddc91ff7373ff28aaffffff00ffe000ffe0ff28aa00ffe0ff28aafff03c825affffffff",["NewYear"]="090a1806071212142a3632521e1f3c2c2d52fff8e1a8a2beffcf50ffc86e7ddc91ff7373e4b0301e1400ffcf50ffcf50e4b030ffcf50ff5aa050d2ffffffff966eff",["Ocean"]="05182c03122309243e18466c0d3050134068e6f8ff82b4ce3cd6e2ffc86e7ddc91ff7373128caaffffff3cd6e23cd6e2128caa3cd6e28cf0ebffffff3282dcffaa78",["Plant"]="1c5e38174e2e226c413a8c5c2c7a4a388c58ffffffbce2caffffffffd68cc8ffd2ff969660cd7a0e4224ffffffffffffebfff0ffffff96ebaa60cd7affd68cd2ffdc",["Plant-Dark"]="0a0a0a0e100e121613222a241c221d28302aeef2ee7a847c46d66ef0b06c78dc96f07878166534ffffff6eff965af0821eaa4646d66e96f5affffffff0b06c166534",["Sakura"]="341c282a162044263570445a5632446a4055fff0f5d6aabeffaac8ffc86e7ddc91ff7373f688b2340e1effaac8ffaac8f688b2ffaac8ffd7e4fffffff688b2aadc96",["Snow"]="162438111d2f1f30483e5a7c2a405c385272f0f8ffa0bcd6aae1ffffc86e7ddc91ff737378bef00a1e32aae1ffaae1ff78bef0ffffffc8e8ff8cc8ffe1f0ff64a0dc",["Summer"]="083646062d3b0d465924708613566c1c6880fffae8a0d0daffcd42ffc86e7ddc91ff7373ff96322e1400ffcd42ffcd42ff9632ffcd42ff963246dcdcffffffff5f78",["Sunset"]="28122c200e24381a3a66365e4822485e2e5affeee8d6a4b2ff8e64ffc86e7ddc91ff7373e84e68ffffffff8e64ff8e64e84e68ff8e64e84e68ffce6eaa50beffffff",["Thanksgiving"]="26160c1e1109341f115e3b21442a1758371efff0dccca884f59e42ffc86e7ddc91ff7373b85a1cfffffff59e42f59e42b85a1cf59e42c8461effcd5a8c5a28a0281e",["Valentine"]="2e0c1c2509163e12276c2846501a33662442ffecf3dc9eb8ff6996ffc86e7ddc91ff7373e0346cffffffff6996ff6996e0346cff6996ffb4cdffffffe0346cff3c5a",["Violet"]="5e40a24e348c6c4eb4886ccc785ac0886ad0ffffffd6caf2ffffffffd68cc8ffd2ffa0aa3a2070fffffffffffffffffff0e8ffffffffd6beffaa82ffffd68c3a2070"})do
+local l={}
+for m,n,o in k:gmatch("(%x%x)(%x%x)(%x%x)")do
+l[#l+1]=a(tonumber(m,16),tonumber(n,16),tonumber(o,16))
+end
+local m={confetti={}}
+for n,o in ipairs(i)do
+m[o]=l[n]
+end
+for n=1,5 do
+m.confetti[n]=l[#i+n]
+end
+h.themes[j]=m
+end
+h.fx={Christmas={glyphs={"❄","❄","❄","•","🎄","🎁","⭐"},mode="fall",count=34,lights={f(255,60,60),f(70,220,100),f(255,214,70),f(80,170,255)},greet="Merry Christmas 🎄"},Snow={glyphs={"❄","❅","❆","•","•"},mode="fall",count=46,color=g,greet="Stay warm ⛄"},Thanksgiving={glyphs={"🍂","🍁","🍂","🍁","🦃","🌽","🥧"},mode="fall",count=22,greet="Happy Thanksgiving 🦃"},Halloween={glyphs={"🦇","👻","🎃","🕷","•"},mode="rise",count=20,lights={f(255,138,28),f(150,70,220)},greet="Happy Halloween 🎃"},NewYear={glyphs={"✨","•","✦","🎉"},mode="twinkle",count=28,color=f(255,214,110),fireworks=true,lights={f(255,214,80),g},greet="Happy New Year 🎆"},Valentine={glyphs={"❤","💖","💕","🌹"},mode="rise",count=24,color=f(255,105,150),greet="Happy Valentine's 💘"},Easter={glyphs={"🥚","🐰","🌷","🌼","🐣"},mode="fall",count=18,greet="Happy Easter 🐰"},Sakura={glyphs={"🌸","🌸","🌸","•"},mode="fall",count=28,color=f(255,190,212),greet="Hello Spring 🌸"},Summer={glyphs={"○","○","☀","🌴","🍉"},mode="rise",count=22,color=f(190,240,245),greet="Enjoy Summer ☀"},Autumn={glyphs={"🍂","🍁","🍃"},mode="fall",count=24,greet="Cozy Autumn 🍁"},Ocean={glyphs={"○","○","•","🐠","🐚"},mode="rise",count=26,color=f(150,230,240),greet="Dive In 🌊"},Galaxy={glyphs={"✦","✧","•","•","🪐"},mode="twinkle",count=44,color=f(220,200,255),shooting=true,greet="To The Stars 🚀"},Neon={glyphs={"■","▲","●","◆"},mode="rise",count=24,rainbow=true,greet="Welcome Back ⚡"},Matrix={glyphs={"0","1","ア","カ","サ","7","Z"},mode="matrix",count=46,color=f(50,255,100),greet="Wake up..."},Sunset={glyphs={"•","•","✦"},mode="rise",count=30,color=f(255,190,150),shooting=true,greet="Good Evening 🌇"},Gold={glyphs={"✦","✨","•"},mode="twinkle",count=30,color=f(255,220,120),greet="Welcome, VIP 👑"}}
 h.default={glyphs={"•"},mode="rise",count=16,greet="Welcome Back"}
 function h.seasonal()
-local i=os.date("*t")
-local j,k=i.month,i.day
-if(j==12 and k>=29)or(j==1 and k<=6)then
+local j=os.date("*t")
+local k,l=j.month,j.day
+if(k==12 and l>=29)or(k==1 and l<=6)then
 return"NewYear"
-elseif j==12 then
+elseif k==12 then
 return"Christmas"
-elseif j==1 then
+elseif k==1 then
 return"Snow"
-elseif j==2 then
-return k<=15 and"Valentine"or"Snow"
-elseif j==3 or j==5 then
+elseif k==2 then
+return l<=15 and"Valentine"or"Snow"
+elseif k==3 or k==5 then
 return"Sakura"
-elseif j==4 then
+elseif k==4 then
 return"Easter"
-elseif j<=8 then
+elseif k<=8 then
 return"Summer"
-elseif j==9 then
+elseif k==9 then
 return"Autumn"
-elseif j==10 then
+elseif k==10 then
 return"Halloween"
 end
 return"Thanksgiving"
 end
 return h
 end
-b["components/fx/sounds"]=function()
-local e={}
-local f="rbxasset://sounds/electronicpingshort.wav"
-local g="rbxasset://sounds/clickfast.wav"
-local h="rbxasset://sounds/switch.wav"
-local i="rbxasset://sounds/button.wav"
-local j={Hover={g,0.18,{{0,1.6}}},Click={i,0.6,{{0,1.15}}},Type={g,0.25,{{0,2.1}}},Toggle={h,0.6,{{0,1}}},Open={f,0.35,{{0,0.8},{0.09,1},{0.18,1.2}}},Close={f,0.35,{{0,1.1},{0.1,0.75}}},Notify={f,0.35,{{0,1.25}}},Warn={f,0.45,{{0,0.9},{0.14,0.9}}},Error={f,0.55,{{0,0.6},{0.13,0.45}}},Success={f,0.55,{{0,1},{0.1,1.26},{0.2,1.5},{0.32,2}}},Theme={f,0.4,{{0,1.5},{0.08,1.8}}},Firework={h,0.25,{{0,0.6}}}}
-function e.new(k,l,m,n)
-local self={enabled=l,volume=m}
-local p={}
-local function q(r,s,t)
-if not self.enabled or not k.Parent then
+c["components/fx/sounds"]=function()
+local f={}
+local g="rbxasset://sounds/electronicpingshort.wav"
+local h="rbxasset://sounds/clickfast.wav"
+local i="rbxasset://sounds/switch.wav"
+local j="rbxasset://sounds/button.wav"
+local k={Hover={h,0.18,{{0,1.6}}},Click={j,0.6,{{0,1.15}}},Type={h,0.25,{{0,2.1}}},Toggle={i,0.6,{{0,1}}},Open={g,0.35,{{0,0.8},{0.09,1},{0.18,1.2}}},Close={g,0.35,{{0,1.1},{0.1,0.75}}},Notify={g,0.35,{{0,1.25}}},Warn={g,0.45,{{0,0.9},{0.14,0.9}}},Error={g,0.55,{{0,0.6},{0.13,0.45}}},Success={g,0.55,{{0,1},{0.1,1.26},{0.2,1.5},{0.32,2}}},Theme={g,0.4,{{0,1.5},{0.08,1.8}}},Firework={i,0.25,{{0,0.6}}}}
+function f.new(l,m,n,o)
+local self={enabled=m,volume=n}
+local q={}
+local function r(s,t,u)
+if not self.enabled or not l.Parent then
 return
 end
 pcall(function()
-local u=Instance.new("Sound")
-u.SoundId=r
-u.Volume=s*self.volume
-u.PlaybackSpeed=t
-u.Parent=k
-u:Play()
+local v=Instance.new("Sound")
+v.SoundId=s
+v.Volume=t*self.volume
+v.PlaybackSpeed=u
+v.Parent=l
+v:Play()
 task.delay(3,function()
-u:Destroy()
+v:Destroy()
 end)
 end)
 end
-function self.play(r)
-local s=j[r]
-if not s then
+function self.play(s)
+local t=k[s]
+if not t then
 return
 end
-local t=os.clock()
-if p[r]and t-p[r]<0.05 then
+local u=os.clock()
+if q[s]and u-q[s]<0.05 then
 return
 end
-p[r]=t
-local u=n and n[r]
-if u then
-local v=tostring(u)
-if v:match("^%d+$")then
-v="rbxassetid://"..v
+q[s]=u
+local v=o and o[s]
+if v then
+local w=tostring(v)
+if w:match("^%d+$")then
+w="rbxassetid://"..w
 end
-q(v,s[2],1)
+r(w,t[2],1)
 return
 end
-for v,w in ipairs(s[3])do
-if w[1]==0 then
-q(s[1],s[2],w[2])
+for w,x in ipairs(t[3])do
+if x[1]==0 then
+r(t[1],t[2],x[2])
 else
-task.delay(w[1],q,s[1],s[2],w[2])
+task.delay(x[1],r,t[1],t[2],x[2])
 end
 end
 end
 return self
 end
-return e
+return f
 end
-b["components/fx/particles"]=function()
-local e={}
-local f=math.random
-local function g(h,i)
-return h+(i-h)*f()
+c["components/fx/particles"]=function()
+local f={}
+local g=math.random
+local function h(i,j)
+return i+(j-i)*g()
 end
-function e.new(h,i)
+function f.new(i,j)
 local self={}
-local k={}
 local l={}
 local m={}
-local n=nil
-local o,p,q=0,2,1.5
-local function r(s,t,u)
-local v=Instance.new("TextLabel")
-v.AnchorPoint=Vector2 .new(0.5,0.5)
-v.Size=UDim2 .new(0,t+6,0,t+6)
-v.BackgroundTransparency=1
-v.BorderSizePixel=0
-v.Font=Enum.Font.Gotham
-v.Text=s
-v.TextSize=t
-v.TextColor3=u
-v.Parent=h
-return v
+local n={}
+local o=nil
+local p,q,r=0,2,1.5
+local function s(t,u,v)
+local w=Instance.new("TextLabel")
+w.AnchorPoint=Vector2 .new(0.5,0.5)
+w.Size=b(0,u+6,0,u+6)
+w.BackgroundTransparency=1
+w.BorderSizePixel=0
+w.Font=Enum.Font.Gotham
+w.Text=t
+w.TextSize=u
+w.TextColor3=v
+w.Parent=i
+return w
 end
-local function s(t,u,v,w)
-local x=Instance.new("Frame")
-x.AnchorPoint=Vector2 .new(0.5,0.5)
-x.Position=UDim2 .new(t,0,0,u)
-x.Size=UDim2 .new(0,v,0,v)
-x.BackgroundColor3=w
-x.BorderSizePixel=0
-local y=Instance.new("UICorner")
-y.CornerRadius=UDim.new(1,0)
-y.Parent=x
-x.Parent=h
-return x
-end
-local function t(u,v)
-local w=n.mode
-u.x=f()
-u.phase=f()*math.pi*2
-if w=="fall"then
-u.y=v and f()or-0.08
-u.vy=g(0.07,0.2)
-u.sway=g(0.005,0.035)
-u.spin=g(-60,60)
-elseif w=="rise"then
-u.y=v and f()or 1.08
-u.vy=-g(0.05,0.16)
-u.sway=g(0.005,0.04)
-u.spin=g(-25,25)
-elseif w=="matrix"then
-u.y=v and f()or-g(0.05,0.5)
-u.vy=g(0.2,0.55)
-u.sway=0
-u.spin=0
-else
-u.y=f()
-u.vy=g(-0.01,0.01)
-u.sway=0.004
-u.spin=g(-15,15)
-end
-end
-function self.setSpec(u,v)
-n=u
-for w,x in ipairs(k)do
-x.label:Destroy()
-end
-for w,x in ipairs(l)do
-x.dot:Destroy()
-end
-for w in pairs(m)do
-w:Destroy()
-end
-k,l,m={},{},{}
-local w=math.floor(n.count*i)
-for x=1,w do
-local y=n.glyphs[(x-1)%#n.glyphs+1]
-local z=f(9,18)
-if y=="•"then
-z=f(8,16)
-end
-local A=n.color or v[f(#v)]
-local B={label=r(y,z,A),alpha=g(0.25,0.65)}
-B.label.TextTransparency=B.alpha
-t(B,true)
-B.label.Position=UDim2 .new(B.x,0,B.y,0)
-k[#k+1]=B
-end
-if n.lights then
-local x=24
-for y=1,x do
-local z=n.lights[(y-1)%#n.lights+1]
-local A=(y%4==0 or y%4==1)and 4 or 7
-l[#l+1]={dot=s((y-0.5)/x,A,5,z),group=y%3}
-end
-end
+local function t(u,v,w,x)
+local y=Instance.new("Frame")
+y.AnchorPoint=Vector2 .new(0.5,0.5)
+y.Position=b(u,0,0,v)
+y.Size=b(0,w,0,w)
+y.BackgroundColor3=x
+y.BorderSizePixel=0
+local z=Instance.new("UICorner")
+z.CornerRadius=UDim.new(1,0)
+z.Parent=y
+y.Parent=i
+return y
 end
 local function u(v,w)
-m[v]=true
-task.delay(w,function()
-if m[v]then
-m[v]=nil
-v:Destroy()
+local x=o.mode
+v.x=g()
+v.phase=g()*math.pi*2
+if x=="fall"then
+v.y=w and g()or-0.08
+v.vy=h(0.07,0.2)
+v.sway=h(0.005,0.035)
+v.spin=h(-60,60)
+elseif x=="rise"then
+v.y=w and g()or 1.08
+v.vy=-h(0.05,0.16)
+v.sway=h(0.005,0.04)
+v.spin=h(-25,25)
+elseif x=="matrix"then
+v.y=w and g()or-h(0.05,0.5)
+v.vy=h(0.2,0.55)
+v.sway=0
+v.spin=0
+else
+v.y=g()
+v.vy=h(-0.01,0.01)
+v.sway=0.004
+v.spin=h(-15,15)
 end
-end)
 end
-function self.firework(v,w,x,y)
-for z=1,18 do
-local A=(z/18)*math.pi*2
-local B=g(28,55)
-local C=s(w,0,4,y)
-C.Position=UDim2 .new(w,0,x,0)
-v(C,0.8,{Position=UDim2 .new(w,math.cos(A)*B,x,math.sin(A)*B+10),BackgroundTransparency=1,Size=UDim2 .new(0,1,0,1)},Enum.EasingStyle.Quint)
-u(C,0.85)
+function self.setSpec(v,w)
+o=v
+for x,y in ipairs(l)do
+y.label:Destroy()
+end
+for x,y in ipairs(m)do
+y.dot:Destroy()
+end
+for x in pairs(n)do
+x:Destroy()
+end
+l,m,n={},{},{}
+local x=math.floor(o.count*j)
+for y=1,x do
+local z=o.glyphs[(y-1)%#o.glyphs+1]
+local A=g(9,18)
+if z=="•"then
+A=g(8,16)
+end
+local B=o.color or w[g(#w)]
+local C={label=s(z,A,B),alpha=h(0.25,0.65)}
+C.label.TextTransparency=C.alpha
+u(C,true)
+C.label.Position=b(C.x,0,C.y,0)
+l[#l+1]=C
+end
+if o.lights then
+local y=24
+for z=1,y do
+local A=o.lights[(z-1)%#o.lights+1]
+local B=(z%4==0 or z%4==1)and 4 or 7
+m[#m+1]={dot=t((z-0.5)/y,B,5,A),group=z%3}
+end
 end
 end
 local function v(w,x)
-local y,z=g(0.1,0.7),g(0.02,0.4)
-local A=Instance.new("Frame")
-A.AnchorPoint=Vector2 .new(0.5,0.5)
-A.Position=UDim2 .new(y,0,z,0)
-A.Size=UDim2 .new(0,36,0,2)
-A.Rotation=25
-A.BackgroundColor3=x
-A.BorderSizePixel=0
-local B=Instance.new("UIGradient")
-B.Transparency=NumberSequence.new(1,0)
-B.Parent=A
-A.Parent=h
-w(A,0.8,{Position=UDim2 .new(y+0.3,0,z+0.24,0),BackgroundTransparency=1})
-u(A,0.85)
+n[w]=true
+task.delay(x,function()
+if n[w]then
+n[w]=nil
+w:Destroy()
 end
-function self.step(w,x,y,z)
-if not n then
+end)
+end
+function self.firework(w,x,y,z)
+for A=1,18 do
+local B=(A/18)*math.pi*2
+local C=h(28,55)
+local D=t(x,0,4,z)
+D.Position=b(x,0,y,0)
+w(D,0.8,{Position=b(x,math.cos(B)*C,y,math.sin(B)*C+10),BackgroundTransparency=1,Size=b(0,1,0,1)},Enum.EasingStyle.Quint)
+v(D,0.85)
+end
+end
+local function w(x,y)
+local z,A=h(0.1,0.7),h(0.02,0.4)
+local B=Instance.new("Frame")
+B.AnchorPoint=Vector2 .new(0.5,0.5)
+B.Position=b(z,0,A,0)
+B.Size=b(0,36,0,2)
+B.Rotation=25
+B.BackgroundColor3=y
+B.BorderSizePixel=0
+local C=Instance.new("UIGradient")
+C.Transparency=NumberSequence.new(1,0)
+C.Parent=B
+B.Parent=i
+x(B,0.8,{Position=b(z+0.3,0,A+0.24,0),BackgroundTransparency=1})
+v(B,0.85)
+end
+function self.step(x,y,z,A)
+if not o then
 return
 end
-o+=w
-for A,B in ipairs(k)do
-B.y+=B.vy*w
-local C=B.label
-C.Position=UDim2 .new(B.x+math.sin(o*1.3+B.phase)*B.sway,0,B.y,0)
-if B.spin~=0 then
-C.Rotation=math.sin(o*0.8+B.phase)*B.spin
-end
-if n.mode=="twinkle"then
-C.TextTransparency=0.2+0.75*(0.5+0.5*math.sin(o*2.2+B.phase*3))
-elseif n.mode=="matrix"and f()<w*3 then
-C.Text=n.glyphs[f(#n.glyphs)]
-end
-if n.rainbow then
-C.TextColor3=Color3 .fromHSV((o*0.12+B.phase/6.3)%1,0.8,1)
-end
-if B.y>1.1 or B.y<-0.6 or(n.mode=="rise"and B.y<-0.1)then
-t(B,false)
-end
-end
-local A=math.floor(o*2.5)%3
+p+=x
 for B,C in ipairs(l)do
-C.dot.BackgroundTransparency=(C.group==A)and 0 or 0.65
+C.y+=C.vy*x
+local D=C.label
+D.Position=b(C.x+math.sin(p*1.3+C.phase)*C.sway,0,C.y,0)
+if C.spin~=0 then
+D.Rotation=math.sin(p*0.8+C.phase)*C.spin
 end
-if n.shooting and o>=p then
-p=o+g(1.8,4)
-v(x,a(255,255,255))
+if o.mode=="twinkle"then
+D.TextTransparency=0.2+0.75*(0.5+0.5*math.sin(p*2.2+C.phase*3))
+elseif o.mode=="matrix"and g()<x*3 then
+D.Text=o.glyphs[g(#o.glyphs)]
 end
-if n.fireworks and o>=q then
-q=o+g(1.1,2.4)
-self.firework(x,g(0.1,0.9),g(0.12,0.55),y[f(#y)])
-if z then
-z()
+if o.rainbow then
+D.TextColor3=Color3 .fromHSV((p*0.12+C.phase/6.3)%1,0.8,1)
+end
+if C.y>1.1 or C.y<-0.6 or(o.mode=="rise"and C.y<-0.1)then
+u(C,false)
+end
+end
+local B=math.floor(p*2.5)%3
+for C,D in ipairs(m)do
+D.dot.BackgroundTransparency=(D.group==B)and 0 or 0.65
+end
+if o.shooting and p>=q then
+q=p+h(1.8,4)
+w(y,a(255,255,255))
+end
+if o.fireworks and p>=r then
+r=p+h(1.1,2.4)
+self.firework(y,h(0.1,0.9),h(0.12,0.55),z[g(#z)])
+if A then
+A()
 end
 end
 end
 return self
 end
-return e
+return f
 end
-b["components/fx/effects"]=function()
-local e=game:GetService("RunService")
-local f=game:GetService("UserInputService")
-local g=d("components/fx/themes")
-local h=d("components/fx/sounds")
-local i=d("components/fx/particles")
-local j={}
-local k=a(255,255,255)
-local function l(m)
-return m.UserInputType==Enum.UserInputType.MouseButton1 or m.UserInputType==Enum.UserInputType.Touch
+c["components/fx/effects"]=function()
+local f=game:GetService("RunService")
+local g=game:GetService("UserInputService")
+local h=e("components/fx/themes")
+local i=e("components/fx/sounds")
+local j=e("components/fx/particles")
+local k={}
+local l=a(255,255,255)
+local function m(n)
+return n.UserInputType==Enum.UserInputType.MouseButton1 or n.UserInputType==Enum.UserInputType.Touch
 end
-function j.new(m)
-local n,o,p,q,r,s=m.root,m.canvas,m.tween,m.C,m.state,m.cfg
-local t=m.asBool
-local u={}
-local v=t(s.Animations,true)
-local w=t(s.Particles,true)
-local x=math.clamp(tonumber(s.ParticleAmount)or 1,0,3)
-local y=h.new(n,t(s.SoundEnabled,true)and s.Sounds~=false and not m.muted,math.clamp(tonumber(s.Volume)or 0.5,0,1),type(s.Sounds)=="table"and s.Sounds or nil)
-u.sounds=y
-u.play=y.play
-local z=Instance.new("CanvasGroup")
-z.Name="Particles"
-z.Size=UDim2 .new(1,0,1,0)
-z.BackgroundTransparency=1
-z.BorderSizePixel=0
-z.GroupTransparency=1
-z.ZIndex=0
-local A=Instance.new("UICorner")
-A.CornerRadius=UDim.new(0,10)
-A.Parent=z
-z.Parent=o
-local B=i.new(z,w and x or 0)
-local C
-if w and t(s.ScreenParticles,false)then
-local D=Instance.new("Frame")
-D.Name="ScreenParticles"
-D.Size=UDim2 .new(1,0,1,0)
-D.BackgroundTransparency=1
-D.BorderSizePixel=0
-D.ZIndex=0
-D.Visible=false
-D.Parent=n
-C=i.new(D,x*1.4)
-u.screen=D
+function k.new(n)
+local o,p,q,r,s,t=n.root,n.canvas,n.tween,n.C,n.state,n.cfg
+local u=n.asBool
+local v={}
+local w=u(t.Animations,true)
+local x=u(t.Particles,true)
+local y=math.clamp(tonumber(t.ParticleAmount)or 1,0,3)
+local z=i.new(o,u(t.SoundEnabled,true)and t.Sounds~=false and not n.muted,math.clamp(tonumber(t.Volume)or 0.5,0,1),type(t.Sounds)=="table"and t.Sounds or nil)
+v.sounds=z
+v.play=z.play
+local A=Instance.new("CanvasGroup")
+A.Name="Particles"
+A.Size=b(1,0,1,0)
+A.BackgroundTransparency=1
+A.BorderSizePixel=0
+A.GroupTransparency=1
+A.ZIndex=0
+local B=Instance.new("UICorner")
+B.CornerRadius=UDim.new(0,10)
+B.Parent=A
+A.Parent=p
+local C=j.new(A,x and y or 0)
+local D
+if x and u(t.ScreenParticles,false)then
+local E=Instance.new("Frame")
+E.Name="ScreenParticles"
+E.Size=b(1,0,1,0)
+E.BackgroundTransparency=1
+E.BorderSizePixel=0
+E.ZIndex=0
+E.Visible=false
+E.Parent=o
+D=j.new(E,y*1.4)
+v.screen=E
 end
-local D=Instance.new("UIGradient")
-D.Enabled=false
-D.Parent=m.borderStroke
-local E
-local F=false
-local G=g.default
-local H=0
-function u.setTheme(I)
-G=g.fx[I]or g.default
-local J=G
-B.setSpec(J,q.confetti)
-if C then
-C.setSpec(J,q.confetti)
+local E=Instance.new("UIGradient")
+E.Enabled=false
+E.Parent=n.borderStroke
+local F
+local G=false
+local H=h.default
+local I=0
+function v.setTheme(J)
+H=h.fx[J]or h.default
+local K=H
+C.setSpec(K,r.confetti)
+if D then
+D.setSpec(K,r.confetti)
 end
-D.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,q.accent),ColorSequenceKeypoint.new(0.5,q.confetti[2]),ColorSequenceKeypoint.new(1,q.confetti[4])})
-if E then
-E.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,k),ColorSequenceKeypoint.new(0.4,k),ColorSequenceKeypoint.new(0.5,q.accent:Lerp(q.muted,0.35)),ColorSequenceKeypoint.new(0.6,k),ColorSequenceKeypoint.new(1,k)})
+E.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,r.accent),ColorSequenceKeypoint.new(0.5,r.confetti[2]),ColorSequenceKeypoint.new(1,r.confetti[4])})
+if F then
+F.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,l),ColorSequenceKeypoint.new(0.4,l),ColorSequenceKeypoint.new(0.5,r.accent:Lerp(r.muted,0.35)),ColorSequenceKeypoint.new(0.6,l),ColorSequenceKeypoint.new(1,l)})
 end
-if u.greet then
-u.greet.Text=J.greet
-end
-end
-function u.show(I)
-F=I
-p(z,0.4,{GroupTransparency=I and 0 or 1})
-if u.screen then
-u.screen.Visible=I
+if v.greet then
+v.greet.Text=K.greet
 end
 end
-function u.border(I)
-if I then
-D.Enabled=true
-p(m.borderStroke,0.6,{Transparency=0.15,Color=k})
+function v.show(J)
+G=J
+q(A,0.4,{GroupTransparency=J and 0 or 1})
+if v.screen then
+v.screen.Visible=J
+end
+end
+function v.border(J)
+if J then
+E.Enabled=true
+q(n.borderStroke,0.6,{Transparency=0.15,Color=l})
 else
-D.Enabled=false
-m.borderStroke.Color=q.accent
+E.Enabled=false
+n.borderStroke.Color=r.accent
 end
 end
-local I=e.Heartbeat:Connect(function(I)
-if not F then
+local J=f.Heartbeat:Connect(function(J)
+if not G then
 return
 end
-I=math.min(I,0.1)
-B.step(I,p,q.confetti,function()
-u.play("Firework")
+J=math.min(J,0.1)
+C.step(J,q,r.confetti,function()
+v.play("Firework")
 end)
-if C then
-C.step(I,p,q.confetti)
+if D then
+D.step(J,q,r.confetti)
 end
-if v then
-H=(H+I*70)%360
-D.Rotation=H
-if E then
-E.Offset=Vector2 .new(((os.clock()*0.55)%2.6)-1.3,0)
+if w then
+I=(I+J*70)%360
+E.Rotation=I
+if F then
+F.Offset=Vector2 .new(((os.clock()*0.55)%2.6)-1.3,0)
 end
-if u.logo then
-u.logo.Rotation=math.sin(os.clock()*1.6)*5
-u.logo.Position=UDim2 .new(0,22,0,20+math.floor(math.sin(os.clock()*2.2)*2+0.5))
+if v.logo then
+v.logo.Rotation=math.sin(os.clock()*1.6)*5
+v.logo.Position=b(0,22,0,20+math.floor(math.sin(os.clock()*2.2)*2+0.5))
 end
 end
 end)
-n.Destroying:Connect(function()
-I:Disconnect()
+o.Destroying:Connect(function()
+J:Disconnect()
 end)
-function u.shimmer(J)
-if not v then
+function v.shimmer(K)
+if not w then
 return
 end
-E=Instance.new("UIGradient")
-E.Parent=J
+F=Instance.new("UIGradient")
+F.Parent=K
 end
-function u.typewriter(J,K)
-if not v or not J then
+function v.typewriter(K,L)
+if not w or not K then
 return
 end
-local L=J.Text
-local M=utf8 .len(L)or#L
-J.MaxVisibleGraphemes=0
+local M=K.Text
+local N=utf8 .len(M)or#M
+K.MaxVisibleGraphemes=0
 task.spawn(function()
-for N=1,M do
-if J.Parent==nil or J.Text~=L then
+for O=1,N do
+if K.Parent==nil or K.Text~=M then
 break
 end
-J.MaxVisibleGraphemes=N
-if N%2==0 then
-u.play("Type")
+K.MaxVisibleGraphemes=O
+if O%2==0 then
+v.play("Type")
 end
-task.wait(K or 0.045)
+task.wait(L or 0.045)
 end
-J.MaxVisibleGraphemes=-1
+K.MaxVisibleGraphemes=-1
 end)
 end
-local function J(K,L)
-local M=K:FindFirstChildOfClass("UIPadding")
-local N=M and M.PaddingLeft.Offset or 0
-local O=M and M.PaddingTop.Offset or 0
-local P=K.AbsolutePosition
-local Q=L.Position.X-P.X-N
-local R=L.Position.Y-P.Y-O
-local S=Instance.new("Frame")
-S.Name="Ripple"
-S.AnchorPoint=Vector2 .new(0.5,0.5)
-S.Position=UDim2 .new(0,Q,0,R)
-S.Size=UDim2 .new(0,0,0,0)
-S.BackgroundColor3=q.text
-S.BackgroundTransparency=0.7
-S.BorderSizePixel=0
-local T=Instance.new("UICorner")
-T.CornerRadius=UDim.new(1,0)
-T.Parent=S
-S.Parent=K
-local U=math.max(K.AbsoluteSize.X,K.AbsoluteSize.Y)*1.6
-p(S,0.5,{Size=UDim2 .new(0,U,0,U),BackgroundTransparency=1})
+local function K(L,M)
+local N=L:FindFirstChildOfClass("UIPadding")
+local O=N and N.PaddingLeft.Offset or 0
+local P=N and N.PaddingTop.Offset or 0
+local Q=L.AbsolutePosition
+local R=M.Position.X-Q.X-O
+local S=M.Position.Y-Q.Y-P
+local T=Instance.new("Frame")
+T.Name="Ripple"
+T.AnchorPoint=Vector2 .new(0.5,0.5)
+T.Position=b(0,R,0,S)
+T.Size=b(0,0,0,0)
+T.BackgroundColor3=r.text
+T.BackgroundTransparency=0.7
+T.BorderSizePixel=0
+local U=Instance.new("UICorner")
+U.CornerRadius=UDim.new(1,0)
+U.Parent=T
+T.Parent=L
+local V=math.max(L.AbsoluteSize.X,L.AbsoluteSize.Y)*1.6
+q(T,0.5,{Size=b(0,V,0,V),BackgroundTransparency=1})
 task.delay(0.55,function()
-S:Destroy()
+T:Destroy()
 end)
 end
-function u.button(K,L)
-L=L or{}
-local M
-if L.scale and v then
-local N,O,P=K.AnchorPoint,K.Position,K.Size
-K.Position=UDim2 .new(O.X.Scale+(0.5-N.X)*P.X.Scale,O.X.Offset+math.floor((0.5-N.X)*P.X.Offset),O.Y.Scale+(0.5-N.Y)*P.Y.Scale,O.Y.Offset+math.floor((0.5-N.Y)*P.Y.Offset))
-K.AnchorPoint=Vector2 .new(0.5,0.5)
-M=Instance.new("UIScale")
-M.Parent=K
+function v.button(L,M)
+M=M or{}
+local N
+if M.scale and w then
+local O,P,Q=L.AnchorPoint,L.Position,L.Size
+L.Position=b(P.X.Scale+(0.5-O.X)*Q.X.Scale,P.X.Offset+math.floor((0.5-O.X)*Q.X.Offset),P.Y.Scale+(0.5-O.Y)*Q.Y.Scale,P.Y.Offset+math.floor((0.5-O.Y)*Q.Y.Offset))
+L.AnchorPoint=Vector2 .new(0.5,0.5)
+N=Instance.new("UIScale")
+N.Parent=L
 end
-if L.ripple and v then
-K.ClipsDescendants=true
+if M.ripple and w then
+L.ClipsDescendants=true
 end
-local N=false
-local function O(P,Q)
-if M then
-p(M,Q,{Scale=P},Enum.EasingStyle.Back)
+local O=false
+local function P(Q,R)
+if N then
+q(N,R,{Scale=Q},Enum.EasingStyle.Back)
 end
 end
-K.MouseEnter:Connect(function()
-if not r.ready or r.closing then
+L.MouseEnter:Connect(function()
+if not s.ready or s.closing then
 return
 end
-N=true
-if not L.silent then
-u.play("Hover")
+O=true
+if not M.silent then
+v.play("Hover")
 end
-O(L.scale,0.2)
-local P=L.glow and K:FindFirstChildOfClass("UIStroke")
-if P then
-p(P,0.2,{Color=q.accent})
+P(M.scale,0.2)
+local Q=M.glow and L:FindFirstChildOfClass("UIStroke")
+if Q then
+q(Q,0.2,{Color=r.accent})
 end
-if L.wiggle and v then
-p(L.wiggle,0.1,{Rotation=-18})
+if M.wiggle and w then
+q(M.wiggle,0.1,{Rotation=-18})
 task.delay(0.1,function()
-p(L.wiggle,0.12,{Rotation=14})
+q(M.wiggle,0.12,{Rotation=14})
 task.delay(0.12,function()
-p(L.wiggle,0.18,{Rotation=0},Enum.EasingStyle.Back)
+q(M.wiggle,0.18,{Rotation=0},Enum.EasingStyle.Back)
 end)
 end)
 end
 end)
-K.MouseLeave:Connect(function()
-N=false
-O(1,0.2)
-local P=L.glow and K:FindFirstChildOfClass("UIStroke")
-if P then
-p(P,0.2,{Color=q.stroke})
+L.MouseLeave:Connect(function()
+O=false
+P(1,0.2)
+local Q=M.glow and L:FindFirstChildOfClass("UIStroke")
+if Q then
+q(Q,0.2,{Color=r.stroke})
 end
 end)
-K.InputBegan:Connect(function(P)
-if not l(P)or not r.ready or r.closing then
+L.InputBegan:Connect(function(Q)
+if not m(Q)or not s.ready or s.closing then
 return
 end
-if not L.silent then
-u.play("Click")
+if not M.silent then
+v.play("Click")
 end
-O(0.93,0.08)
-if L.ripple and v then
-J(K,P)
-end
-end)
-K.InputEnded:Connect(function(P)
-if l(P)then
-O(N and L.scale or 1,0.25)
+P(0.93,0.08)
+if M.ripple and w then
+K(L,Q)
 end
 end)
+L.InputEnded:Connect(function(Q)
+if m(Q)then
+P(O and M.scale or 1,0.25)
 end
-function u.shine(K)
-if not v then
+end)
+end
+function v.shine(L)
+if not w then
 return
 end
-local L=K:FindFirstChildOfClass("UIPadding")
-local M=L and L.PaddingLeft.Offset or 0
-K.ClipsDescendants=true
-local N=Instance.new("Frame")
-N.Name="Shine"
-N.Size=UDim2 .new(0,28,2,0)
-N.AnchorPoint=Vector2 .new(0.5,0.5)
-N.Position=UDim2 .new(0,-M-40,0.5,0)
-N.Rotation=20
-N.BackgroundColor3=k
-N.BackgroundTransparency=0.65
-N.BorderSizePixel=0
-local O=Instance.new("UIGradient")
-O.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0),NumberSequenceKeypoint.new(1,1)})
-O.Parent=N
-N.Parent=K
+local M=L:FindFirstChildOfClass("UIPadding")
+local N=M and M.PaddingLeft.Offset or 0
+L.ClipsDescendants=true
+local O=Instance.new("Frame")
+O.Name="Shine"
+O.Size=b(0,28,2,0)
+O.AnchorPoint=Vector2 .new(0.5,0.5)
+O.Position=b(0,-N-40,0.5,0)
+O.Rotation=20
+O.BackgroundColor3=l
+O.BackgroundTransparency=0.65
+O.BorderSizePixel=0
+local P=Instance.new("UIGradient")
+P.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0),NumberSequenceKeypoint.new(1,1)})
+P.Parent=O
+O.Parent=L
 task.spawn(function()
-while N.Parent and n.Parent do
+while O.Parent do
 task.wait(2.8)
-if F and r.ready and not r.closing then
-N.Visible=true
-N.Position=UDim2 .new(0,-M-40,0.5,0)
-p(N,0.7,{Position=UDim2 .new(1,40,0.5,0)},Enum.EasingStyle.Sine)
+if G and s.ready and not s.closing then
+O.Visible=true
+O.Position=b(0,-N-40,0.5,0)
+q(O,0.7,{Position=b(1,40,0.5,0)},Enum.EasingStyle.Sine)
 task.wait(0.75)
 end
-N.Visible=false
+O.Visible=false
 end
 end)
-N.Visible=false
+O.Visible=false
 end
-function u.input(K,L)
-K.Focused:Connect(function()
-local M=L:FindFirstChildOfClass("UIStroke")
-if M then
-p(M,0.2,{Color=q.accent,Thickness=2})
+function v.polish(L)
+local M=Instance.new("UIGradient")
+M.Rotation=90
+M.Color=ColorSequence.new(l,a(205,205,205))
+M.Parent=L
 end
-u.play("Toggle")
-end)
-K.FocusLost:Connect(function()
-local M=L:FindFirstChildOfClass("UIStroke")
-if M then
-p(M,0.2,{Color=q.stroke,Thickness=1})
+function v.hover(L,M,N)
+L.MouseEnter:Connect(function()
+if s.ready and not s.closing then
+q(L,0.15,{BackgroundColor3=r[N]})
 end
 end)
-K:GetPropertyChangedSignal("Text"):Connect(function()
-if f:GetFocusedTextBox()==K then
-u.play("Type")
-end
+L.MouseLeave:Connect(function()
+q(L,0.2,{BackgroundColor3=r[M]})
 end)
 end
-local K=false
-function u.shake(L)
-if K or not v then
+local L={}
+function v.entrance(M)
+if not w then
 return
 end
-K=true
-local M=L.Position
+for N,O in ipairs(M)do
+L[O]=L[O]or O.Position
+local P=L[O]
+O.Position=P+b(0,0,0,14)
+task.delay(N*0.025,function()
+q(O,0.4,{Position=P},Enum.EasingStyle.Back)
+end)
+end
+end
+function v.input(M,N)
+M.Focused:Connect(function()
+local O=N:FindFirstChildOfClass("UIStroke")
+if O then
+q(O,0.2,{Color=r.accent,Thickness=2})
+end
+v.play("Toggle")
+end)
+M.FocusLost:Connect(function()
+local O=N:FindFirstChildOfClass("UIStroke")
+if O then
+q(O,0.2,{Color=r.stroke,Thickness=1})
+end
+end)
+M:GetPropertyChangedSignal("Text"):Connect(function()
+if g:GetFocusedTextBox()==M then
+v.play("Type")
+end
+end)
+end
+local M=false
+function v.shake(N)
+if M or not w then
+return
+end
+M=true
+local O=N.Position
 task.spawn(function()
-for N,O in ipairs({-9,8,-6,5,-3,2,0})do
-p(L,0.045,{Position=M+UDim2 .new(0,O,0,0)})
+for P,Q in ipairs({-9,8,-6,5,-3,2,0})do
+q(N,0.045,{Position=O+b(0,Q,0,0)})
 task.wait(0.05)
 end
-L.Position=M
-K=false
+N.Position=O
+M=false
 end)
 end
-function u.celebrate(L)
-u.play("Success")
-if not v then
+function v.celebrate(N)
+v.play("Success")
+if not w then
 return
 end
-for M=1,20 do
-local N=(M/20)*math.pi*2
-local O=80+math.random()*100
-local P=Instance.new("TextLabel")
-P.AnchorPoint=Vector2 .new(0.5,0.5)
-P.Position=UDim2 .new(0.5,0,0.5,-12)
-P.Size=UDim2 .new(0,24,0,24)
-P.BackgroundTransparency=1
-P.Text=G.glyphs[(M-1)%#G.glyphs+1]
-P.TextSize=math.random(12,20)
-P.TextColor3=q.confetti[math.random(#q.confetti)]
-P.ZIndex=4
-P.Parent=L
-p(P,1,{Position=UDim2 .new(0.5,math.cos(N)*O,0.5,-12+math.sin(N)*O*0.6),Rotation=math.random(-180,180)},Enum.EasingStyle.Quint)
+for O=1,20 do
+local P=(O/20)*math.pi*2
+local Q=80+math.random()*100
+local R=Instance.new("TextLabel")
+R.AnchorPoint=Vector2 .new(0.5,0.5)
+R.Position=b(0.5,0,0.5,-12)
+R.Size=b(0,24,0,24)
+R.BackgroundTransparency=1
+R.Text=H.glyphs[(O-1)%#H.glyphs+1]
+R.TextSize=math.random(12,20)
+R.TextColor3=r.confetti[math.random(#r.confetti)]
+R.ZIndex=4
+R.Parent=N
+q(R,1,{Position=b(0.5,math.cos(P)*Q,0.5,-12+math.sin(P)*Q*0.6),Rotation=math.random(-180,180)},Enum.EasingStyle.Quint)
 task.delay(0.55,function()
-p(P,0.5,{TextTransparency=1})
+q(R,0.5,{TextTransparency=1})
 end)
 task.delay(1.1,function()
-P:Destroy()
+R:Destroy()
 end)
 end
-for M,N in ipairs({0.2,0.8,0.5})do
-task.delay(M*0.18,function()
-B.firework(p,N,0.25+(M%2)*0.12,q.confetti[M])
+for O,P in ipairs({0.2,0.8,0.5})do
+task.delay(O*0.18,function()
+C.firework(q,P,0.25+(O%2)*0.12,r.confetti[O])
 end)
 end
 end
-return u
+return v
 end
-return j
+return k
 end
-b["variables"]=function()
-return{Title="KOD",Description="Key System",Logo="rbxassetid://135012855003966",Theme="Auto",SaveTheme=true,Animations=true,Particles=true,ParticleAmount=1,ScreenParticles=false,SoundEnabled=true,Volume=0.5,Folder="KOD-HUB",getkey=true,Intro="true",startintro_size=80,squareintro_time=1.2,squarecontorn="true",Changelogocolor=true,Changeiconscolor=true,ChangeTheme=true,discord_link="",website_link="",Discord="true",Website="false",Informations="true",NotifStyle="1",SupportedGames={},Callback=function(e)
+c["variables"]=function()
+return{Title="KOD",Description="Key System",Logo="rbxassetid://135012855003966",Theme="Auto",SaveTheme=true,Animations=true,Particles=true,ParticleAmount=1,ScreenParticles=false,SoundEnabled=true,Volume=0.5,Folder="KOD-HUB",getkey=true,Intro="true",startintro_size=80,squareintro_time=1.2,squarecontorn="true",Changelogocolor=true,Changeiconscolor=true,ChangeTheme=true,discord_link="",website_link="",Discord="true",Website="false",Informations="true",NotifStyle="1",SupportedGames={},Callback=function(f)
 end}
 end
-local e={}
-function e.new(f)
-return d("components/window/ui").new(f)
+local f={}
+function f.new(g)
+return e("components/window/ui").new(g)
 end
-local function f(g,h)
-if g==e then
+local function g(h,i)
+if h==f then
+return i
+end
 return h
 end
-return g
+function f.SetGetkeyTitle(h,i)
+e("components/window/ui").SetGetkeyTitle(g(h,i))
+return f
 end
-function e.SetGetkeyTitle(g,h)
-d("components/window/ui").SetGetkeyTitle(f(g,h))
-return e
+function f.SetGetkeyIcon(h,i)
+e("components/window/ui").SetGetkeyIcon(g(h,i))
+return f
 end
-function e.SetGetkeyIcon(g,h)
-d("components/window/ui").SetGetkeyIcon(f(g,h))
-return e
+function f.SetNotifStyle(h,i)
+e("components/window/ui").SetNotifStyle(g(h,i))
+return f
 end
-function e.SetNotifStyle(g,h)
-d("components/window/ui").SetNotifStyle(f(g,h))
-return e
+f.NotifStyle=f.SetNotifStyle
+function f.GetMethod(h,i)
+return e("components/window/ui").GetMethod(g(h,i))
 end
-e.NotifStyle=e.SetNotifStyle
-function e.GetMethod(g,h)
-return d("components/window/ui").GetMethod(f(g,h))
+function f.SetUIFont(h,i)
+e("components/window/ui").SetUIFont(g(h,i))
+return f
 end
-function e.SetUIFont(g,h)
-d("components/window/ui").SetUIFont(f(g,h))
-return e
+function f.SetTitleFont(h,i)
+e("components/window/ui").SetTitleFont(g(h,i))
+return f
 end
-function e.SetTitleFont(g,h)
-d("components/window/ui").SetTitleFont(f(g,h))
-return e
-end
-e.Jnkie=d("utilities/jnkie")
-return e
+f.Jnkie=e("utilities/jnkie")
+return f
