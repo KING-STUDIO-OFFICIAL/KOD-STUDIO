@@ -1,3373 +1,3318 @@
-local __modules = {}
-local __cache = {}
-local function import(path)
-local cached = __cache[path]
-if cached ~= nil then
-return cached
+local a=Color3 .fromRGB
+local b={}
+local c={}
+local function d(e)
+local f=c[e]
+if f~=nil then
+return f
 end
-local loader = __modules[path]
-if not loader then
-error("module not found: " .. tostring(path))
+local g=b[e]
+if not g then
+error("module not found: "..tostring(e))
 end
-local value = loader()
-__cache[path] = value
-return value
+local h=g()
+c[e]=h
+return h
 end
-__modules["components/nothing.com/yeahnothing"] = function()
+b["components/window/notification"]=function()
+local e=game:GetService("Lighting")
+local f={}
+local g={stripe="1",pill="2",island="3",ring="4",solid="5"}
+function f.new(h)
+local i=h.C
+local j,k,l,m=h.make,h.frame,h.text,h.round
+local n,o,p=h.tween,h.prep,h.fade
+local q,r,s=h.root,h.cfg,h.images
+local t,u=h.FONT,h.FONT_BOLD
+local v=h.markBoldFont
+local w=r.NOTIF_W
+local x=r.NOTIF_TRANSPARENCY
+local y=r.NOTIF_COLOR
+local z=r.NOTIF_BLUR
+local A=260
+local B=28
+local C=4
+local D=a(255,255,255)
+local E=a(11,11,11)
+local F={key={s.KEY,18},submit={s.SUBMIT,18},link={s.LINK,18},discord={s.DISCORD,18},close={s.CLOSE_ICON,14},moon={s.MOON_ICON,14}}
+local function G(H)
+if H=="success"then
+return i.success
+elseif H=="warn"then
+return i.warn
+elseif H=="error"then
+return i.error
 end
-__modules["components/window/dialog"] = function()
--- was been removed from ui and not working anymore, dont try to add back pls
-local Dialog = {}
-function Dialog.new(ctx, callbacks)
-callbacks = callbacks or {}
-local C = ctx.C
-local make, frame, text, round = ctx.make, ctx.frame, ctx.text, ctx.round
-local tween, prep, fade = ctx.tween, ctx.prep, ctx.fade
-local state, Images, FONT_BOLD = ctx.state, ctx.images, ctx.FONT_BOLD
-local popup = make("Frame", {
-Size = UDim2.new(1, 0, 1, 0),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-ZIndex = 10,
-Visible = false,
-}, ctx.canvas)
-local dim = make("TextButton", {
-Size = UDim2.new(1, 0, 1, 0),
-BackgroundColor3 = Color3.fromRGB(0, 0, 0),
-BackgroundTransparency = 0.4,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "",
-}, popup)
-make("UICorner", { CornerRadius = UDim.new(0, 10) }, dim)
-local popupCard = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 270, 0, 132),
-BackgroundColor3 = "card",
-BorderSizePixel = 0,
-}, popup)
-round(popupCard, 12, "stroke")
-local badge = frame(popupCard, 22, 20, 32, 32, "input", 0)
-round(badge, 16, "stroke")
-make("ImageLabel", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 12, 0, 12),
-BackgroundTransparency = 1,
-Image = Images.CLOSE_ICON,
-ImageColor3 = ctx.tintIcons and "accent" or Color3.fromRGB(255, 255, 255),
-}, badge)
-local popupTitle = text(popupCard, "Close Key System?", 66, 19, 182, 16, 14, "text")
-popupTitle.FontFace = FONT_BOLD
-local popupDesc = text(popupCard, "Are you sure you want to close the Key System?", 66, 38, 182, 30, 12, "muted")
-popupDesc.TextWrapped = true
-popupDesc.TextYAlignment = Enum.TextYAlignment.Top
-local function popupButton(label, x, primary)
-local btn = make("TextButton", {
-Position = UDim2.new(0, x, 0, 86),
-Size = UDim2.new(0, 109, 0, 32),
-BackgroundColor3 = primary and "submitBg" or "btn2",
-BackgroundTransparency = primary and 0.12 or 0,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = label,
-TextSize = 13,
-TextColor3 = primary and "submitText" or "text",
-FontFace = ctx.FONT,
-}, popupCard)
-if primary then
-round(btn, 8)
+return i.accent
+end
+local function H(I)
+local J=0.299*I.R+0.587*I.G+0.114*I.B
+return J>0.55 and E or D
+end
+local function I()
+return y=="bg"and i.card or i.btn2
+end
+local J=j("Frame",{AnchorPoint=Vector2 .new(1,1),Position=UDim2 .new(1,-16,1,-8),Size=UDim2 .new(0,w,1,-16),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=20},q)
+j("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Bottom,HorizontalAlignment=Enum.HorizontalAlignment.Right},J)
+local K=j("Frame",{AnchorPoint=Vector2 .new(0.5,0),Position=UDim2 .new(0.5,0,0,12),Size=UDim2 .new(0,A,1,-24),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=20},q)
+j("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder,VerticalAlignment=Enum.VerticalAlignment.Top,HorizontalAlignment=Enum.HorizontalAlignment.Center},K)
+local L=0
+local M={}
+local N={effect=nil,users=0}
+function N.to(O,P)
+if z<=0 then
+return
+end
+if not N.effect then
+local Q,R=pcall(function()
+local Q=Instance.new("BlurEffect")
+Q.Name="AirflowBlur"
+Q.Size=0
+Q.Parent=e
+return Q
+end)
+if not Q then
+return
+end
+N.effect=R
+end
+n(N.effect,P,{Size=O})
+end
+function N.acquire()
+N.users+=1
+N.to(z,0.35)
+end
+function N.release()
+N.users=math.max(N.users-1,0)
+if N.users==0 and N.effect then
+N.to(0,0.5)
+end
+end
+q.Destroying:Connect(function()
+if N.effect then
+N.effect:Destroy()
+N.effect=nil
+end
+end)
+local function O(P,Q,R)
+return j("Frame",{LayoutOrder=L,Size=UDim2 .new(0,Q,0,R+8),BackgroundTransparency=1,BorderSizePixel=0},P)
+end
+local function P(Q,R,S,T)
+R.BorderSizePixel=0
+R.AutoButtonColor=false
+R.ClipsDescendants=true
+R.Text=""
+local U=j("TextButton",R,Q)
+m(U,S,T)
+local V=U:FindFirstChildOfClass("UIStroke")
+if V then
+V.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+V.Transparency=0.35
+end
+return U
+end
+local function Q(R,S,T,U,V,W,X,Y,Z)
+local aa=l(R,S,T,U,V,W,X,Y)
+if Z then
+v(aa)
+end
+aa.TextTruncate=Enum.TextTruncate.AtEnd
+return aa
+end
+local function R(S,T,U,V)
+return j("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,V,0,V),BackgroundTransparency=1,Image=T[1],ImageColor3=U},S)
+end
+local function S(T,U,V)
+local W,X=w,62
+local Y=O(J,W,X)
+local Z=P(Y,{Position=UDim2 .new(0,40,0,0),Size=UDim2 .new(0,W,0,X),BackgroundColor3=i[y],BackgroundTransparency=x},10,i.stroke)
+m(k(Z,8,10,3,X-20,V,0),2)
+Q(Z,T,22,11,W-36,18,13,i.text,true)
+Q(Z,U,22,30,W-36,16,12,i.muted)
+local aa=W-44
+m(k(Z,22,X-9,aa,2,V,0.8),1)
+local ab=k(Z,22,X-9,aa,2,V,0)
+m(ab,1)
+return{wrapper=Y,toast=Z,startPos=UDim2 .new(0,40,0,0),restPos=UDim2 .new(0,0,0,0),baseColor=i[y],hoverColor=I(),progress=function(ac)
+n(ab,0.06,{Size=UDim2 .new(0,math.floor(aa*ac),0,2)},Enum.EasingStyle.Linear)
+end}
+end
+local function T(U)
+return(U:gsub("&","&amp;"):gsub("<","&lt;"):gsub(">","&gt;"))
+end
+local function U(V,W,X,Y)
+local Z=36
+local aa=j("Frame",{LayoutOrder=L,Size=UDim2 .new(0,w,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,BorderSizePixel=0},J)
+j("UIPadding",{PaddingBottom=UDim.new(0,8)},aa)
+local ab=P(aa,{AnchorPoint=Vector2 .new(1,0),Position=UDim2 .new(1,40,0,0),Size=UDim2 .new(0,0,0,0),AutomaticSize=Enum.AutomaticSize.XY,BackgroundColor3=i[y],BackgroundTransparency=x},Z/2,i.stroke)
+j("UISizeConstraint",{MinSize=Vector2 .new(0,Z)},ab)
+j("UIPadding",{PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,14),PaddingTop=UDim.new(0,6),PaddingBottom=UDim.new(0,6)},ab)
+j("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,8)},ab)
+local ac=j("Frame",{LayoutOrder=1,Size=UDim2 .new(0,24,0,24),BackgroundColor3=X,BorderSizePixel=0},ab)
+j("UICorner",{CornerRadius=UDim.new(1,0)},ac)
+R(ac,Y,H(X),math.min(Y[2],14))
+local ad="<b>"..T(V).."</b>"
+if W~=""then
+ad=ad..'  <font color="#'..i.muted:ToHex()..'">'..T(W).."</font>"
+end
+local ae=j("TextLabel",{LayoutOrder=2,Size=UDim2 .new(0,0,0,0),AutomaticSize=Enum.AutomaticSize.XY,BackgroundTransparency=1,BorderSizePixel=0,RichText=true,TextWrapped=true,Text=ad,TextSize=13,TextColor3=i.text,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=t},ab)
+j("UISizeConstraint",{MaxSize=Vector2 .new(w-52,math.huge)},ae)
+return{wrapper=aa,toast=ab,startPos=UDim2 .new(1,40,0,0),restPos=UDim2 .new(1,0,0,0),baseColor=i[y],hoverColor=I()}
+end
+local function V(W,X,Y,Z)
+local aa,ab=A,52
+local ac=a(42,42,48)
+local ad=O(K,aa,ab)
+local ae=P(ad,{AnchorPoint=Vector2 .new(0.5,0),Position=UDim2 .new(0.5,0,0,-70),Size=UDim2 .new(0,ab,0,ab),BackgroundColor3=a(0,0,0),BackgroundTransparency=0.06},ab/2,ac)
+local af=k(ae,10,10,32,32,Y,0)
+j("UICorner",{CornerRadius=UDim.new(1,0)},af)
+R(af,Z,H(Y),Z[2])
+Q(ae,W,54,9,aa-70,16,13,a(244,244,245),true)
+Q(ae,X,54,27,aa-70,14,12,a(154,154,162))
+return{wrapper=ad,toast=ae,baseColor=a(0,0,0),hoverColor=a(22,22,26),enter=function(ag)
+p(ag,1,0.25)
+n(ae,0.4,{Position=UDim2 .new(0.5,0,0,0)},Enum.EasingStyle.Quint)
+task.delay(0.12,function()
+n(ae,0.5,{Size=UDim2 .new(0,aa,0,ab)},Enum.EasingStyle.Quint)
+end)
+end,leave=function(ag)
+p(ag,0,0.25)
+n(ae,0.3,{Size=UDim2 .new(0,ab,0,ab)},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
+task.delay(0.15,function()
+n(ae,0.3,{Position=UDim2 .new(0.5,0,0,-70)},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
+end)
+end}
+end
+local function W(X,Y,Z,aa)
+local ab,ac=w,60
+local ad=O(J,ab,ac)
+local ae=P(ad,{Position=UDim2 .new(0,40,0,0),Size=UDim2 .new(0,ab,0,ac),BackgroundColor3=i[y],BackgroundTransparency=x},10,i.stroke)
+local af=k(ae,10,10,40,40)
+local ag={}
+for ah=0,B-1 do
+local ai=(ah/B)*math.pi*2-math.pi/2
+local aj=j("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5+math.cos(ai)*0.425,0,0.5+math.sin(ai)*0.425,0),Size=UDim2 .new(0,3,0,3),BackgroundColor3=Z,BorderSizePixel=0},af)
+j("UICorner",{CornerRadius=UDim.new(1,0)},aj)
+ag[#ag+1]=aj
+end
+R(af,aa,h.tintIcons and Z or D,math.min(aa[2],18))
+Q(ae,X,62,11,ab-76,18,13,i.text,true)
+Q(ae,Y,62,31,ab-76,16,12,i.muted)
+local ah=B
+return{wrapper=ad,toast=ae,startPos=UDim2 .new(0,40,0,0),restPos=UDim2 .new(0,0,0,0),baseColor=i[y],hoverColor=I(),progress=function(ai)
+local aj=math.ceil(ai*B)
+if aj>=ah then
+return
+end
+for ak=aj+1,ah do
+n(ag[ak],0.15,{BackgroundTransparency=0.82})
+end
+ah=aj
+end}
+end
+local function X(Y,Z,aa,ab)
+local ac,ad=w,58
+local ae=H(aa)
+local af=O(J,ac,ad)
+local ag=P(af,{Position=UDim2 .new(0,40,0,0),Size=UDim2 .new(0,ac,0,ad),BackgroundColor3=aa,BackgroundTransparency=0.04},10,nil)
+local ah=k(ag,14,(ad-22)/2,22,22)
+R(ah,ab,ae,math.min(ab[2]+4,22))
+Q(ag,Y,48,10,ac-62,18,13,ae,true)
+Q(ag,Z,48,30,ac-62,16,12,ae:Lerp(aa,0.35))
+return{wrapper=af,toast=ag,startPos=UDim2 .new(0,40,0,0),restPos=UDim2 .new(0,0,0,0),baseColor=aa,hoverColor=aa:Lerp(D,0.12)}
+end
+local Y={["1"]=S,["2"]=U,["3"]=V,["4"]=W,["5"]=X}
+local function Z()
+local aa=h.getStyle and h.getStyle()or"1"
+local ab=(tostring(aa):lower():gsub("%s+",""))
+ab=g[ab]or ab
+return Y[ab]and ab or"1"
+end
+local function aa()
+return Y[Z()]
+end
+local function ab(ac,ad,ae,af,ag)
+ae=ae or"info"
+ag=ag or 3.5
+ac=tostring(ac or"")
+ad=tostring(ad or"")
+local ah=G(ae)
+local ai=F[af]or(ae=="error"and F.close or F.key)
+L+=1
+N.acquire()
+local aj=aa()(ac,ad,ah,ai)
+local ak,al=aj.wrapper,aj.toast
+local am=o(al)
+p(am,0)
+local an={}
+local ao=false
+function an.dismiss()
+if ao then
+return
+end
+ao=true
+N.release()
+local ap=table.find(M,an)
+if ap then
+table.remove(M,ap)
+end
+if aj.leave then
+aj.leave(am)
 else
-round(btn, 8, "stroke")
+p(am,0,0.25)
+n(al,0.3,{Position=aj.startPos},Enum.EasingStyle.Quint,Enum.EasingDirection.In)
 end
-return btn
-end
-local cancelBtn = popupButton("Cancel", 22, false)
-local confirmBtn = popupButton("Close", 139, true)
-cancelBtn.MouseEnter:Connect(function()
-if state.closing or not state.popupOpen then
-return
-end
-tween(cancelBtn, 0.15, { BackgroundColor3 = C.btn2Hover })
+task.delay(0.28,function()
+local aq=ak.Size
+local ar=ak.AbsoluteSize.Y
+ak.AutomaticSize=Enum.AutomaticSize.None
+ak.Size=UDim2 .new(aq.X.Scale,aq.X.Offset,0,ar)
+n(ak,0.2,{Size=UDim2 .new(aq.X.Scale,aq.X.Offset,0,0)})
+task.delay(0.22,function()
+ak:Destroy()
 end)
-cancelBtn.MouseLeave:Connect(function()
-if state.closing or not state.popupOpen then
-return
-end
-tween(cancelBtn, 0.15, { BackgroundColor3 = C.btn2 })
-end)
-confirmBtn.MouseEnter:Connect(function()
-if state.closing or not state.popupOpen then
-return
-end
-tween(confirmBtn, 0.15, { BackgroundTransparency = 0 })
-end)
-confirmBtn.MouseLeave:Connect(function()
-if state.closing or not state.popupOpen then
-return
-end
-tween(confirmBtn, 0.15, { BackgroundTransparency = 0.12 })
-end)
-local popupItems = prep(popup)
-fade(popupItems, 0)
-local function show()
-if not state.ready or state.popupOpen or state.closing then
-return
-end
-state.popupOpen = true
-popup.Visible = true
-popupCard.Position = UDim2.new(0.5, 0, 0.5, 8)
-if callbacks.onOpen then
-callbacks.onOpen()
-end
-fade(popupItems, 1, 0.22)
-tween(popupCard, 0.35, { Position = UDim2.new(0.5, 0, 0.5, 0) }, Enum.EasingStyle.Quint)
-end
-local function hide()
-if not state.popupOpen or state.closing then
-return
-end
-state.popupOpen = false
-fade(popupItems, 0, 0.18)
-task.delay(0.2, function()
-if not state.popupOpen then
-popup.Visible = false
-end
 end)
 end
-cancelBtn.MouseButton1Click:Connect(hide)
-confirmBtn.MouseButton1Click:Connect(function()
-if callbacks.onConfirm then
-callbacks.onConfirm()
-end
-end)
-return {
-popup = popup,
-items = popupItems,
-show = show,
-hide = hide,
-}
-end
-return Dialog
-end
-__modules["components/window/notification"] = function()
-local Lighting = game:GetService("Lighting")
-local Notification = {}
--- NotifStyle: "1" Stripe | "2" Pill | "3" Island | "4" Ring | "5" Solid (names work too)
-local STYLE_BY_NAME = { stripe = "1", pill = "2", island = "3", ring = "4", solid = "5" }
-function Notification.new(ctx)
-local C = ctx.C
-local make, frame, text, round = ctx.make, ctx.frame, ctx.text, ctx.round
-local tween, prep, fade = ctx.tween, ctx.prep, ctx.fade
-local root, cfg, Images = ctx.root, ctx.cfg, ctx.images
-local FONT, FONT_BOLD = ctx.FONT, ctx.FONT_BOLD
-local markBoldFont = ctx.markBoldFont
-local NOTIF_W = cfg.NOTIF_W
-local NOTIF_TRANSPARENCY = cfg.NOTIF_TRANSPARENCY
-local NOTIF_COLOR = cfg.NOTIF_COLOR
-local NOTIF_BLUR = cfg.NOTIF_BLUR
-local ISLAND_W = 260
-local RING_DOTS = 28
-local MAX_NOTIFS = 4
-local WHITE = Color3.fromRGB(255, 255, 255)
-local DARK = Color3.fromRGB(11, 11, 11)
-local ICONS = {
-key = { Images.KEY, 18 },
-submit = { Images.SUBMIT, 18 },
-link = { Images.LINK, 18 },
-discord = { Images.DISCORD, 18 },
-close = { Images.CLOSE_ICON, 14 },
-moon = { Images.MOON_ICON, 14 },
-}
-local function kindColor(kind)
-if kind == "success" then
-return C.success
-elseif kind == "warn" then
-return C.warn
-elseif kind == "error" then
-return C.error
-end
-return C.accent
-end
--- Readable icon/text color on top of a filled color
-local function contrastOn(color)
-local luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B
-return luminance > 0.55 and DARK or WHITE
-end
-local function cardHover()
-return NOTIF_COLOR == "bg" and C.card or C.btn2
-end
--- Bottom-right stack (Stripe, Pill, Ring, Solid)
-local cornerHolder = make("Frame", {
-AnchorPoint = Vector2.new(1, 1),
-Position = UDim2.new(1, -16, 1, -8),
-Size = UDim2.new(0, NOTIF_W, 1, -16),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-ZIndex = 20,
-}, root)
-make("UIListLayout", {
-SortOrder = Enum.SortOrder.LayoutOrder,
-VerticalAlignment = Enum.VerticalAlignment.Bottom,
-HorizontalAlignment = Enum.HorizontalAlignment.Right,
-}, cornerHolder)
--- Top-center stack (Island)
-local islandHolder = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0),
-Position = UDim2.new(0.5, 0, 0, 12),
-Size = UDim2.new(0, ISLAND_W, 1, -24),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-ZIndex = 20,
-}, root)
-make("UIListLayout", {
-SortOrder = Enum.SortOrder.LayoutOrder,
-VerticalAlignment = Enum.VerticalAlignment.Top,
-HorizontalAlignment = Enum.HorizontalAlignment.Center,
-}, islandHolder)
-local notifCount = 0
-local activeNotifs = {}
-local Blur = { effect = nil, users = 0 }
-function Blur.to(size, time)
-if NOTIF_BLUR <= 0 then
-return
-end
-if not Blur.effect then
-local ok, effect = pcall(function()
-local e = Instance.new("BlurEffect")
-e.Name = "AirflowBlur"
-e.Size = 0
-e.Parent = Lighting
-return e
-end)
-if not ok then
-return
-end
-Blur.effect = effect
-end
-tween(Blur.effect, time, { Size = size })
-end
-function Blur.acquire()
-Blur.users += 1
-Blur.to(NOTIF_BLUR, 0.35)
-end
-function Blur.release()
-Blur.users = math.max(Blur.users - 1, 0)
-if Blur.users == 0 and Blur.effect then
-Blur.to(0, 0.5)
-end
-end
-root.Destroying:Connect(function()
-if Blur.effect then
-Blur.effect:Destroy()
-Blur.effect = nil
-end
-end)
--- Shared builders
-local function newWrapper(holder, width, height)
-return make("Frame", {
-LayoutOrder = notifCount,
-Size = UDim2.new(0, width, 0, height + 8),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, holder)
-end
-local function newToast(wrapper, props, radius, strokeColor)
-props.BorderSizePixel = 0
-props.AutoButtonColor = false
-props.ClipsDescendants = true
-props.Text = ""
-local toast = make("TextButton", props, wrapper)
-round(toast, radius, strokeColor)
-local stroke = toast:FindFirstChildOfClass("UIStroke")
-if stroke then
-stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-stroke.Transparency = 0.35
-end
-return toast
-end
-local function label(parent, str, x, y, w, h, size, color, bold)
-local l = text(parent, str, x, y, w, h, size, color)
-if bold then
--- Route through markBoldFont (not a raw FontFace assign) so this label
--- is registered as bold in fontBindings; otherwise the next
--- SetUIFont/SetTitleFont call flattens it back to the regular weight.
-markBoldFont(l)
-end
-l.TextTruncate = Enum.TextTruncate.AtEnd
-return l
-end
-local function iconImage(parent, spec, color, size)
-return make("ImageLabel", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, size, 0, size),
-BackgroundTransparency = 1,
-Image = spec[1],
-ImageColor3 = color,
-}, parent)
-end
--- 1 · Stripe: color bar on the left + countdown line at the bottom
-local function buildStripe(title, message, color)
-local W, H = NOTIF_W, 62
-local wrapper = newWrapper(cornerHolder, W, H)
-local toast = newToast(wrapper, {
-Position = UDim2.new(0, 40, 0, 0),
-Size = UDim2.new(0, W, 0, H),
-BackgroundColor3 = C[NOTIF_COLOR],
-BackgroundTransparency = NOTIF_TRANSPARENCY,
-}, 10, C.stroke)
-round(frame(toast, 8, 10, 3, H - 20, color, 0), 2)
-label(toast, title, 22, 11, W - 36, 18, 13, C.text, true)
-label(toast, message, 22, 30, W - 36, 16, 12, C.muted)
-local trackW = W - 44
-round(frame(toast, 22, H - 9, trackW, 2, color, 0.8), 1)
-local fill = frame(toast, 22, H - 9, trackW, 2, color, 0)
-round(fill, 1)
-return {
-wrapper = wrapper,
-toast = toast,
-startPos = UDim2.new(0, 40, 0, 0),
-restPos = UDim2.new(0, 0, 0, 0),
-baseColor = C[NOTIF_COLOR],
-hoverColor = cardHover(),
-progress = function(fraction)
-tween(
-fill,
-0.06,
-{ Size = UDim2.new(0, math.floor(trackW * fraction), 0, 2) },
-Enum.EasingStyle.Linear
-)
-end,
-}
-end
--- 2 · Pill: compact capsule; long text wraps to more lines (never cut)
-local function escapeRich(str)
-return (str:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
-end
-local function buildPill(title, message, color, spec)
-local H = 36
-local wrapper = make("Frame", {
-LayoutOrder = notifCount,
-Size = UDim2.new(0, NOTIF_W, 0, 0),
-AutomaticSize = Enum.AutomaticSize.Y,
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, cornerHolder)
-make("UIPadding", { PaddingBottom = UDim.new(0, 8) }, wrapper)
-local toast = newToast(wrapper, {
-AnchorPoint = Vector2.new(1, 0),
-Position = UDim2.new(1, 40, 0, 0),
-Size = UDim2.new(0, 0, 0, 0),
-AutomaticSize = Enum.AutomaticSize.XY,
-BackgroundColor3 = C[NOTIF_COLOR],
-BackgroundTransparency = NOTIF_TRANSPARENCY,
-}, H / 2, C.stroke)
-make("UISizeConstraint", { MinSize = Vector2.new(0, H) }, toast)
-make("UIPadding", {
-PaddingLeft = UDim.new(0, 6),
-PaddingRight = UDim.new(0, 14),
-PaddingTop = UDim.new(0, 6),
-PaddingBottom = UDim.new(0, 6),
-}, toast)
-make("UIListLayout", {
-FillDirection = Enum.FillDirection.Horizontal,
-VerticalAlignment = Enum.VerticalAlignment.Center,
-SortOrder = Enum.SortOrder.LayoutOrder,
-Padding = UDim.new(0, 8),
-}, toast)
-local badge = make("Frame", {
-LayoutOrder = 1,
-Size = UDim2.new(0, 24, 0, 24),
-BackgroundColor3 = color,
-BorderSizePixel = 0,
-}, toast)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, badge)
-iconImage(badge, spec, contrastOn(color), math.min(spec[2], 14))
-local rich = "<b>" .. escapeRich(title) .. "</b>"
-if message ~= "" then
-rich = rich .. '  <font color="#' .. C.muted:ToHex() .. '">' .. escapeRich(message) .. "</font>"
-end
-local body = make("TextLabel", {
-LayoutOrder = 2,
-Size = UDim2.new(0, 0, 0, 0),
-AutomaticSize = Enum.AutomaticSize.XY,
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-RichText = true,
-TextWrapped = true,
-Text = rich,
-TextSize = 13,
-TextColor3 = C.text,
-TextXAlignment = Enum.TextXAlignment.Left,
-TextYAlignment = Enum.TextYAlignment.Center,
-FontFace = FONT,
-}, toast)
-make("UISizeConstraint", { MaxSize = Vector2.new(NOTIF_W - 52, math.huge) }, body)
-return {
-wrapper = wrapper,
-toast = toast,
-startPos = UDim2.new(1, 40, 0, 0),
-restPos = UDim2.new(1, 0, 0, 0),
-baseColor = C[NOTIF_COLOR],
-hoverColor = cardHover(),
-}
-end
--- 3 · Island: dark capsule at the top center that expands in
-local function buildIsland(title, message, color, spec)
-local W, H = ISLAND_W, 52
-local border = Color3.fromRGB(42, 42, 48)
-local wrapper = newWrapper(islandHolder, W, H)
-local toast = newToast(wrapper, {
-AnchorPoint = Vector2.new(0.5, 0),
-Position = UDim2.new(0.5, 0, 0, -70),
-Size = UDim2.new(0, H, 0, H),
-BackgroundColor3 = Color3.fromRGB(0, 0, 0),
-BackgroundTransparency = 0.06,
-}, H / 2, border)
-local badge = frame(toast, 10, 10, 32, 32, color, 0)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, badge)
-iconImage(badge, spec, contrastOn(color), spec[2])
-label(toast, title, 54, 9, W - 70, 16, 13, Color3.fromRGB(244, 244, 245), true)
-label(toast, message, 54, 27, W - 70, 14, 12, Color3.fromRGB(154, 154, 162))
-return {
-wrapper = wrapper,
-toast = toast,
-baseColor = Color3.fromRGB(0, 0, 0),
-hoverColor = Color3.fromRGB(22, 22, 26),
-enter = function(items)
-fade(items, 1, 0.25)
-tween(toast, 0.4, { Position = UDim2.new(0.5, 0, 0, 0) }, Enum.EasingStyle.Quint)
-task.delay(0.12, function()
-tween(toast, 0.5, { Size = UDim2.new(0, W, 0, H) }, Enum.EasingStyle.Quint)
-end)
-end,
-leave = function(items)
-fade(items, 0, 0.25)
-tween(
-toast,
-0.3,
-{ Size = UDim2.new(0, H, 0, H) },
-Enum.EasingStyle.Quint,
-Enum.EasingDirection.In
-)
-task.delay(0.15, function()
-tween(
-toast,
-0.3,
-{ Position = UDim2.new(0.5, 0, 0, -70) },
-Enum.EasingStyle.Quint,
-Enum.EasingDirection.In
-)
-end)
-end,
-}
-end
--- 4 · Ring: icon inside a circular timer
-local function buildRing(title, message, color, spec)
-local W, H = NOTIF_W, 60
-local wrapper = newWrapper(cornerHolder, W, H)
-local toast = newToast(wrapper, {
-Position = UDim2.new(0, 40, 0, 0),
-Size = UDim2.new(0, W, 0, H),
-BackgroundColor3 = C[NOTIF_COLOR],
-BackgroundTransparency = NOTIF_TRANSPARENCY,
-}, 10, C.stroke)
-local ringBox = frame(toast, 10, 10, 40, 40)
-local dots = {}
-for i = 0, RING_DOTS - 1 do
-local angle = (i / RING_DOTS) * math.pi * 2 - math.pi / 2
-local dot = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5 + math.cos(angle) * 0.425, 0, 0.5 + math.sin(angle) * 0.425, 0),
-Size = UDim2.new(0, 3, 0, 3),
-BackgroundColor3 = color,
-BorderSizePixel = 0,
-}, ringBox)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, dot)
-dots[#dots + 1] = dot
-end
-iconImage(ringBox, spec, ctx.tintIcons and color or WHITE, math.min(spec[2], 18))
-label(toast, title, 62, 11, W - 76, 18, 13, C.text, true)
-label(toast, message, 62, 31, W - 76, 16, 12, C.muted)
-local lastLit = RING_DOTS
-return {
-wrapper = wrapper,
-toast = toast,
-startPos = UDim2.new(0, 40, 0, 0),
-restPos = UDim2.new(0, 0, 0, 0),
-baseColor = C[NOTIF_COLOR],
-hoverColor = cardHover(),
-progress = function(fraction)
-local lit = math.ceil(fraction * RING_DOTS)
-if lit >= lastLit then
-return
-end
-for i = lit + 1, lastLit do
-tween(dots[i], 0.15, { BackgroundTransparency = 0.82 })
-end
-lastLit = lit
-end,
-}
-end
--- 5 · Solid: filled with the status color
-local function buildSolid(title, message, color, spec)
-local W, H = NOTIF_W, 58
-local onColor = contrastOn(color)
-local wrapper = newWrapper(cornerHolder, W, H)
-local toast = newToast(wrapper, {
-Position = UDim2.new(0, 40, 0, 0),
-Size = UDim2.new(0, W, 0, H),
-BackgroundColor3 = color,
-BackgroundTransparency = 0.04,
-}, 10, nil)
-local iconBox = frame(toast, 14, (H - 22) / 2, 22, 22)
-iconImage(iconBox, spec, onColor, math.min(spec[2] + 4, 22))
-label(toast, title, 48, 10, W - 62, 18, 13, onColor, true)
-label(toast, message, 48, 30, W - 62, 16, 12, onColor:Lerp(color, 0.35))
-return {
-wrapper = wrapper,
-toast = toast,
-startPos = UDim2.new(0, 40, 0, 0),
-restPos = UDim2.new(0, 0, 0, 0),
-baseColor = color,
-hoverColor = color:Lerp(WHITE, 0.12),
-}
-end
-local STYLES = {
-["1"] = buildStripe,
-["2"] = buildPill,
-["3"] = buildIsland,
-["4"] = buildRing,
-["5"] = buildSolid,
-}
-local function resolveKey()
-local raw = ctx.getStyle and ctx.getStyle() or "1"
-local key = (tostring(raw):lower():gsub("%s+", ""))
-key = STYLE_BY_NAME[key] or key
-return STYLES[key] and key or "1"
-end
-local function resolveStyle()
-return STYLES[resolveKey()]
-end
-local function notify(title, message, kind, iconKey, duration)
-kind = kind or "info"
-duration = duration or 3.5
-title = tostring(title or "")
-message = tostring(message or "")
-local color = kindColor(kind)
-local spec = ICONS[iconKey] or (kind == "error" and ICONS.close or ICONS.key)
-notifCount += 1
-Blur.acquire()
-local n = resolveStyle()(title, message, color, spec)
-local wrapper, toast = n.wrapper, n.toast
-local items = prep(toast)
-fade(items, 0)
-local handle = {}
-local dismissed = false
-function handle.dismiss()
-if dismissed then
-return
-end
-dismissed = true
-Blur.release()
-local idx = table.find(activeNotifs, handle)
-if idx then
-table.remove(activeNotifs, idx)
-end
-if n.leave then
-n.leave(items)
+al.MouseButton1Click:Connect(an.dismiss)
+if aj.enter then
+aj.enter(am)
 else
-fade(items, 0, 0.25)
-tween(toast, 0.3, { Position = n.startPos }, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
+p(am,1,0.3)
+n(al,0.45,{Position=aj.restPos},Enum.EasingStyle.Quint)
 end
-task.delay(0.28, function()
-local size = wrapper.Size
-local height = wrapper.AbsoluteSize.Y
-wrapper.AutomaticSize = Enum.AutomaticSize.None
-wrapper.Size = UDim2.new(size.X.Scale, size.X.Offset, 0, height)
-tween(wrapper, 0.2, { Size = UDim2.new(size.X.Scale, size.X.Offset, 0, 0) })
-task.delay(0.22, function()
-wrapper:Destroy()
-end)
-end)
-end
-toast.MouseButton1Click:Connect(handle.dismiss)
-if n.enter then
-n.enter(items)
-else
-fade(items, 1, 0.3)
-tween(toast, 0.45, { Position = n.restPos }, Enum.EasingStyle.Quint)
-end
-local hovering, hoverSince = false, 0
-toast.MouseEnter:Connect(function()
-if dismissed then
+local ap,aq=false,0
+al.MouseEnter:Connect(function()
+if ao then
 return
 end
-hovering = true
-hoverSince = os.clock()
-tween(toast, 0.15, { BackgroundColor3 = n.hoverColor })
+ap=true
+aq=os.clock()
+n(al,0.15,{BackgroundColor3=aj.hoverColor})
 end)
-toast.MouseLeave:Connect(function()
-if dismissed then
+al.MouseLeave:Connect(function()
+if ao then
 return
 end
-hovering = false
-tween(toast, 0.15, { BackgroundColor3 = n.baseColor })
+ap=false
+n(al,0.15,{BackgroundColor3=aj.baseColor})
 end)
 task.spawn(function()
-local remaining = duration
-local started = os.clock()
-local last = started
-while not dismissed do
+local ar=ag
+local as=os.clock()
+local at=as
+while not ao do
 task.wait(0.05)
-local now = os.clock()
-if not (hovering and now - hoverSince < 8) then
-remaining -= now - last
+local au=os.clock()
+if not(ap and au-aq<8)then
+ar-=au-at
 end
-last = now
-if n.progress and now - started > 0.35 then
-n.progress(math.clamp(remaining / duration, 0, 1))
+at=au
+if aj.progress and au-as>0.35 then
+aj.progress(math.clamp(ar/ag,0,1))
 end
-if remaining <= 0 then
-handle.dismiss()
+if ar<=0 then
+an.dismiss()
 break
 end
 end
 end)
-table.insert(activeNotifs, handle)
-while #activeNotifs > MAX_NOTIFS do
-activeNotifs[1].dismiss()
+table.insert(M,an)
+while#M>C do
+M[1].dismiss()
 end
-return handle
+return an
 end
-local function dismissAll()
-for i = #activeNotifs, 1, -1 do
-activeNotifs[i].dismiss()
+local function ac()
+for ad=#M,1,-1 do
+M[ad].dismiss()
 end
 end
-return {
-notify = notify,
-dismissAll = dismissAll,
-styleKey = resolveKey,
-blur = Blur,
-}
+return{notify=ab,dismissAll=ac,styleKey=Z,blur=N}
 end
-return Notification
+return f
 end
-__modules["components/window/ui"] = function()
-local TweenService = game:GetService("TweenService")
-local Players = game:GetService("Players")
-local HttpService = game:GetService("HttpService")
-local MarketplaceService = game:GetService("MarketplaceService")
-local player = Players.LocalPlayer
-local Images = import("images/images")
-local Notification = import("components/window/notification")
-local Variables = import("variables")
-local Jnkie = import("utilities/jnkie")
-local Platoboost = import("utilities/platoboost")
-local Panda = import("utilities/panda")
-local SeasonThemes = import("components/fx/themes")
-local Effects = import("components/fx/effects")
-local FONT = Font.new(Images.FONT, Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-local FONT_BOLD = Font.new(Images.FONT, Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-local GLOW = Images.GLOW
-local CLOSE_ICON = Images.CLOSE_ICON
-local MOON_ICON = Images.MOON_ICON
-local FINAL_W, FINAL_H = 460, 260
-local NOTIF_W, NOTIF_H = 300, 70
-local NOTIF_TRANSPARENCY = 0.28
-local NOTIF_COLOR = "bg"
-local NOTIF_BLUR = 6
-local CHECK_TIME = 1
-local SAVED_CHECK_TIME = 0.15
-local WHITE = Color3.fromRGB(255, 255, 255)
-local settings = { tintIcons = true, tintLogo = true }
-local function asBool(v, default)
-if v == nil then
-return default
+b["components/window/ui"]=function()
+local e=game:GetService("TweenService")
+local f=game:GetService("Players")
+local g=game:GetService("HttpService")
+local h=game:GetService("MarketplaceService")
+local i=f.LocalPlayer
+local j=d("images/images")
+local k=d("components/window/notification")
+local l=d("variables")
+local m=d("utilities/jnkie")
+local n=d("utilities/platoboost")
+local o=d("utilities/panda")
+local p=d("components/fx/themes")
+local q=d("components/fx/effects")
+local r=Font.new(j.FONT,Enum.FontWeight.Regular,Enum.FontStyle.Normal)
+local s=Font.new(j.FONT,Enum.FontWeight.Bold,Enum.FontStyle.Normal)
+local t=j.GLOW
+local u=j.CLOSE_ICON
+local v=j.MOON_ICON
+local w,x=460,260
+local y,z=300,70
+local A=0.28
+local B="bg"
+local C=6
+local D=1
+local E=0.15
+local F=a(255,255,255)
+local G={tintIcons=true,tintLogo=true}
+local function H(I,J)
+if I==nil then
+return J
 end
-if type(v) == "string" then
-return v:lower() == "true"
+if type(I)=="string"then
+return I:lower()=="true"
 end
-return v == true
+return I==true
 end
-local function assetId(v)
-if v == nil or v == "" then
+local function I(J)
+if J==nil or J==""then
 return nil
 end
-local str = tostring(v)
-if str:match("^%d+$") then
-return "rbxassetid://" .. str
+local K=tostring(J)
+if K:match("^%d+$")then
+return"rbxassetid://"..K
 end
-return str
+return K
 end
-local function iconRole(role)
-return settings.tintIcons and role or WHITE
+local function J(K)
+return G.tintIcons and K or F
 end
-local function logoRole(role)
-return settings.tintLogo and role or WHITE
+local function K(L)
+return G.tintLogo and L or F
 end
-local THEME_ORDER = {
-"Carmim",
-"Plant",
-"Plant-Dark",
-"Dark",
-"Light",
-"Violet",
-"Midnight",
-"Amber",
-"Indigo",
-"Amethyst",
-}
-local THEMES = {
-Amethyst = {
-bg = Color3.fromRGB(20, 16, 20),
-input = Color3.fromRGB(24, 19, 24),
-card = Color3.fromRGB(28, 22, 28),
-stroke = Color3.fromRGB(40, 32, 41),
-btn2 = Color3.fromRGB(42, 36, 43),
-btn2Hover = Color3.fromRGB(54, 47, 55),
-text = Color3.fromRGB(233, 229, 234),
-muted = Color3.fromRGB(125, 115, 126),
-accent = Color3.fromRGB(235, 199, 246),
-warn = Color3.fromRGB(240, 176, 108),
-success = Color3.fromRGB(120, 210, 140),
-error = Color3.fromRGB(240, 120, 120),
-submitBg = Color3.fromRGB(235, 199, 246),
-submitText = Color3.fromRGB(24, 18, 26),
-glowBase = Color3.fromRGB(226, 218, 230),
-glowFrom = Color3.fromRGB(255, 255, 255),
-glowTo = Color3.fromRGB(235, 199, 246),
-confetti = {
-Color3.fromRGB(235, 199, 246),
-Color3.fromRGB(120, 210, 140),
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(240, 176, 108),
-Color3.fromRGB(150, 190, 255),
-},
-},
-Carmim = {
-bg = Color3.fromRGB(10, 10, 10),
-input = Color3.fromRGB(16, 14, 14),
-card = Color3.fromRGB(20, 17, 17),
-stroke = Color3.fromRGB(38, 32, 32),
-btn2 = Color3.fromRGB(32, 28, 28),
-btn2Hover = Color3.fromRGB(46, 40, 40),
-text = Color3.fromRGB(240, 236, 236),
-muted = Color3.fromRGB(130, 122, 122),
-accent = Color3.fromRGB(230, 45, 55),
-warn = Color3.fromRGB(240, 176, 108),
-success = Color3.fromRGB(120, 210, 140),
-error = Color3.fromRGB(240, 120, 120),
-submitBg = Color3.fromRGB(139, 17, 27),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(255, 120, 120),
-glowFrom = Color3.fromRGB(255, 90, 90),
-glowTo = Color3.fromRGB(200, 20, 35),
-confetti = {
-Color3.fromRGB(230, 45, 55),
-Color3.fromRGB(255, 120, 120),
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(240, 176, 108),
-Color3.fromRGB(150, 20, 30),
-},
-},
-Plant = {
-bg = Color3.fromRGB(28, 94, 56),
-input = Color3.fromRGB(23, 78, 46),
-card = Color3.fromRGB(34, 108, 65),
-stroke = Color3.fromRGB(58, 140, 92),
-btn2 = Color3.fromRGB(44, 122, 74),
-btn2Hover = Color3.fromRGB(56, 140, 88),
-text = Color3.fromRGB(255, 255, 255),
-muted = Color3.fromRGB(188, 226, 202),
-accent = Color3.fromRGB(255, 255, 255),
-warn = Color3.fromRGB(255, 214, 140),
-success = Color3.fromRGB(200, 255, 210),
-error = Color3.fromRGB(255, 150, 150),
-submitBg = Color3.fromRGB(96, 205, 122),
-submitText = Color3.fromRGB(14, 66, 36),
-glowBase = Color3.fromRGB(255, 255, 255),
-glowFrom = Color3.fromRGB(255, 255, 255),
-glowTo = Color3.fromRGB(235, 255, 240),
-confetti = {
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(150, 235, 170),
-Color3.fromRGB(96, 205, 122),
-Color3.fromRGB(255, 214, 140),
-Color3.fromRGB(210, 255, 220),
-},
-},
-["Plant-Dark"] = {
-bg = Color3.fromRGB(10, 10, 10),
-input = Color3.fromRGB(14, 16, 14),
-card = Color3.fromRGB(18, 22, 19),
-stroke = Color3.fromRGB(34, 42, 36),
-btn2 = Color3.fromRGB(28, 34, 29),
-btn2Hover = Color3.fromRGB(40, 48, 42),
-text = Color3.fromRGB(238, 242, 238),
-muted = Color3.fromRGB(122, 132, 124),
-accent = Color3.fromRGB(70, 214, 110),
-warn = Color3.fromRGB(240, 176, 108),
-success = Color3.fromRGB(120, 220, 150),
-error = Color3.fromRGB(240, 120, 120),
-submitBg = Color3.fromRGB(22, 101, 52),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(110, 255, 150),
-glowFrom = Color3.fromRGB(90, 240, 130),
-glowTo = Color3.fromRGB(30, 170, 70),
-confetti = {
-Color3.fromRGB(70, 214, 110),
-Color3.fromRGB(150, 245, 175),
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(240, 176, 108),
-Color3.fromRGB(22, 101, 52),
-},
-},
-Dark = {
-bg = Color3.fromRGB(10, 10, 10),
-input = Color3.fromRGB(18, 18, 18),
-card = Color3.fromRGB(23, 23, 23),
-stroke = Color3.fromRGB(46, 46, 46),
-btn2 = Color3.fromRGB(34, 34, 34),
-btn2Hover = Color3.fromRGB(48, 48, 48),
-text = Color3.fromRGB(255, 255, 255),
-muted = Color3.fromRGB(150, 150, 150),
-accent = Color3.fromRGB(255, 255, 255),
-warn = Color3.fromRGB(240, 176, 108),
-success = Color3.fromRGB(120, 210, 140),
-error = Color3.fromRGB(240, 120, 120),
-submitBg = Color3.fromRGB(66, 66, 66),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(255, 255, 255),
-glowFrom = Color3.fromRGB(255, 255, 255),
-glowTo = Color3.fromRGB(210, 210, 210),
-confetti = {
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(200, 200, 200),
-Color3.fromRGB(140, 140, 140),
-Color3.fromRGB(240, 176, 108),
-Color3.fromRGB(120, 210, 140),
-},
-},
-Light = {
-bg = Color3.fromRGB(255, 255, 255),
-input = Color3.fromRGB(240, 240, 240),
-card = Color3.fromRGB(245, 245, 245),
-stroke = Color3.fromRGB(216, 216, 216),
-btn2 = Color3.fromRGB(232, 232, 232),
-btn2Hover = Color3.fromRGB(218, 218, 218),
-text = Color3.fromRGB(10, 10, 10),
-muted = Color3.fromRGB(110, 110, 110),
-accent = Color3.fromRGB(10, 10, 10),
-warn = Color3.fromRGB(196, 116, 24),
-success = Color3.fromRGB(28, 150, 72),
-error = Color3.fromRGB(210, 58, 58),
-submitBg = Color3.fromRGB(20, 20, 20),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(30, 30, 30),
-glowFrom = Color3.fromRGB(60, 60, 60),
-glowTo = Color3.fromRGB(0, 0, 0),
-confetti = {
-Color3.fromRGB(10, 10, 10),
-Color3.fromRGB(90, 90, 90),
-Color3.fromRGB(160, 160, 160),
-Color3.fromRGB(230, 150, 50),
-Color3.fromRGB(50, 170, 100),
-},
-},
-Violet = {
-bg = Color3.fromRGB(94, 64, 162),
-input = Color3.fromRGB(78, 52, 140),
-card = Color3.fromRGB(108, 78, 180),
-stroke = Color3.fromRGB(136, 108, 204),
-btn2 = Color3.fromRGB(120, 90, 192),
-btn2Hover = Color3.fromRGB(136, 106, 208),
-text = Color3.fromRGB(255, 255, 255),
-muted = Color3.fromRGB(214, 202, 242),
-accent = Color3.fromRGB(255, 255, 255),
-warn = Color3.fromRGB(255, 214, 140),
-success = Color3.fromRGB(200, 255, 210),
-error = Color3.fromRGB(255, 160, 170),
-submitBg = Color3.fromRGB(58, 32, 112),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(255, 255, 255),
-glowFrom = Color3.fromRGB(255, 255, 255),
-glowTo = Color3.fromRGB(240, 232, 255),
-confetti = {
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(214, 190, 255),
-Color3.fromRGB(170, 130, 255),
-Color3.fromRGB(255, 214, 140),
-Color3.fromRGB(58, 32, 112),
-},
-},
-Midnight = {
-bg = Color3.fromRGB(26, 44, 104),
-input = Color3.fromRGB(18, 32, 80),
-card = Color3.fromRGB(34, 56, 124),
-stroke = Color3.fromRGB(62, 88, 158),
-btn2 = Color3.fromRGB(44, 70, 142),
-btn2Hover = Color3.fromRGB(58, 86, 164),
-text = Color3.fromRGB(255, 255, 255),
-muted = Color3.fromRGB(190, 204, 240),
-accent = Color3.fromRGB(255, 255, 255),
-warn = Color3.fromRGB(255, 214, 140),
-success = Color3.fromRGB(190, 255, 215),
-error = Color3.fromRGB(255, 150, 160),
-submitBg = Color3.fromRGB(52, 92, 196),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(255, 255, 255),
-glowFrom = Color3.fromRGB(255, 255, 255),
-glowTo = Color3.fromRGB(226, 236, 255),
-confetti = {
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(170, 200, 255),
-Color3.fromRGB(100, 150, 255),
-Color3.fromRGB(255, 214, 140),
-Color3.fromRGB(52, 92, 196),
-},
-},
-Amber = {
-bg = Color3.fromRGB(160, 84, 16),
-input = Color3.fromRGB(132, 68, 10),
-card = Color3.fromRGB(176, 98, 28),
-stroke = Color3.fromRGB(206, 132, 62),
-btn2 = Color3.fromRGB(186, 108, 38),
-btn2Hover = Color3.fromRGB(200, 122, 52),
-text = Color3.fromRGB(255, 255, 255),
-muted = Color3.fromRGB(255, 228, 196),
-accent = Color3.fromRGB(255, 255, 255),
-warn = Color3.fromRGB(255, 240, 170),
-success = Color3.fromRGB(215, 255, 205),
-error = Color3.fromRGB(110, 18, 18),
-submitBg = Color3.fromRGB(110, 50, 6),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(255, 255, 255),
-glowFrom = Color3.fromRGB(255, 255, 255),
-glowTo = Color3.fromRGB(255, 240, 220),
-confetti = {
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(255, 220, 160),
-Color3.fromRGB(255, 180, 90),
-Color3.fromRGB(255, 240, 170),
-Color3.fromRGB(110, 50, 6),
-},
-},
-Indigo = {
-bg = Color3.fromRGB(20, 14, 58),
-input = Color3.fromRGB(15, 10, 46),
-card = Color3.fromRGB(28, 20, 76),
-stroke = Color3.fromRGB(50, 40, 112),
-btn2 = Color3.fromRGB(38, 29, 96),
-btn2Hover = Color3.fromRGB(52, 42, 122),
-text = Color3.fromRGB(240, 238, 255),
-muted = Color3.fromRGB(150, 142, 204),
-accent = Color3.fromRGB(150, 132, 255),
-warn = Color3.fromRGB(240, 190, 120),
-success = Color3.fromRGB(120, 220, 160),
-error = Color3.fromRGB(255, 120, 140),
-submitBg = Color3.fromRGB(84, 64, 210),
-submitText = Color3.fromRGB(255, 255, 255),
-glowBase = Color3.fromRGB(160, 140, 255),
-glowFrom = Color3.fromRGB(140, 120, 255),
-glowTo = Color3.fromRGB(90, 70, 230),
-confetti = {
-Color3.fromRGB(150, 132, 255),
-Color3.fromRGB(200, 190, 255),
-Color3.fromRGB(255, 255, 255),
-Color3.fromRGB(240, 190, 120),
-Color3.fromRGB(84, 64, 210),
-},
-},
-}
-for _, name in ipairs(SeasonThemes.order) do
-THEMES[name] = SeasonThemes.themes[name]
-table.insert(THEME_ORDER, name)
+local L={"Carmim","Plant","Plant-Dark","Dark","Light","Violet","Midnight","Amber","Indigo","Amethyst"}
+local M={Amethyst={bg=a(20,16,20),input=a(24,19,24),card=a(28,22,28),stroke=a(40,32,41),btn2=a(42,36,43),btn2Hover=a(54,47,55),text=a(233,229,234),muted=a(125,115,126),accent=a(235,199,246),warn=a(240,176,108),success=a(120,210,140),error=a(240,120,120),submitBg=a(235,199,246),submitText=a(24,18,26),glowBase=a(226,218,230),glowFrom=a(255,255,255),glowTo=a(235,199,246),confetti={a(235,199,246),a(120,210,140),a(255,255,255),a(240,176,108),a(150,190,255)}},Carmim={bg=a(10,10,10),input=a(16,14,14),card=a(20,17,17),stroke=a(38,32,32),btn2=a(32,28,28),btn2Hover=a(46,40,40),text=a(240,236,236),muted=a(130,122,122),accent=a(230,45,55),warn=a(240,176,108),success=a(120,210,140),error=a(240,120,120),submitBg=a(139,17,27),submitText=a(255,255,255),glowBase=a(255,120,120),glowFrom=a(255,90,90),glowTo=a(200,20,35),confetti={a(230,45,55),a(255,120,120),a(255,255,255),a(240,176,108),a(150,20,30)}},Plant={bg=a(28,94,56),input=a(23,78,46),card=a(34,108,65),stroke=a(58,140,92),btn2=a(44,122,74),btn2Hover=a(56,140,88),text=a(255,255,255),muted=a(188,226,202),accent=a(255,255,255),warn=a(255,214,140),success=a(200,255,210),error=a(255,150,150),submitBg=a(96,205,122),submitText=a(14,66,36),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(235,255,240),confetti={a(255,255,255),a(150,235,170),a(96,205,122),a(255,214,140),a(210,255,220)}},["Plant-Dark"]={bg=a(10,10,10),input=a(14,16,14),card=a(18,22,19),stroke=a(34,42,36),btn2=a(28,34,29),btn2Hover=a(40,48,42),text=a(238,242,238),muted=a(122,132,124),accent=a(70,214,110),warn=a(240,176,108),success=a(120,220,150),error=a(240,120,120),submitBg=a(22,101,52),submitText=a(255,255,255),glowBase=a(110,255,150),glowFrom=a(90,240,130),glowTo=a(30,170,70),confetti={a(70,214,110),a(150,245,175),a(255,255,255),a(240,176,108),a(22,101,52)}},Dark={bg=a(10,10,10),input=a(18,18,18),card=a(23,23,23),stroke=a(46,46,46),btn2=a(34,34,34),btn2Hover=a(48,48,48),text=a(255,255,255),muted=a(150,150,150),accent=a(255,255,255),warn=a(240,176,108),success=a(120,210,140),error=a(240,120,120),submitBg=a(66,66,66),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(210,210,210),confetti={a(255,255,255),a(200,200,200),a(140,140,140),a(240,176,108),a(120,210,140)}},Light={bg=a(255,255,255),input=a(240,240,240),card=a(245,245,245),stroke=a(216,216,216),btn2=a(232,232,232),btn2Hover=a(218,218,218),text=a(10,10,10),muted=a(110,110,110),accent=a(10,10,10),warn=a(196,116,24),success=a(28,150,72),error=a(210,58,58),submitBg=a(20,20,20),submitText=a(255,255,255),glowBase=a(30,30,30),glowFrom=a(60,60,60),glowTo=a(0,0,0),confetti={a(10,10,10),a(90,90,90),a(160,160,160),a(230,150,50),a(50,170,100)}},Violet={bg=a(94,64,162),input=a(78,52,140),card=a(108,78,180),stroke=a(136,108,204),btn2=a(120,90,192),btn2Hover=a(136,106,208),text=a(255,255,255),muted=a(214,202,242),accent=a(255,255,255),warn=a(255,214,140),success=a(200,255,210),error=a(255,160,170),submitBg=a(58,32,112),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(240,232,255),confetti={a(255,255,255),a(214,190,255),a(170,130,255),a(255,214,140),a(58,32,112)}},Midnight={bg=a(26,44,104),input=a(18,32,80),card=a(34,56,124),stroke=a(62,88,158),btn2=a(44,70,142),btn2Hover=a(58,86,164),text=a(255,255,255),muted=a(190,204,240),accent=a(255,255,255),warn=a(255,214,140),success=a(190,255,215),error=a(255,150,160),submitBg=a(52,92,196),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(226,236,255),confetti={a(255,255,255),a(170,200,255),a(100,150,255),a(255,214,140),a(52,92,196)}},Amber={bg=a(160,84,16),input=a(132,68,10),card=a(176,98,28),stroke=a(206,132,62),btn2=a(186,108,38),btn2Hover=a(200,122,52),text=a(255,255,255),muted=a(255,228,196),accent=a(255,255,255),warn=a(255,240,170),success=a(215,255,205),error=a(110,18,18),submitBg=a(110,50,6),submitText=a(255,255,255),glowBase=a(255,255,255),glowFrom=a(255,255,255),glowTo=a(255,240,220),confetti={a(255,255,255),a(255,220,160),a(255,180,90),a(255,240,170),a(110,50,6)}},Indigo={bg=a(20,14,58),input=a(15,10,46),card=a(28,20,76),stroke=a(50,40,112),btn2=a(38,29,96),btn2Hover=a(52,42,122),text=a(240,238,255),muted=a(150,142,204),accent=a(150,132,255),warn=a(240,190,120),success=a(120,220,160),error=a(255,120,140),submitBg=a(84,64,210),submitText=a(255,255,255),glowBase=a(160,140,255),glowFrom=a(140,120,255),glowTo=a(90,70,230),confetti={a(150,132,255),a(200,190,255),a(255,255,255),a(240,190,120),a(84,64,210)}}}
+for N,O in ipairs(p.order)do
+M[O]=p.themes[O]
+table.insert(L,O)
 end
-local themeIndex = 1
-local C = {}
-local function loadTheme(theme)
-for k, v in pairs(theme) do
-C[k] = v
+local N=1
+local O={}
+local function P(Q)
+for R,S in pairs(Q)do
+O[R]=S
 end
 end
-local COLOR_PROPS = {
-BackgroundColor3 = true,
-TextColor3 = true,
-ImageColor3 = true,
-Color = true,
-PlaceholderColor3 = true,
-}
-local bindings = {}
-local gradients = {}
--- UI/Title font (Ophyn:SetUIFont / Ophyn:SetTitleFont). Every label built through make()
--- with FontFace = FONT or FONT_BOLD is tracked here so both setters can restyle text that
--- already exists, not just text built afterwards.
-local fontBindings = {}
-local fontSettings = { ui = nil, title = nil }
-local function fontFor(entryFont)
-if entryFont.title and fontSettings.title then
-local t = fontSettings.title
-if entryFont.bold then
-return Font.new(t.Family, Enum.FontWeight.Bold, t.Style)
+local Q={BackgroundColor3=true,TextColor3=true,ImageColor3=true,Color=true,PlaceholderColor3=true}
+local R={}
+local S={}
+local T={}
+local U={ui=nil,title=nil}
+local function V(W)
+if W.title and U.title then
+local X=U.title
+if W.bold then
+return Font.new(X.Family,Enum.FontWeight.Bold,X.Style)
 end
-return t
+return X
 end
-if fontSettings.ui then
-local u = fontSettings.ui
-if entryFont.bold then
-return Font.new(u.Family, Enum.FontWeight.Bold, u.Style)
+if U.ui then
+local X=U.ui
+if W.bold then
+return Font.new(X.Family,Enum.FontWeight.Bold,X.Style)
 end
-return u
+return X
 end
-return entryFont.bold and FONT_BOLD or FONT
+return W.bold and s or r
 end
-local function applyFontAll()
-for _, entryFont in ipairs(fontBindings) do
-if entryFont.inst.Parent then
-entryFont.inst.FontFace = fontFor(entryFont)
+local function W()
+for X,Y in ipairs(T)do
+if Y.inst.Parent then
+Y.inst.FontFace=V(Y)
 end
 end
 end
--- Marks an already-created label as the window title, so SetTitleFont targets only it
--- (SetUIFont still applies to it too, as a fallback, same as everything else).
-local function markTitleFont(inst)
-for _, entryFont in ipairs(fontBindings) do
-if entryFont.inst == inst then
-entryFont.title = true
-inst.FontFace = fontFor(entryFont)
+local function X(Y)
+for Z,aa in ipairs(T)do
+if aa.inst==Y then
+aa.title=true
+Y.FontFace=V(aa)
 return
 end
 end
 end
--- Same idea for a bold label created via text() then switched to FONT_BOLD afterwards,
--- so SetUIFont/SetTitleFont don't flatten it back to the regular weight later.
-local function markBoldFont(inst)
-for _, entryFont in ipairs(fontBindings) do
-if entryFont.inst == inst then
-entryFont.bold = true
-inst.FontFace = fontFor(entryFont)
+local function Y(Z)
+for aa,ab in ipairs(T)do
+if ab.inst==Z then
+ab.bold=true
+Z.FontFace=V(ab)
 return
 end
 end
 end
--- Accepts a Font instance, a Roblox Enum.Font name ("Gotham", "SourceSansBold", ...), a
--- custom font family asset ("rbxassetid://..." or a bare numeric id), or a table
--- { Family = ..., Weight = ..., Style = ... }.
-local function resolveFont(input)
-if input == nil then
+local function Z(aa)
+if aa==nil then
 return nil
 end
-if typeof(input) == "Font" then
-return input
+if typeof(aa)=="Font"then
+return aa
 end
-if type(input) == "table" then
-return Font.new(input.Family or input.family, input.Weight or Enum.FontWeight.Regular, input.Style or Enum.FontStyle.Normal)
+if type(aa)=="table"then
+return Font.new(aa.Family or aa.family,aa.Weight or Enum.FontWeight.Regular,aa.Style or Enum.FontStyle.Normal)
 end
-local name = tostring(input)
-local ok, enumFont = pcall(function()
-return Enum.Font[name]
+local ab=tostring(aa)
+local ac,ad=pcall(function()
+return Enum.Font[ab]
 end)
-if ok and typeof(enumFont) == "EnumItem" then
-return Font.fromEnum(enumFont)
+if ac and typeof(ad)=="EnumItem"then
+return Font.fromEnum(ad)
 end
-local family = name
-if family:match("^%d+$") then
-family = "rbxassetid://" .. family
+local ae=ab
+if ae:match("^%d+$")then
+ae="rbxassetid://"..ae
 end
-return Font.new(family, Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+return Font.new(ae,Enum.FontWeight.Regular,Enum.FontStyle.Normal)
 end
-local function make(class, props, parent)
-local inst = Instance.new(class)
-for k, v in pairs(props) do
-if type(v) == "string" and COLOR_PROPS[k] then
-bindings[#bindings + 1] = { inst, k, v }
-inst[k] = C[v]
-elseif k == "FontFace" and (v == FONT or v == FONT_BOLD) then
-fontBindings[#fontBindings + 1] = { inst = inst, bold = (v == FONT_BOLD), title = false }
-inst[k] = v
+local function aa(ab,ac,ad)
+local ae=Instance.new(ab)
+for af,ag in pairs(ac)do
+if type(ag)=="string"and Q[af]then
+R[#R+1]={ae,af,ag}
+ae[af]=O[ag]
+elseif af=="FontFace"and(ag==r or ag==s)then
+T[#T+1]={inst=ae,bold=(ag==s),title=false}
+ae[af]=ag
 else
-inst[k] = v
+ae[af]=ag
 end
 end
-inst.Parent = parent
-return inst
+ae.Parent=ad
+return ae
 end
-local function unbind(inst, prop)
-for i = #bindings, 1, -1 do
-local b = bindings[i]
-if b[1] == inst and b[2] == prop then
-table.remove(bindings, i)
+local function ab(ac,ad)
+for ae=#R,1,-1 do
+local af=R[ae]
+if af[1]==ac and af[2]==ad then
+table.remove(R,ae)
 end
 end
 end
-local function setRole(inst, prop, role)
-local found = false
-for _, b in ipairs(bindings) do
-if b[1] == inst and b[2] == prop then
-b[3] = role
-found = true
+local function ac(ad,ae,af)
+local ag=false
+for ah,ai in ipairs(R)do
+if ai[1]==ad and ai[2]==ae then
+ai[3]=af
+ag=true
 break
 end
 end
-if not found then
-bindings[#bindings + 1] = { inst, prop, role }
+if not ag then
+R[#R+1]={ad,ae,af}
 end
-inst[prop] = C[role]
+ad[ae]=O[af]
 end
-local function frame(parent, x, y, w, h, color, transparency)
-return make("Frame", {
-Position = UDim2.new(0, x, 0, y),
-Size = UDim2.new(0, w, 0, h),
-BackgroundColor3 = color or C.bg,
-BackgroundTransparency = transparency or 1,
-BorderSizePixel = 0,
-}, parent)
+local function ad(ae,af,ag,ah,ai,aj,ak)
+return aa("Frame",{Position=UDim2 .new(0,af,0,ag),Size=UDim2 .new(0,ah,0,ai),BackgroundColor3=aj or O.bg,BackgroundTransparency=ak or 1,BorderSizePixel=0},ae)
 end
-local function text(parent, str, x, y, w, h, size, color, align)
-return make("TextLabel", {
-Position = UDim2.new(0, x, 0, y),
-Size = UDim2.new(0, w, 0, h),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-Text = str,
-TextSize = size,
-TextColor3 = color,
-TextXAlignment = align or Enum.TextXAlignment.Left,
-TextYAlignment = Enum.TextYAlignment.Center,
-FontFace = FONT,
-}, parent)
+local function ae(af,ag,ah,ai,aj,ak,al,am,an)
+return aa("TextLabel",{Position=UDim2 .new(0,ah,0,ai),Size=UDim2 .new(0,aj,0,ak),BackgroundTransparency=1,BorderSizePixel=0,Text=ag,TextSize=al,TextColor3=am,TextXAlignment=an or Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=r},af)
 end
-local function round(parent, radius, strokeColor)
-make("UICorner", { CornerRadius = UDim.new(0, radius) }, parent)
-if strokeColor then
-make("UIStroke", {
-Thickness = 1,
-ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
-Color = strokeColor,
-}, parent)
+local function af(ag,ah,ai)
+aa("UICorner",{CornerRadius=UDim.new(0,ah)},ag)
+if ai then
+aa("UIStroke",{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Contextual,Color=ai},ag)
 end
 end
-local function icon(parent, x, y, color, image)
-local holder = frame(parent, x, y, 16, 16)
-make("ImageLabel", {
-Name = "iconglow",
-Size = UDim2.new(2, 0, 2, 0),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-AnchorPoint = Vector2.new(0.5, 0.5),
-BackgroundTransparency = 1,
-Image = GLOW,
-ImageColor3 = color,
-ImageTransparency = 0.9,
-ZIndex = 0,
-}, holder)
-make("ImageLabel", {
-Name = "iconimage",
-Size = UDim2.new(1, 0, 1, 0),
-BackgroundTransparency = 1,
-Image = image,
-ImageColor3 = iconRole(color),
-}, holder)
-return holder
+local function ag(ah,ai,aj,ak,al)
+local am=ad(ah,ai,aj,16,16)
+aa("ImageLabel",{Name="iconglow",Size=UDim2 .new(2,0,2,0),Position=UDim2 .new(0.5,0,0.5,0),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,Image=t,ImageColor3=ak,ImageTransparency=0.9,ZIndex=0},am)
+aa("ImageLabel",{Name="iconimage",Size=UDim2 .new(1,0,1,0),BackgroundTransparency=1,Image=al,ImageColor3=J(ak)},am)
+return am
 end
-local function decor(parent, w, h, x, y, transparency, rotation)
-local img = make("ImageLabel", {
-Size = UDim2.new(0, w, 0, h),
-Position = UDim2.new(0, x, 0, y),
-AnchorPoint = Vector2.new(0.5, 0.5),
-BackgroundTransparency = 1,
-Image = GLOW,
-ImageColor3 = "glowBase",
-ImageTransparency = transparency,
-ScaleType = Enum.ScaleType.Stretch,
-}, parent)
-local grad = make("UIGradient", {
-Rotation = rotation,
-Color = ColorSequence.new(C.glowFrom, C.glowTo),
-}, img)
-gradients[#gradients + 1] = grad
-return img
+local function ah(ai,aj,ak,al,am,an,ao)
+local ap=aa("ImageLabel",{Size=UDim2 .new(0,aj,0,ak),Position=UDim2 .new(0,al,0,am),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,Image=t,ImageColor3="glowBase",ImageTransparency=an,ScaleType=Enum.ScaleType.Stretch},ai)
+local aq=aa("UIGradient",{Rotation=ao,Color=ColorSequence.new(O.glowFrom,O.glowTo)},ap)
+S[#S+1]=aq
+return ap
 end
-local function centered(parent, w, h)
-return make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, w, 0, h),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, parent)
+local function ai(aj,ak,al)
+return aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,ak,0,al),BackgroundTransparency=1,BorderSizePixel=0},aj)
 end
-local function tween(inst, time, props, style, dir)
-local t = TweenService:Create(
-inst,
-TweenInfo.new(time, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out),
-props
-)
-t:Play()
-return t
+local function aj(ak,al,am,an,ao)
+local ap=e:Create(ak,TweenInfo.new(al,an or Enum.EasingStyle.Quad,ao or Enum.EasingDirection.Out),am)
+ap:Play()
+return ap
 end
-local function ring(parent, size, thickness, color, transparency)
-local f = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, size, 0, size),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, parent)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, f)
-local stroke = make("UIStroke", { Thickness = thickness, Color = color, Transparency = transparency }, f)
-return f, stroke
+local function ak(al,am,an,ao,ap)
+local aq=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,am,0,am),BackgroundTransparency=1,BorderSizePixel=0},al)
+aa("UICorner",{CornerRadius=UDim.new(1,0)},aq)
+local ar=aa("UIStroke",{Thickness=an,Color=ao,Transparency=ap},aq)
+return aq,ar
 end
-local function comet(stroke)
-make("UIGradient", {
-Transparency = NumberSequence.new({
-NumberSequenceKeypoint.new(0, 0),
-NumberSequenceKeypoint.new(0.35, 0),
-NumberSequenceKeypoint.new(0.7, 1),
-NumberSequenceKeypoint.new(1, 1),
-}),
-}, stroke)
+local function al(am)
+aa("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.35,0),NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})},am)
 end
-local function prep(container)
-local items = {}
-local function add(inst)
-if inst:IsA("GuiObject") then
-items[#items + 1] = { inst, "BackgroundTransparency", inst.BackgroundTransparency }
-if inst:IsA("TextLabel") or inst:IsA("TextButton") or inst:IsA("TextBox") then
-items[#items + 1] = { inst, "TextTransparency", inst.TextTransparency }
-elseif inst:IsA("ImageLabel") or inst:IsA("ImageButton") then
-items[#items + 1] = { inst, "ImageTransparency", inst.ImageTransparency }
+local function am(an)
+local ao={}
+local function ap(aq)
+if aq:IsA("GuiObject")then
+ao[#ao+1]={aq,"BackgroundTransparency",aq.BackgroundTransparency}
+if aq:IsA("TextLabel")or aq:IsA("TextButton")or aq:IsA("TextBox")then
+ao[#ao+1]={aq,"TextTransparency",aq.TextTransparency}
+elseif aq:IsA("ImageLabel")or aq:IsA("ImageButton")then
+ao[#ao+1]={aq,"ImageTransparency",aq.ImageTransparency}
 end
-elseif inst:IsA("UIStroke") then
-items[#items + 1] = { inst, "Transparency", inst.Transparency }
+elseif aq:IsA("UIStroke")then
+ao[#ao+1]={aq,"Transparency",aq.Transparency}
 end
 end
-add(container)
-for _, d in ipairs(container:GetDescendants()) do
-add(d)
+ap(an)
+for aq,ar in ipairs(an:GetDescendants())do
+ap(ar)
 end
-return items
+return ao
 end
-local function fade(items, alpha, time)
-for _, it in ipairs(items) do
-local inst, prop, orig = it[1], it[2], it[3]
-local target = 1 - (1 - orig) * alpha
-if time and time > 0 then
-tween(inst, time, { [prop] = target })
+local function an(ao,ap,aq)
+for ar,as in ipairs(ao)do
+local at,au,av=as[1],as[2],as[3]
+local aw=1-(1-av)*ap
+if aq and aq>0 then
+aj(at,aq,{[au]=aw})
 else
-inst[prop] = target
+at[au]=aw
 end
 end
 end
-local function tintTo(inst, color)
-if settings.tintIcons then
-tween(inst, 0.15, { ImageColor3 = color })
+local function ao(ap,aq)
+if G.tintIcons then
+aj(ap,0.15,{ImageColor3=aq})
 end
 end
-local function applyTheme(name, time)
-local theme = THEMES[name]
-if not theme then
+local function ap(aq,ar)
+local as=M[aq]
+if not as then
 return
 end
-local oldFrom, oldTo = C.glowFrom, C.glowTo
-loadTheme(theme)
-local style, dir = Enum.EasingStyle.Sine, Enum.EasingDirection.InOut
-for i = #bindings, 1, -1 do
-local b = bindings[i]
-local inst = b[1]
-if inst.Parent == nil then
-table.remove(bindings, i)
+local at,au=O.glowFrom,O.glowTo
+P(as)
+local av,aw=Enum.EasingStyle.Sine,Enum.EasingDirection.InOut
+for ax=#R,1,-1 do
+local ay=R[ax]
+local az=ay[1]
+if az.Parent==nil then
+table.remove(R,ax)
 else
-tween(inst, time, { [b[2]] = C[b[3]] }, style, dir)
+aj(az,ar,{[ay[2]]=O[ay[3]]},av,aw)
 end
 end
-local newFrom, newTo = C.glowFrom, C.glowTo
-local driver = Instance.new("NumberValue")
-local conn = driver.Changed:Connect(function(a)
-local seq = ColorSequence.new(oldFrom:Lerp(newFrom, a), oldTo:Lerp(newTo, a))
-for _, g in ipairs(gradients) do
-g.Color = seq
-end
-end)
-local t = tween(driver, time, { Value = 1 }, style, dir)
-t.Completed:Connect(function()
-conn:Disconnect()
-driver:Destroy()
-for _, g in ipairs(gradients) do
-g.Color = ColorSequence.new(newFrom, newTo)
+local ax,ay=O.glowFrom,O.glowTo
+local az=Instance.new("NumberValue")
+local aA=az.Changed:Connect(function(aA)
+local aB=ColorSequence.new(at:Lerp(ax,aA),au:Lerp(ay,aA))
+for aC,aD in ipairs(S)do
+aD.Color=aB
 end
 end)
+local aB=aj(az,ar,{Value=1},av,aw)
+aB.Completed:Connect(function()
+aA:Disconnect()
+az:Destroy()
+for aC,aD in ipairs(S)do
+aD.Color=ColorSequence.new(ax,ay)
 end
-local UI = {}
-UI.Jnkie = Jnkie
--- Get key button customisation (KeySystem:SetGetkeyTitle / :SetGetkeyIcon).
--- Stored here so it works before or after KeySystem.new, and updates a UI that is already open.
-local getkeySettings = { title = nil, icon = nil }
-local getkeyAppliers = {}
-local function applyGetkeyAll()
-for _, apply in ipairs(getkeyAppliers) do
-apply()
+end)
+end
+local aq={}
+aq.Jnkie=m
+local ar={title=nil,icon=nil}
+local as={}
+local function at()
+for au,av in ipairs(as)do
+av()
 end
 end
--- Get key dropdown (KeySystem:GetMethod). Each call adds one option:
--- Ophyn:GetMethod({ Title = "...", Icon = "rbxassetid://...", URL = "..." })
--- or, for a dynamic link (matches a custom service's GetKeyLink(ctx)):
--- Ophyn:GetMethod({ Title = "...", Icon = "...", GetKeyLink = function(ctx) return url end })
--- Once 2+ methods are registered, the get key button grows an arrow that opens a dropdown
--- to pick between them; picking one only changes the button's text/icon (SetGetkeyTitle
--- keeps working as the fallback label when no method is selected yet).
-local getMethods = {}
-local selectedMethodIndex = nil
-function UI.GetMethod(entry)
-entry = entry or {}
-local method = {
-title = entry.Title ~= nil and tostring(entry.Title) or nil,
-icon = entry.Icon,
-url = entry.URL,
-getKeyLink = entry.GetKeyLink or entry.getKeyLink,
-fields = entry, -- extra custom fields, passed back as ctx to GetKeyLink
-}
-table.insert(getMethods, method)
-if not selectedMethodIndex then
-selectedMethodIndex = 1
+local au={}
+local av=nil
+function aq.GetMethod(aw)
+aw=aw or{}
+local ax={title=aw.Title~=nil and tostring(aw.Title)or nil,icon=aw.Icon,url=aw.URL,getKeyLink=aw.GetKeyLink or aw.getKeyLink,fields=aw}
+table.insert(au,ax)
+if not av then
+av=1
 end
-applyGetkeyAll()
-return #getMethods
+at()
+return#au
 end
--- Readable icon/text color on top of a filled color
-local function contrastOn(color)
-local luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B
-return luminance > 0.55 and Color3.fromRGB(11, 11, 11) or Color3.fromRGB(255, 255, 255)
+local function aw(ax)
+local ay=0.299*ax.R+0.587*ax.G+0.114*ax.B
+return ay>0.55 and a(11,11,11)or a(255,255,255)
 end
--- Notification style (NotifStyle / KeySystem:SetNotifStyle). Read every time a notification is shown.
-local notifSettings = { style = nil }
-function UI.SetNotifStyle(style)
-notifSettings.style = style ~= nil and tostring(style) or nil
+local ax={style=nil}
+function aq.SetNotifStyle(ay)
+ax.style=ay~=nil and tostring(ay)or nil
 end
-function UI.SetUIFont(font)
-fontSettings.ui = resolveFont(font)
-applyFontAll()
+function aq.SetUIFont(ay)
+U.ui=Z(ay)
+W()
 end
-function UI.SetTitleFont(font)
-fontSettings.title = resolveFont(font)
-applyFontAll()
+function aq.SetTitleFont(ay)
+U.title=Z(ay)
+W()
 end
-function UI.SetGetkeyTitle(title)
-getkeySettings.title = title ~= nil and tostring(title) or nil
-applyGetkeyAll()
+function aq.SetGetkeyTitle(ay)
+ar.title=ay~=nil and tostring(ay)or nil
+at()
 end
-function UI.SetGetkeyIcon(icon)
-getkeySettings.icon = icon
-applyGetkeyAll()
+function aq.SetGetkeyIcon(ay)
+ar.icon=ay
+at()
 end
-function UI.new(options)
-local cfg = {}
-for k, v in pairs(Variables) do
-cfg[k] = v
+function aq.new(ay)
+local az={}
+for aA,aB in pairs(l)do
+az[aA]=aB
 end
-for k, v in pairs(options or {}) do
-cfg[k] = v
+for aA,aB in pairs(ay or{})do
+az[aA]=aB
 end
-local HUB_NAME = tostring(cfg.Title)
-local HUB_SUBTITLE = tostring(cfg.Description)
-local FOLDER = cfg.Folder
-local LOGO = assetId(cfg.Logo) or Images.LOGO
--- Preloads every icon (+ the logo) as early as possible. The Key System content
--- only becomes visible/interactive once this finishes (see `iconsPreloaded`
--- below), so icons and images are guaranteed to be loaded before the Key
--- System is shown to the user.
-local iconsPreloaded = false
+local aA=tostring(az.Title)
+local aB=tostring(az.Description)
+local aC=az.Folder
+local aD=I(az.Logo)or j.LOGO
+local aE=false
 task.spawn(function()
 pcall(function()
-local list = {}
-for _, id in pairs(Images) do
-if type(id) == "string" then
-table.insert(list, id)
+local aF={}
+for aG,aH in pairs(j)do
+if type(aH)=="string"then
+table.insert(aF,aH)
 end
 end
-table.insert(list, LOGO)
-game:GetService("ContentProvider"):PreloadAsync(list)
+table.insert(aF,aD)
+game:GetService("ContentProvider"):PreloadAsync(aF)
 end)
-iconsPreloaded = true
+aE=true
 end)
-local INTRO_SIZE = tonumber(cfg.startintro_size) or 80
-local LOADING_TIME = 3 -- fixed: icons/images preload during this time
-local SQUARE_TIME = tonumber(cfg.squareintro_time) or 1.2
-local SHOW_SQUARE_CONTORN = asBool(cfg.squarecontorn, true)
-settings.tintLogo = asBool(cfg.Changelogocolor, true)
-settings.tintIcons = asBool(cfg.Changeiconscolor, true)
-local SHOW_GETKEY = asBool(cfg.getkey, true)
-local SHOW_CHANGE_THEME = asBool(cfg.ChangeTheme, true)
-local themeName = cfg.Theme
-if tostring(themeName):lower() == "auto" then
-themeName = SeasonThemes.seasonal()
+local aF=tonumber(az.startintro_size)or 80
+local aG=3
+local aH=tonumber(az.squareintro_time)or 1.2
+local aI=H(az.squarecontorn,true)
+G.tintLogo=H(az.Changelogocolor,true)
+G.tintIcons=H(az.Changeiconscolor,true)
+local aJ=H(az.getkey,true)
+local aK=H(az.ChangeTheme,true)
+local aL=az.Theme
+if tostring(aL):lower()=="auto"then
+aL=p.seasonal()
 end
-if not THEMES[themeName] then
-themeName = "Amethyst"
+if not M[aL]then
+aL="Amethyst"
 end
-local DISCORD_LINK = tostring(cfg.discord_link or "")
-local WEBSITE_LINK = tostring(cfg.website_link or "")
-local HAS_DISCORD = DISCORD_LINK ~= ""
-local HAS_WEBSITE = WEBSITE_LINK ~= ""
--- card = whether each card shows up at all, separate from whether a link is set.
--- Discord and Information default to shown; Website defaults to whatever HAS_WEBSITE
--- is (most people don't have one, so it stays hidden unless a link is actually given).
--- What the person passes to KeySystem.new wins over the defaults in variables.lua.
--- Accepts Discord/Website (or lowercase) as true/false or "true"/"false".
-local function cardFlag(default, ...)
-for _, source in ipairs({ options or {}, Variables }) do
-for _, key in ipairs({ ... }) do
-if source[key] ~= nil then
-return asBool(source[key], default)
+local aM=tostring(az.discord_link or"")
+local aN=tostring(az.website_link or"")
+local aO=aM~=""
+local aP=aN~=""
+local function aQ(aR,...)
+for aS,aT in ipairs({ay or{},l})do
+for aU,aV in ipairs({...})do
+if aT[aV]~=nil then
+return H(aT[aV],aR)
 end
 end
 end
-return default
+return aR
 end
-local SHOW_DISCORD_CARD = cardFlag(true, "Discord", "discord")
-local SHOW_WEBSITE_CARD = cardFlag(HAS_WEBSITE, "Website", "website")
-local SHOW_INFO_CARD = cardFlag(true, "Informations", "Information", "informations", "information")
--- Only Discord enabled (no Website card): it starts expanded to fill the free space
-local SHOW_INTRO = cardFlag(true, "Intro", "intro")
-local DISCORD_STARTS_OPEN = SHOW_DISCORD_CARD and not SHOW_WEBSITE_CARD and HAS_DISCORD
--- Notification style: "1" Stripe, "2" Pill, "3" Island, "4" Ring, "5" Solid
-local NOTIF_STYLE = "1"
-for _, source in ipairs({ options or {}, Variables }) do
-local value = source.NotifStyle
-if value == nil then
-value = source.notifstyle
+local aR=aQ(true,"Discord","discord")
+local aS=aQ(aP,"Website","website")
+local aT=aQ(true,"Informations","Information","informations","information")
+local aU=aQ(true,"Intro","intro")
+local aV=aR and not aS and aO
+local aW="1"
+for aX,aY in ipairs({ay or{},l})do
+local aZ=aY.NotifStyle
+if aZ==nil then
+aZ=aY.notifstyle
 end
-if value ~= nil then
-NOTIF_STYLE = tostring(value)
+if aZ~=nil then
+aW=tostring(aZ)
 break
 end
 end
-local INVITE_DISPLAY, INVITE_URL, INVITE_CODE = "Not Configured", "", ""
-if HAS_DISCORD then
-local invite = DISCORD_LINK
-if not invite:find("[/.]") then
-invite = "discord.gg/" .. invite
+local aX,aY,aZ="Not Configured","",""
+if aO then
+local a0=aM
+if not a0:find("[/.]")then
+a0="discord.gg/"..a0
 end
-INVITE_DISPLAY = invite:gsub("^https?://", "")
-INVITE_URL = invite:match("^https?://") and invite or ("https://" .. invite)
-INVITE_CODE = (INVITE_DISPLAY:gsub("[?#].*$", "")):match("([^/]+)/*$") or INVITE_DISPLAY
+aX=a0:gsub("^https?://","")
+aY=a0:match("^https?://")and a0 or("https://"..a0)
+aZ=(aX:gsub("[?#].*$","")):match("([^/]+)/*$")or aX
 end
-local WEBSITE_DISPLAY, WEBSITE_URL = "Not Configured", ""
-if HAS_WEBSITE then
-WEBSITE_DISPLAY = WEBSITE_LINK:gsub("^https?://", "")
-WEBSITE_URL = WEBSITE_LINK:match("^https?://") and WEBSITE_LINK or ("https://" .. WEBSITE_LINK)
+local a0,a1="Not Configured",""
+if aP then
+a0=aN:gsub("^https?://","")
+a1=aN:match("^https?://")and aN or("https://"..aN)
 end
--- KeySystem = { Key = {"1234", "5678"} or function(key) -> valid, reason, URL = "...", SaveKey = false,
---               API = { { Type = "platoboost" | "panda" | "jnkie", ... } } }
-local KEY_CFG = cfg.KeySystem or {}
-local KEY_LIST = KEY_CFG.Key
--- Key services (KeySystem.API). Each entry is built by its Type.
-local SERVICE_BUILDERS = {
-platoboost = function(entry)
-return Platoboost.new(entry)
-end,
--- { Type = "panda", ServiceId = "..." }
-panda = function(entry)
-return Panda.new(entry)
-end,
--- { Type = "jnkie", Service = "...", Identifier = "...", Provider = "Mixed" }
-jnkie = function(entry)
-local instance = Jnkie.new(entry)
-return {
-CheckKey = function(_, key)
-local result = instance:CheckKey(key)
-local reason = result and (result.error or result.message)
-return result ~= nil and result.valid == true, reason
-end,
-GetKeyLink = function()
-return instance:GetKeyLink()
-end,
-}
-end,
-}
--- Your own service:
--- { Type = "custom", ServiceId = 1234, --[[ any fields you want ]]
---   CheckKey = function(key, ctx) return valid, reason end,   -- required
---   GetKeyLink = function(ctx) return url end }               -- optional ("Get a key" button)
--- ctx = every field of the entry (ServiceId, Secret, ...) + ctx.Request
--- (the executor's HTTP function, or nil). GetKeyLink can return nil, "reason" on failure.
-local function customRequestFunction()
-return request or http_request or (syn and syn.request) or (http and http.request)
+local a2=az.KeySystem or{}
+local a3=a2 .Key
+local a4={platoboost=function(a4)
+return n.new(a4)
+end,panda=function(a4)
+return o.new(a4)
+end,jnkie=function(a4)
+local a5=m.new(a4)
+return{CheckKey=function(a6,a7)
+local a8=a5:CheckKey(a7)
+local a9=a8 and(a8 .error or a8 .message)
+return a8~=nil and a8 .valid==true,a9
+end,GetKeyLink=function()
+return a5:GetKeyLink()
+end}
+end}
+local function a5()
+return request or http_request or(syn and syn.request)or(http and http.request)
 end
-SERVICE_BUILDERS.custom = function(entry)
-local checker = entry.CheckKey or entry.checkKey
-if type(checker) ~= "function" then
+a4 .custom=function(a6)
+local a7=a6 .CheckKey or a6 .checkKey
+if type(a7)~="function"then
 error("KeySystem.API custom entry needs a CheckKey function")
 end
-local getLink = entry.GetKeyLink or entry.getKeyLink
--- Built on every call, so the person's own fields can override Request.
-local function context()
-local ctx = { Request = customRequestFunction() }
-for k, v in pairs(entry) do
-ctx[k] = v
+local a8=a6 .GetKeyLink or a6 .getKeyLink
+local function a9()
+local a_={Request=a5()}
+for ba,bb in pairs(a6)do
+a_[ba]=bb
 end
-return ctx
+return a_
 end
-return {
-CheckKey = function(_, key)
-local valid, why = checker(key, context())
-return valid == true, why
-end,
-GetKeyLink = (type(getLink) == "function") and function()
-return getLink(context())
-end or nil,
-}
+return{CheckKey=function(a_,ba)
+local bb,bc=a7(ba,a9())
+return bb==true,bc
+end,GetKeyLink=(type(a8)=="function")and function()
+return a8(a9())
+end or nil}
 end
-SERVICE_BUILDERS.pandaauth = SERVICE_BUILDERS.panda -- alias
-local apiEntries = type(KEY_CFG.API) == "table" and KEY_CFG.API or {}
-if apiEntries.Type ~= nil or apiEntries.type ~= nil then
-apiEntries = { apiEntries } -- a single entry without the outer list
+a4 .pandaauth=a4 .panda
+local a6=type(a2 .API)=="table"and a2 .API or{}
+if a6 .Type~=nil or a6 .type~=nil then
+a6={a6}
 end
-local API_SERVICES = {}
-for i, entry in ipairs(apiEntries) do
-local kind = type(entry) == "table" and tostring(entry.Type or entry.type or ""):lower() or ""
-local builder = SERVICE_BUILDERS[kind]
-if builder then
-local ok, instance = pcall(builder, entry)
-if ok and instance then
-table.insert(API_SERVICES, instance)
+local a7={}
+for a8,a9 in ipairs(a6)do
+local a_=type(a9)=="table"and tostring(a9 .Type or a9 .type or""):lower()or""
+local ba=a4[a_]
+if ba then
+local bb,bc=pcall(ba,a9)
+if bb and bc then
+table.insert(a7,bc)
 else
-warn("[" .. HUB_NAME .. "] KeySystem.API[" .. i .. "] failed to load: " .. tostring(instance))
+warn("["..aA.."] KeySystem.API["..a8 .."] failed to load: "..tostring(bc))
 end
 else
-warn("[" .. HUB_NAME .. "] KeySystem.API[" .. i .. "] has an unknown Type: '" .. kind .. "'")
+warn("["..aA.."] KeySystem.API["..a8 .."] has an unknown Type: '"..a_.."'")
 end
 end
-if KEY_LIST == nil and #API_SERVICES == 0 then
-KEY_LIST = { "key" }
+if a3==nil and#a7==0 then
+a3={"key"}
 end
-local KEY_URL = tostring(KEY_CFG.URL or "")
-local KEY_SAVE = asBool(KEY_CFG.SaveKey, false)
--- Links usados pelos botões (Get a key / Discord / Website)
-local LINKS = {
-getKey = KEY_URL,
-website = WEBSITE_URL,
-discord = INVITE_URL,
-}
-local function isCallable(v)
-if type(v) == "function" then
+local a8=tostring(a2 .URL or"")
+local a9=H(a2 .SaveKey,false)
+local a_={getKey=a8,website=a1,discord=aY}
+local function ba(bb)
+if type(bb)=="function"then
 return true
 end
-local mt = type(v) == "table" and getmetatable(v)
-return mt ~= nil and mt.__call ~= nil
+local bc=type(bb)=="table"and getmetatable(bb)
+return bc~=nil and bc.__call~=nil
 end
--- Auto-detect a Jnkie.Validator() adapter so "Get a key" can call
--- Jnkie:GetKeyLink() on its own, with no KeySystem.URL required.
--- Also accepts a *raw* Jnkie instance (Key = jnkie instead of
--- Key = jnkie:Validator()) and upgrades it automatically.
-if type(KEY_LIST) == "table" and KEY_LIST.__isJnkieInstance and not KEY_LIST.__isJnkie then
-KEY_LIST = KEY_LIST:Validator()
+if type(a3)=="table"and a3 .__isJnkieInstance and not a3 .__isJnkie then
+a3=a3:Validator()
 end
-local KEY_JNKIE = type(KEY_LIST) == "table" and KEY_LIST.__isJnkie and KEY_LIST.__instance or nil
--- Retorna valid (boolean) e reason (string quando inválida).
--- Erros aqui são pegos pelo pcall do runKeyCheck ("Something went wrong").
-local function validateKey(key)
-local reason
--- Key = { "a", "b" } | "a" | function(key) | Jnkie:Validator()
-if KEY_LIST ~= nil then
-if isCallable(KEY_LIST) then
-local valid, why = KEY_LIST(key)
-if valid then
+local bb=type(a3)=="table"and a3 .__isJnkie and a3 .__instance or nil
+local function bc(bd)
+local be
+if a3~=nil then
+if ba(a3)then
+local bf,bg=a3(bd)
+if bf then
 return true
 end
-reason = why
-elseif type(KEY_LIST) == "table" then
-for _, k in ipairs(KEY_LIST) do
-if tostring(k) == key then
+be=bg
+elseif type(a3)=="table"then
+for bf,bg in ipairs(a3)do
+if tostring(bg)==bd then
 return true
 end
 end
-elseif tostring(KEY_LIST) == key then
+elseif tostring(a3)==bd then
 return true
 end
 end
--- KeySystem.API (Platoboost / Panda / Jnkie)
-for _, service in ipairs(API_SERVICES) do
-local ok, valid, why = pcall(service.CheckKey, service, key)
-if ok and valid then
+for bf,bg in ipairs(a7)do
+local bh,bi,bj=pcall(bg.CheckKey,bg,bd)
+if bh and bi then
 return true
 end
-reason = (ok and why) or (not ok and tostring(valid)) or reason
+be=(bh and bj)or(not bh and tostring(bi))or be
 end
-return false, reason
+return false,be
 end
-local function safeIsFile(path)
+local function bd(be)
 if not isfile then
 return false
 end
-local ok, res = pcall(isfile, path)
-return ok and res == true
+local bf,bg=pcall(isfile,be)
+return bf and bg==true
 end
-local function safeReadFile(path)
+local function be(bf)
 if not readfile then
 return nil
 end
-local ok, res = pcall(readfile, path)
-if ok and type(res) == "string" then
-return res
+local bg,bh=pcall(readfile,bf)
+if bg and type(bh)=="string"then
+return bh
 end
 return nil
 end
-local function safeWriteFile(path, contents)
+local function bf(bg,bh)
 if not writefile then
 return false
 end
-if FOLDER and FOLDER ~= "" and isfolder and makefolder then
-local ok, exists = pcall(isfolder, FOLDER)
-if ok and not exists then
-pcall(makefolder, FOLDER)
+if aC and aC~=""and isfolder and makefolder then
+local bi,bj=pcall(isfolder,aC)
+if bi and not bj then
+pcall(makefolder,aC)
 end
 end
-return pcall(writefile, path, contents) == true
+return pcall(writefile,bg,bh)==true
 end
--- Nome do arquivo da key = hash gerada (determinística: mesmo Folder + Title = mesmo arquivo)
-local function hashName(seed)
-local bxor = bit32 and bit32.bxor
-local parts = {}
-for round = 1, 4 do
-local h = (2166136261 + round * 16777619) % 4294967296
-local input = seed .. "|" .. round
-for i = 1, #input do
-local b = input:byte(i)
-h = bxor and bxor(h, b) or ((h + b) % 4294967296)
-h = (h * 16777619) % 4294967296
+local function bg(bh)
+local bi=bit32 and bit32 .bxor
+local bj={}
+for bk=1,4 do
+local bl=(2166136261+bk*16777619)%4294967296
+local bm=bh.."|"..bk
+for bn=1,#bm do
+local bo=bm:byte(bn)
+bl=bi and bi(bl,bo)or((bl+bo)%4294967296)
+bl=(bl*16777619)%4294967296
 end
-parts[round] = string.format("%08x", h)
+bj[bk]=string.format("%08x",bl)
 end
-return table.concat(parts)
+return table.concat(bj)
 end
-local KEY_HASH = hashName(tostring(FOLDER or "") .. "|" .. HUB_NAME)
-local KEY_FILE = (FOLDER and FOLDER ~= "" and (FOLDER .. "/" .. KEY_HASH)) or KEY_HASH
-local SAVED_KEY = nil
-if KEY_SAVE and safeIsFile(KEY_FILE) then
-local contents = safeReadFile(KEY_FILE)
-if contents then
-contents = contents:match("^%s*(.-)%s*$")
-if contents ~= "" then
-SAVED_KEY = contents
-end
+local bh=bg(tostring(aC or"").."|"..aA)
+local bi=(aC and aC~=""and(aC.."/"..bh))or bh
+local bj=nil
+if a9 and bd(bi)then
+local bk=be(bi)
+if bk then
+bk=bk:match("^%s*(.-)%s*$")
+if bk~=""then
+bj=bk
 end
 end
--- Theme + mute chosen by the user (SaveTheme)
-local SAVE_PREFS = asBool(cfg.SaveTheme, true)
-local PREFS_HASH = hashName(tostring(FOLDER or "") .. "|" .. HUB_NAME .. "|prefs")
-local PREFS_FILE = (FOLDER and FOLDER ~= "" and (FOLDER .. "/" .. PREFS_HASH)) or PREFS_HASH
-local PREFS = {}
-if SAVE_PREFS and safeIsFile(PREFS_FILE) then
-local ok, data = pcall(function()
-return HttpService:JSONDecode(safeReadFile(PREFS_FILE))
+end
+local bk=H(az.SaveTheme,true)
+local bl=bg(tostring(aC or"").."|"..aA.."|prefs")
+local bm=(aC and aC~=""and(aC.."/"..bl))or bl
+local bn={}
+if bk and bd(bm)then
+local bo,bp=pcall(function()
+return g:JSONDecode(be(bm))
 end)
-if ok and type(data) == "table" then
-PREFS = data
+if bo and type(bp)=="table"then
+bn=bp
 end
 end
-if SHOW_CHANGE_THEME and PREFS.theme and THEMES[PREFS.theme] then
-themeName = PREFS.theme
+if aK and bn.theme and M[bn.theme]then
+aL=bn.theme
 end
-themeIndex = table.find(THEME_ORDER, themeName) or 1
-loadTheme(THEMES[themeName])
-local function savePrefs()
-if not SAVE_PREFS then
+N=table.find(L,aL)or 1
+P(M[aL])
+local function bo()
+if not bk then
 return
 end
-local ok, encoded = pcall(function()
-return HttpService:JSONEncode(PREFS)
+local bp,bq=pcall(function()
+return g:JSONEncode(bn)
 end)
-if ok then
-safeWriteFile(PREFS_FILE, encoded)
+if bp then
+bf(bm,bq)
 end
 end
--- Information card stats: how many key checks were valid, how many came back
--- expired, and when a key last passed. Stored locally per Folder + Title, same
--- as the saved key, just under a different hashed file name.
-local STATS_HASH = hashName(tostring(FOLDER or "") .. "|" .. HUB_NAME .. "|stats")
-local STATS_FILE = (FOLDER and FOLDER ~= "" and (FOLDER .. "/" .. STATS_HASH)) or STATS_HASH
-local STATS = { valid = 0, expired = 0, last = 0 }
+local bp=bg(tostring(aC or"").."|"..aA.."|stats")
+local bq=(aC and aC~=""and(aC.."/"..bp))or bp
+local br={valid=0,expired=0,last=0}
 do
-local contents = safeReadFile(STATS_FILE)
-if contents then
-local ok, data = pcall(function()
-return HttpService:JSONDecode(contents)
+local bs=be(bq)
+if bs then
+local bt,bu=pcall(function()
+return g:JSONDecode(bs)
 end)
-if ok and type(data) == "table" then
-STATS.valid = tonumber(data.valid) or 0
-STATS.expired = tonumber(data.expired) or 0
-STATS.last = tonumber(data.last) or 0
+if bt and type(bu)=="table"then
+br.valid=tonumber(bu.valid)or 0
+br.expired=tonumber(bu.expired)or 0
+br.last=tonumber(bu.last)or 0
 end
 end
 end
-local function saveStats()
-local ok, encoded = pcall(function()
-return HttpService:JSONEncode(STATS)
+local function bs()
+local bt,bu=pcall(function()
+return g:JSONEncode(br)
 end)
-if ok then
-safeWriteFile(STATS_FILE, encoded)
+if bt then
+bf(bq,bu)
 end
 end
-local function formatAgo(ts)
-if not ts or ts <= 0 then
-return "Never"
+local function bt(bu)
+if not bu or bu<=0 then
+return"Never"
 end
-local diff = os.time() - ts
-if diff < 60 then
-return "Just now"
-elseif diff < 3600 then
-return math.floor(diff / 60) .. " min ago"
-elseif diff < 86400 then
-return math.floor(diff / 3600) .. " h ago"
+local bv=os.time()-bu
+if bv<60 then
+return"Just now"
+elseif bv<3600 then
+return math.floor(bv/60).." min ago"
+elseif bv<86400 then
+return math.floor(bv/3600).." h ago"
 else
-return math.floor(diff / 86400) .. " d ago"
+return math.floor(bv/86400).." d ago"
 end
 end
-local state = { ready = false, closing = false }
-local snapLocked = false
-local root = Instance.new("ScreenGui")
-root.Name = "ophyn-ui-wow"
-root.Enabled = true
-root.DisplayOrder = 999
-root.IgnoreGuiInset = true
-root.ResetOnSpawn = false
-root.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-root.ClipToDeviceSafeArea = true
-local main = make("Frame", {
-Name = "Frame",
-Size = UDim2.new(0, INTRO_SIZE, 0, INTRO_SIZE),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-AnchorPoint = Vector2.new(0.5, 0.5),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, root)
-local shadow = make("ImageLabel", {
-Size = UDim2.new(1, 50, 1, 50),
-Position = UDim2.new(0, -25, 0, -25),
-BackgroundTransparency = 1,
-Image = Images.SHADOW,
-ImageColor3 = Color3.fromRGB(0, 0, 0),
-ImageTransparency = 1,
-ScaleType = Enum.ScaleType.Slice,
-SliceCenter = Rect.new(49, 49, 450, 450),
-}, main)
-local canvas = make("Frame", {
-Size = UDim2.new(1, 0, 1, 0),
-BackgroundColor3 = "bg",
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-ClipsDescendants = true,
-}, main)
-local canvasCorner = make("UICorner", { CornerRadius = UDim.new(0, 10) }, canvas)
-local borderStroke = make("UIStroke", {
-Thickness = 1,
-ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-Color = "accent",
-Transparency = 1,
-}, canvas)
-local decorGroup = make("CanvasGroup", {
-Size = UDim2.new(1, 0, 1, 0),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-GroupTransparency = 1,
-}, canvas)
-make("UICorner", { CornerRadius = UDim.new(0, 10) }, decorGroup)
-local bgFrame = centered(decorGroup, FINAL_W, FINAL_H)
-decor(bgFrame, 380, 140, 230, 266, 0.86, 270)
-decor(bgFrame, 100, 46, -8, 252, 0.75, 90)
-decor(bgFrame, 400, 184, 450, 8, 0.92, 90)
-decor(bgFrame, 70, 138, 5, -5, 0.78, 90)
-decorGroup.ZIndex = -1
-local fx = Effects.new({
-root = root,
-canvas = canvas,
-borderStroke = borderStroke,
-tween = tween,
-C = C,
-state = state,
-asBool = asBool,
-cfg = cfg,
-muted = PREFS.muted == true,
-})
-local ctx = {
-C = C,
-make = make,
-frame = frame,
-text = text,
-round = round,
-tween = tween,
-prep = prep,
-fade = fade,
-images = Images,
-FONT = FONT,
-FONT_BOLD = FONT_BOLD,
-markBoldFont = markBoldFont,
-root = root,
-canvas = canvas,
-state = state,
-tintIcons = settings.tintIcons,
-getStyle = function()
-return notifSettings.style or NOTIF_STYLE
-end,
-cfg = {
-NOTIF_W = NOTIF_W,
-NOTIF_H = NOTIF_H,
-NOTIF_TRANSPARENCY = NOTIF_TRANSPARENCY,
-NOTIF_COLOR = NOTIF_COLOR,
-NOTIF_BLUR = NOTIF_BLUR,
-},
-}
-local notifs = Notification.new(ctx)
-local function notify(title, message, kind, iconKey, duration)
-fx.play((kind == "error" and "Error") or (kind == "warn" and "Warn") or (kind == "success" and "Notify") or "Theme")
-if (title == "Invalid key" or title == "Empty key") and fx.keyInput then
-fx.shake(fx.keyInput)
+local bu={ready=false,closing=false}
+local bv=false
+local bw=Instance.new("ScreenGui")
+bw.Name="ophyn-ui-wow"
+bw.Enabled=true
+bw.DisplayOrder=999
+bw.IgnoreGuiInset=true
+bw.ResetOnSpawn=false
+bw.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+bw.ClipToDeviceSafeArea=true
+local bx=aa("Frame",{Name="Frame",Size=UDim2 .new(0,aF,0,aF),Position=UDim2 .new(0.5,0,0.5,0),AnchorPoint=Vector2 .new(0.5,0.5),BackgroundTransparency=1,BorderSizePixel=0},bw)
+local by=aa("ImageLabel",{Size=UDim2 .new(1,50,1,50),Position=UDim2 .new(0,-25,0,-25),BackgroundTransparency=1,Image=j.SHADOW,ImageColor3=a(0,0,0),ImageTransparency=1,ScaleType=Enum.ScaleType.Slice,SliceCenter=Rect.new(49,49,450,450)},bx)
+local bz=aa("Frame",{Size=UDim2 .new(1,0,1,0),BackgroundColor3="bg",BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true},bx)
+local bA=aa("UICorner",{CornerRadius=UDim.new(0,10)},bz)
+local bB=aa("UIStroke",{Thickness=1,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color="accent",Transparency=1},bz)
+local bC=aa("CanvasGroup",{Size=UDim2 .new(1,0,1,0),BackgroundTransparency=1,BorderSizePixel=0,GroupTransparency=1},bz)
+aa("UICorner",{CornerRadius=UDim.new(0,10)},bC)
+local bD=ai(bC,w,x)
+ah(bD,380,140,230,266,0.86,270)
+ah(bD,100,46,-8,252,0.75,90)
+ah(bD,400,184,450,8,0.92,90)
+ah(bD,70,138,5,-5,0.78,90)
+bC.ZIndex=-1
+local bE=q.new({root=bw,canvas=bz,borderStroke=bB,tween=aj,C=O,state=bu,asBool=H,cfg=az,muted=bn.muted==true})
+local bF={C=O,make=aa,frame=ad,text=ae,round=af,tween=aj,prep=am,fade=an,images=j,FONT=r,FONT_BOLD=s,markBoldFont=Y,root=bw,canvas=bz,state=bu,tintIcons=G.tintIcons,getStyle=function()
+return ax.style or aW
+end,cfg={NOTIF_W=y,NOTIF_H=z,NOTIF_TRANSPARENCY=A,NOTIF_COLOR=B,NOTIF_BLUR=C}}
+local bG=k.new(bF)
+local function bH(bI,bJ,bK,bL,bM)
+bE.play((bK=="error"and"Error")or(bK=="warn"and"Warn")or(bK=="success"and"Notify")or"Theme")
+if(bI=="Invalid key"or bI=="Empty key")and bE.keyInput then
+bE.shake(bE.keyInput)
 end
-return notifs.notify(title, message, kind, iconKey, duration)
+return bG.notify(bI,bJ,bK,bL,bM)
 end
-local Blur = notifs.blur
-local intro = centered(canvas, FINAL_W, FINAL_H)
-local introLogo = make("ImageLabel", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 64, 0, 58),
-BackgroundTransparency = 1,
-Image = LOGO,
-ImageColor3 = logoRole("accent"),
-ImageTransparency = 1,
-ScaleType = Enum.ScaleType.Fit,
-}, intro)
-local spinnerHolder = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 36),
-Size = UDim2.new(0, 36, 0, 36),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, intro)
-local ringTrack = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 24, 0, 24),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, spinnerHolder)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, ringTrack)
-make("UIStroke", { Thickness = 2.5, Color = "muted", Transparency = 0.75 }, ringTrack)
-local spinner = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 24, 0, 24),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-}, spinnerHolder)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, spinner)
-local spinnerStroke = make("UIStroke", { Thickness = 2.5, Color = "accent" }, spinner)
-make("UIGradient", {
-Transparency = NumberSequence.new({
-NumberSequenceKeypoint.new(0, 0),
-NumberSequenceKeypoint.new(0.35, 0),
-NumberSequenceKeypoint.new(0.7, 1),
-NumberSequenceKeypoint.new(1, 1),
-}),
-}, spinnerStroke)
-local spin = TweenService:Create(
-spinner,
-TweenInfo.new(0.9, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1),
-{ Rotation = 360 }
-)
-local checkScreen = centered(canvas, FINAL_W, FINAL_H)
-checkScreen.Visible = false
-local ringHolder = centered(checkScreen, 64, 64)
-ringHolder.Position = UDim2.new(0.5, 0, 0.5, -12)
-local ringScale = make("UIScale", { Scale = 1 }, ringHolder)
-ring(ringHolder, 56, 3, "accent", 0)
-local P1, P2, P3 = Vector2.new(-12, 0), Vector2.new(-4, 9), Vector2.new(13, -9)
-local function makeBar(a, b)
-local d = b - a
-local bar = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, a.X, 0.5, a.Y),
-Size = UDim2.new(0, 0, 0, 3),
-Rotation = math.deg(math.atan2(d.Y, d.X)),
-BackgroundColor3 = "accent",
-BorderSizePixel = 0,
-Visible = false,
-}, ringHolder)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, bar)
-return { frame = bar, a = a, b = b, len = d.Magnitude }
+local bI=bG.blur
+local bJ=ai(bz,w,x)
+local bK=aa("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,64,0,58),BackgroundTransparency=1,Image=aD,ImageColor3=K("accent"),ImageTransparency=1,ScaleType=Enum.ScaleType.Fit},bJ)
+local bL=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,36),Size=UDim2 .new(0,36,0,36),BackgroundTransparency=1,BorderSizePixel=0},bJ)
+local bM=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,24,0,24),BackgroundTransparency=1,BorderSizePixel=0},bL)
+aa("UICorner",{CornerRadius=UDim.new(1,0)},bM)
+aa("UIStroke",{Thickness=2.5,Color="muted",Transparency=0.75},bM)
+local bN=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,24,0,24),BackgroundTransparency=1,BorderSizePixel=0},bL)
+aa("UICorner",{CornerRadius=UDim.new(1,0)},bN)
+local bO=aa("UIStroke",{Thickness=2.5,Color="accent"},bN)
+aa("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.35,0),NumberSequenceKeypoint.new(0.7,1),NumberSequenceKeypoint.new(1,1)})},bO)
+local bP=e:Create(bN,TweenInfo.new(0.9,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,-1),{Rotation=360})
+local bQ=ai(bz,w,x)
+bQ.Visible=false
+local bR=ai(bQ,64,64)
+bR.Position=UDim2 .new(0.5,0,0.5,-12)
+local bS=aa("UIScale",{Scale=1},bR)
+ak(bR,56,3,"accent",0)
+local bT,bU,bV=Vector2 .new(-12,0),Vector2 .new(-4,9),Vector2 .new(13,-9)
+local function bW(bX,bY)
+local bZ=bY-bX
+local b0=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,bX.X,0.5,bX.Y),Size=UDim2 .new(0,0,0,3),Rotation=math.deg(math.atan2(bZ.Y,bZ.X)),BackgroundColor3="accent",BorderSizePixel=0,Visible=false},bR)
+aa("UICorner",{CornerRadius=UDim.new(1,0)},b0)
+return{frame=b0,a=bX,b=bY,len=bZ.Magnitude}
 end
-local checkBar1 = makeBar(P1, P2)
-local checkBar2 = makeBar(P2, P3)
-local fxLayer = frame(checkScreen, 0, 0, FINAL_W, FINAL_H)
-fxLayer.ZIndex = 3
-local checkText = text(checkScreen, "Correct Key!", 0, 156, FINAL_W, 22, 16, "text", Enum.TextXAlignment.Center)
-markBoldFont(checkText)
-checkText.TextTransparency = 1
-local ringItems = prep(ringHolder)
-fade(ringItems, 0)
-local morph = centered(canvas, NOTIF_W, 62)
-morph.Visible = false
--- "Loading Script.." card. It follows NotifStyle: the window shrinks into that notification's shape.
-local MORPH_TITLE, MORPH_HINT = "Loading Script..", "Can take 1-2s..."
-local function morphLoader(parent, size, thickness, arcColor, trackColor, trackTransparency)
-ring(parent, size, thickness, trackColor, trackTransparency)
-local arc, arcStroke = ring(parent, size, thickness, arcColor, 0)
-comet(arcStroke)
-return TweenService:Create(
-arc,
-TweenInfo.new(0.8, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1),
-{ Rotation = 360 }
-)
+local bX=bW(bT,bU)
+local bY=bW(bU,bV)
+local bZ=ad(bQ,0,0,w,x)
+bZ.ZIndex=3
+local b0=ae(bQ,"Correct Key!",0,156,w,22,16,"text",Enum.TextXAlignment.Center)
+Y(b0)
+b0 .TextTransparency=1
+local b1=am(bR)
+an(b1,0)
+local b2=ai(bz,y,62)
+b2 .Visible=false
+local b3,b4="Loading Script..","Can take 1-2s..."
+local function b5(b6,b7,b8,b9,b_,ca)
+ak(b6,b7,b8,b_,ca)
+local cb,cc=ak(b6,b7,b8,b9,0)
+al(cc)
+return e:Create(cb,TweenInfo.new(0.8,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,-1),{Rotation=360})
 end
-local function morphLabel(x, y, w, h, str, size, color, bold)
-local l = text(morph, str, x, y, w, h, size, color)
-if bold then
-markBoldFont(l)
+local function b6(b7,b8,b9,b_,ca,cb,cc,cd)
+local ce=ae(b2,ca,b7,b8,b9,b_,cb,cc)
+if cd then
+Y(ce)
 end
-return l
+return ce
 end
-local function buildMorph(key)
-morph:ClearAllChildren()
-local w, h = NOTIF_W, 62
-local spec = {
-top = false,
-radius = 10,
-bg = C[NOTIF_COLOR],
-bgTransparency = NOTIF_TRANSPARENCY,
-border = C.stroke,
-borderTransparency = 0.35,
-}
-local spin
-if key == "2" then
--- Pill
-w, h = 240, 36
-spec.radius = 18
-local box = frame(morph, 6, 6, 24, 24)
-spin = morphLoader(box, 20, 2, "accent", "muted", 0.75)
-make("TextLabel", {
-Position = UDim2.new(0, 38, 0, 0),
-Size = UDim2.new(0, w - 52, 0, h),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-RichText = true,
-Text = "<b>Loading script..</b>  <font color=\"#" .. C.muted:ToHex() .. "\">1-2s</font>",
-TextSize = 13,
-TextColor3 = "text",
-TextXAlignment = Enum.TextXAlignment.Left,
-TextYAlignment = Enum.TextYAlignment.Center,
-FontFace = FONT,
-}, morph)
-elseif key == "3" then
--- Island
-w, h = 260, 52
-spec.top = true
-spec.radius = 26
-spec.bg = Color3.fromRGB(0, 0, 0)
-spec.bgTransparency = 0.06
-spec.border = Color3.fromRGB(42, 42, 48)
-local badge = frame(morph, 10, 10, 32, 32, "accent", 0.86)
-round(badge, 16, "accent")
-badge.UIStroke.Transparency = 0.6
-spin = morphLoader(badge, 16, 2, "accent", "muted", 0.75)
-morphLabel(54, 9, w - 70, 16, MORPH_TITLE, 13, Color3.fromRGB(244, 244, 245), true)
-morphLabel(54, 27, w - 70, 14, MORPH_HINT, 12, Color3.fromRGB(154, 154, 162))
-elseif key == "4" then
--- Ring
-h = 60
-local box = frame(morph, 10, 10, 40, 40)
-spin = morphLoader(box, 34, 3, "accent", "muted", 0.75)
-morphLabel(62, 11, w - 76, 18, MORPH_TITLE, 13, "text", true)
-morphLabel(62, 31, w - 76, 16, MORPH_HINT, 12, "muted")
-elseif key == "5" then
--- Solid
-h = 58
-local accent = C.accent
-local onColor = contrastOn(accent)
-spec.bg = accent
-spec.bgTransparency = 0.04
-spec.borderTransparency = 1
-local box = frame(morph, 14, (h - 22) / 2, 22, 22)
-spin = morphLoader(box, 20, 3, onColor, onColor, 0.75)
-morphLabel(48, 10, w - 62, 18, MORPH_TITLE, 13, onColor, true)
-morphLabel(48, 30, w - 62, 16, MORPH_HINT, 12, onColor:Lerp(accent, 0.35))
+local function b7(b8)
+b2:ClearAllChildren()
+local b9,b_=y,62
+local ca={top=false,radius=10,bg=O[B],bgTransparency=A,border=O.stroke,borderTransparency=0.35}
+local cb
+if b8=="2"then
+b9,b_=240,36
+ca.radius=18
+local cc=ad(b2,6,6,24,24)
+cb=b5(cc,20,2,"accent","muted",0.75)
+aa("TextLabel",{Position=UDim2 .new(0,38,0,0),Size=UDim2 .new(0,b9-52,0,b_),BackgroundTransparency=1,BorderSizePixel=0,RichText=true,Text="<b>Loading script..</b>  <font color=\"#"..O.muted:ToHex().."\">1-2s</font>",TextSize=13,TextColor3="text",TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,FontFace=r},b2)
+elseif b8=="3"then
+b9,b_=260,52
+ca.top=true
+ca.radius=26
+ca.bg=a(0,0,0)
+ca.bgTransparency=0.06
+ca.border=a(42,42,48)
+local cc=ad(b2,10,10,32,32,"accent",0.86)
+af(cc,16,"accent")
+cc.UIStroke.Transparency=0.6
+cb=b5(cc,16,2,"accent","muted",0.75)
+b6(54,9,b9-70,16,b3,13,a(244,244,245),true)
+b6(54,27,b9-70,14,b4,12,a(154,154,162))
+elseif b8=="4"then
+b_=60
+local cc=ad(b2,10,10,40,40)
+cb=b5(cc,34,3,"accent","muted",0.75)
+b6(62,11,b9-76,18,b3,13,"text",true)
+b6(62,31,b9-76,16,b4,12,"muted")
+elseif b8=="5"then
+b_=58
+local cc=O.accent
+local cd=aw(cc)
+ca.bg=cc
+ca.bgTransparency=0.04
+ca.borderTransparency=1
+local ce=ad(b2,14,(b_-22)/2,22,22)
+cb=b5(ce,20,3,cd,cd,0.75)
+b6(48,10,b9-62,18,b3,13,cd,true)
+b6(48,30,b9-62,16,b4,12,cd:Lerp(cc,0.35))
 else
--- Stripe
-round(frame(morph, 8, 10, 3, h - 20, "accent", 0), 2)
-morphLabel(22, 11, w - 36, 18, MORPH_TITLE, 13, "text", true)
-morphLabel(22, 30, w - 36, 16, MORPH_HINT, 12, "muted")
-local trackW = w - 44
-round(frame(morph, 22, h - 9, trackW, 2, "accent", 0.8), 1)
-local fill = frame(morph, 22, h - 9, 0, 2, "accent", 0)
-round(fill, 1)
-spin = TweenService:Create(
-fill,
-TweenInfo.new(2.2, Enum.EasingStyle.Linear),
-{ Size = UDim2.new(0, trackW, 0, 2) }
-)
+af(ad(b2,8,10,3,b_-20,"accent",0),2)
+b6(22,11,b9-36,18,b3,13,"text",true)
+b6(22,30,b9-36,16,b4,12,"muted")
+local cc=b9-44
+af(ad(b2,22,b_-9,cc,2,"accent",0.8),1)
+local cd=ad(b2,22,b_-9,0,2,"accent",0)
+af(cd,1)
+cb=e:Create(cd,TweenInfo.new(2.2,Enum.EasingStyle.Linear),{Size=UDim2 .new(0,cc,0,2)})
 end
-morph.Size = UDim2.new(0, w, 0, h)
-local items = prep(morph)
-fade(items, 0)
-spec.w, spec.h, spec.spin, spec.items = w, h, spin, items
-return spec
+b2 .Size=UDim2 .new(0,b9,0,b_)
+local cc=am(b2)
+an(cc,0)
+ca.w,ca.h,ca.spin,ca.items=b9,b_,cb,cc
+return ca
 end
-local content = centered(canvas, FINAL_W, FINAL_H)
-content.Visible = false
-local left = frame(content, 0, 0, 272, 260)
-fx.logo = make("ImageLabel", {
-Position = UDim2.new(0, 22, 0, 20),
-Size = UDim2.new(0, 36, 0, 32),
-BackgroundTransparency = 1,
-Image = LOGO,
-ImageColor3 = logoRole("accent"),
-ScaleType = Enum.ScaleType.Fit,
-}, left)
-local hubTitle = text(left, HUB_NAME, 66, 20, 190, 22, 20, "text")
-markTitleFont(hubTitle)
-hubTitle.TextTruncate = Enum.TextTruncate.AtEnd
-local hubSubtitle = text(left, HUB_SUBTITLE, 66, 42, 190, 14, 12, "muted")
-hubSubtitle.TextTruncate = Enum.TextTruncate.AtEnd
-text(left, "License key", 22, 78, 228, 14, 11, "muted")
-local inputBox = frame(left, 22, 96, 228, 36, "input", 0)
-inputBox.ClipsDescendants = true
-round(inputBox, 8, "stroke")
-icon(inputBox, 12, 10, "muted", Images.KEY)
-local KEY_MAX_LENGTH = 256
-local keyBox = make("TextBox", {
-Name = "TextBox",
-Position = UDim2.new(0, 38, 0, 0),
-Size = UDim2.new(1, -48, 1, 0),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-Text = "",
-TextSize = 13,
-TextColor3 = "text",
-TextXAlignment = Enum.TextXAlignment.Left,
-TextTruncate = Enum.TextTruncate.AtEnd,
-PlaceholderText = "Paste your key here",
-PlaceholderColor3 = "muted",
-ClearTextOnFocus = false,
-MultiLine = false,
-FontFace = FONT,
-}, inputBox)
-keyBox:GetPropertyChangedSignal("Text"):Connect(function()
-if #keyBox.Text > KEY_MAX_LENGTH then
-keyBox.Text = keyBox.Text:sub(1, KEY_MAX_LENGTH)
+local b8=ai(bz,w,x)
+b8 .Visible=false
+local b9=ad(b8,0,0,272,260)
+bE.logo=aa("ImageLabel",{Position=UDim2 .new(0,22,0,20),Size=UDim2 .new(0,36,0,32),BackgroundTransparency=1,Image=aD,ImageColor3=K("accent"),ScaleType=Enum.ScaleType.Fit},b9)
+local b_=ae(b9,aA,66,20,190,22,20,"text")
+X(b_)
+b_.TextTruncate=Enum.TextTruncate.AtEnd
+local ca=ae(b9,aB,66,42,190,14,12,"muted")
+ca.TextTruncate=Enum.TextTruncate.AtEnd
+ae(b9,"License key",22,78,228,14,11,"muted")
+local cb=ad(b9,22,96,228,36,"input",0)
+cb.ClipsDescendants=true
+af(cb,8,"stroke")
+ag(cb,12,10,"muted",j.KEY)
+local cc=256
+local cd=aa("TextBox",{Name="TextBox",Position=UDim2 .new(0,38,0,0),Size=UDim2 .new(1,-48,1,0),BackgroundTransparency=1,BorderSizePixel=0,Text="",TextSize=13,TextColor3="text",TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,PlaceholderText="Paste your key here",PlaceholderColor3="muted",ClearTextOnFocus=false,MultiLine=false,FontFace=r},cb)
+cd:GetPropertyChangedSignal("Text"):Connect(function()
+if#cd.Text>cc then
+cd.Text=cd.Text:sub(1,cc)
 end
 end)
-local submit = make("TextButton", {
-Name = "TextButton",
-Position = UDim2.new(0, 22, 0, 142),
-Size = UDim2.new(0, 110, 0, 34),
-BackgroundColor3 = "submitBg",
-BackgroundTransparency = 0.12,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "Submit",
-TextSize = 13,
-TextColor3 = "submitText",
-FontFace = FONT,
-}, left)
-round(submit, 8)
-make("UIPadding", { PaddingLeft = UDim.new(0, 24) }, submit)
-icon(submit, -12, 9, "submitText", Images.SUBMIT)
-local getKey = make("TextButton", {
-Name = "TextButton",
-Position = UDim2.new(0, 140, 0, 142),
-Size = UDim2.new(0, 110, 0, 34),
-BackgroundColor3 = "btn2",
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "Get a key",
-TextTruncate = Enum.TextTruncate.AtEnd,
-TextSize = 13,
-TextColor3 = "text",
-FontFace = FONT,
-}, left)
-round(getKey, 8, "stroke")
-local getKeyPadding = make("UIPadding", { PaddingLeft = UDim.new(0, 24) }, getKey)
-local getKeyIcon = icon(getKey, -12, 9, "text", Images.KEY)
--- Dropdown arrow: a separate hit area over the button's right edge, only visible
--- once there are 2+ methods (see Ophyn:GetMethod above). Being its own TextButton on
--- top of "getKey" means clicking it never also fires getKey's own click below.
-local methodArrow = make("TextButton", {
-Name = "TextButton",
-Position = UDim2.new(1, -26, 0, 0),
-Size = UDim2.new(0, 26, 1, 0),
-BackgroundTransparency = 1,
-AutoButtonColor = false,
-Text = "\226\150\190", -- U+25BE, small down-pointing triangle
-TextSize = 11,
-TextColor3 = "text",
-FontFace = FONT,
-Visible = false,
-}, getKey)
--- Dropdown list, parented to "main" (not "canvas") so it isn't clipped by the
--- window's edges when it opens above/below the button.
-local methodDropdown = make("Frame", {
-Name = "GetKeyDropdown",
-BackgroundColor3 = "card",
-BorderSizePixel = 0,
-Visible = false,
-ZIndex = 50,
-ClipsDescendants = true,
-}, main)
-round(methodDropdown, 8, "stroke")
-local function closeMethodDropdown()
-methodDropdown.Visible = false
+local ce=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,22,0,142),Size=UDim2 .new(0,110,0,34),BackgroundColor3="submitBg",BackgroundTransparency=0.12,BorderSizePixel=0,AutoButtonColor=false,Text="Submit",TextSize=13,TextColor3="submitText",FontFace=r},b9)
+af(ce,8)
+aa("UIPadding",{PaddingLeft=UDim.new(0,24)},ce)
+ag(ce,-12,9,"submitText",j.SUBMIT)
+local cf=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,140,0,142),Size=UDim2 .new(0,110,0,34),BackgroundColor3="btn2",BorderSizePixel=0,AutoButtonColor=false,Text="Get a key",TextTruncate=Enum.TextTruncate.AtEnd,TextSize=13,TextColor3="text",FontFace=r},b9)
+af(cf,8,"stroke")
+local cg=aa("UIPadding",{PaddingLeft=UDim.new(0,24)},cf)
+local ch=ag(cf,-12,9,"text",j.KEY)
+local ci=aa("TextButton",{Name="TextButton",Position=UDim2 .new(1,-26,0,0),Size=UDim2 .new(0,26,1,0),BackgroundTransparency=1,AutoButtonColor=false,Text="\226\150\190",TextSize=11,TextColor3="text",FontFace=r,Visible=false},cf)
+local cj=aa("Frame",{Name="GetKeyDropdown",BackgroundColor3="card",BorderSizePixel=0,Visible=false,ZIndex=50,ClipsDescendants=true},bx)
+af(cj,8,"stroke")
+local function ck()
+cj.Visible=false
 end
-local function rebuildMethodDropdown()
-for _, child in ipairs(methodDropdown:GetChildren()) do
-if child:IsA("GuiObject") then
-child:Destroy()
+local function cl()
+for cm,cn in ipairs(cj:GetChildren())do
+if cn:IsA("GuiObject")then
+cn:Destroy()
 end
 end
-local rowH = 32
-for i, m in ipairs(getMethods) do
-local row = make("TextButton", {
-Name = "TextButton",
-Position = UDim2.new(0, 0, 0, (i - 1) * rowH),
-Size = UDim2.new(1, 0, 0, rowH),
-BackgroundTransparency = 1,
-AutoButtonColor = false,
-Text = "",
-ZIndex = 51,
-}, methodDropdown)
-icon(row, 10, 8, "text", assetId(m.icon) or Images.KEY)
-local label = text(row, m.title or ("Method " .. i), 34, 0, 96, rowH, 12, "text")
-label.ZIndex = 52
-row.MouseButton1Click:Connect(function()
-selectedMethodIndex = i
-applyGetkeyAll()
-closeMethodDropdown()
+local cm=32
+for cn,co in ipairs(au)do
+local cp=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,0,0,(cn-1)*cm),Size=UDim2 .new(1,0,0,cm),BackgroundTransparency=1,AutoButtonColor=false,Text="",ZIndex=51},cj)
+ag(cp,10,8,"text",I(co.icon)or j.KEY)
+local cq=ae(cp,co.title or("Method "..cn),34,0,96,cm,12,"text")
+cq.ZIndex=52
+cp.MouseButton1Click:Connect(function()
+av=cn
+at()
+ck()
 end)
-fx.button(row, {})
+bE.button(cp,{})
 end
-methodDropdown.Size = UDim2.new(0, 140, 0, rowH * math.max(#getMethods, 1))
+cj.Size=UDim2 .new(0,140,0,cm*math.max(#au,1))
 end
-methodArrow.MouseButton1Click:Connect(function()
-if not state.ready or state.closing or #getMethods < 2 then
+ci.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing or#au<2 then
 return
 end
-if methodDropdown.Visible then
-closeMethodDropdown()
+if cj.Visible then
+ck()
 return
 end
-rebuildMethodDropdown()
-local pos = getKey.AbsolutePosition - main.AbsolutePosition
-local h = methodDropdown.AbsoluteSize.Y
-methodDropdown.Position = UDim2.new(0, pos.X, 0, pos.Y - h - 6) -- opens upward
-methodDropdown.Visible = true
+cl()
+local cm=cf.AbsolutePosition-bx.AbsolutePosition
+local cn=cj.AbsoluteSize.Y
+cj.Position=UDim2 .new(0,cm.X,0,cm.Y-cn-6)
+cj.Visible=true
 end)
-local function applyGetkey()
-local method = getMethods[selectedMethodIndex or 0]
-local title = method and method.title
-local iconValue = method and method.icon
-if not title or title == "" then
-title = getkeySettings.title
+local function cm()
+local cn=au[av or 0]
+local co=cn and cn.title
+local cp=cn and cn.icon
+if not co or co==""then
+co=ar.title
 end
-getKey.Text = (title and title ~= "") and title or "Get a key"
-local image = getKeyIcon:FindFirstChild("iconimage")
-if image then
-image.Image = assetId(iconValue) or assetId(getkeySettings.icon) or Images.KEY
+cf.Text=(co and co~="")and co or"Get a key"
+local cq=ch:FindFirstChild("iconimage")
+if cq then
+cq.Image=I(cp)or I(ar.icon)or j.KEY
 end
-local showArrow = #getMethods > 1
-methodArrow.Visible = showArrow
-getKeyPadding.PaddingRight = showArrow and UDim.new(0, 20) or UDim.new(0, 0)
-if not showArrow then
-closeMethodDropdown()
+local cr=#au>1
+ci.Visible=cr
+cg.PaddingRight=cr and UDim.new(0,20)or UDim.new(0,0)
+if not cr then
+ck()
 end
 end
-applyGetkey()
-table.insert(getkeyAppliers, applyGetkey)
-root.Destroying:Connect(function()
-local index = table.find(getkeyAppliers, applyGetkey)
-if index then
-table.remove(getkeyAppliers, index)
+cm()
+table.insert(as,cm)
+bw.Destroying:Connect(function()
+local cn=table.find(as,cm)
+if cn then
+table.remove(as,cn)
 end
 end)
-if not SHOW_GETKEY then
-getKey.Visible = false
-submit.Size = UDim2.new(0, 228, 0, 34)
+if not aJ then
+cf.Visible=false
+ce.Size=UDim2 .new(0,228,0,34)
 end
--- Avatar + "Welcome Back / <nome>!"
-local avatar = make("ImageLabel", {
-Position = UDim2.new(0, 22, 0, 214),
-Size = UDim2.new(0, 32, 0, 32),
-BackgroundColor3 = "input",
-BorderSizePixel = 0,
-Image = player and ("rbxthumb://type=AvatarHeadShot&id=" .. player.UserId .. "&w=150&h=150") or "",
-ScaleType = Enum.ScaleType.Crop,
-}, left)
-round(avatar, 16, "stroke")
-fx.greet = text(left, "Welcome Back", 62, 215, 188, 14, 11, "muted")
-local welcomeName = text(left, ((player and player.DisplayName) or "User") .. "!", 62, 229, 188, 16, 14, "text")
-markBoldFont(welcomeName)
-welcomeName.TextTruncate = Enum.TextTruncate.AtEnd
-frame(content, 272, 20, 1, 220, "stroke", 0)
-local right = frame(content, 273, 0, 187, 260)
-text(right, "Detected game", 20, 24, 147, 14, 11, "muted")
-local gameCard = frame(right, 20, 42, 147, 52, "card", 0)
-round(gameCard, 8)
-local gameImg = make("ImageLabel", {
-Position = UDim2.new(0, 9, 0, 9),
-Size = UDim2.new(0, 34, 0, 34),
-BackgroundColor3 = "input",
-BorderSizePixel = 0,
-Image = Images.GAME_PLACEHOLDER,
-ScaleType = Enum.ScaleType.Stretch,
-}, gameCard)
-round(gameImg, 7, "stroke")
-local gameName = text(gameCard, "Loading...", 52, 10, 90, 14, 12, "text")
-gameName.TextTruncate = Enum.TextTruncate.AtEnd
-local gameStatus = text(gameCard, "Checking...", 52, 27, 90, 13, 11, "muted")
-local rows = frame(right, 0, 0, 187, 260)
-text(rows, "Executor", 20, 106, 60, 14, 11, "muted")
-local executorLabel = text(rows, "Detecting...", 80, 106, 87, 14, 11, "text", Enum.TextXAlignment.Right)
-executorLabel.TextTruncate = Enum.TextTruncate.AtEnd
-text(rows, "Status", 20, 126, 60, 14, 11, "muted")
-local statusValue = text(rows, "Key required", 80, 126, 87, 14, 11, "warn", Enum.TextXAlignment.Right)
-local rightDivider = frame(right, 20, 148, 147, 1, "stroke", 0)
-local function linkButton(y, title, subtitle, image)
-local btn = make("TextButton", {
-Name = "TextButton",
-Position = UDim2.new(0, 20, 0, y),
-Size = UDim2.new(0, 147, 0, 40),
-BackgroundColor3 = "card",
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "",
-}, right)
-round(btn, 8, "stroke")
-local iconHolder = icon(btn, 11, 12, "accent", image)
-local titleLabel = text(btn, title, 36, 6, 106, 14, 12, "text")
-local subLabel = text(btn, subtitle, 36, 21, 106, 13, 11, "muted")
-subLabel.TextTruncate = Enum.TextTruncate.AtEnd
-return btn, iconHolder, titleLabel, subLabel
+local cn=aa("ImageLabel",{Position=UDim2 .new(0,22,0,214),Size=UDim2 .new(0,32,0,32),BackgroundColor3="input",BorderSizePixel=0,Image=i and("rbxthumb://type=AvatarHeadShot&id="..i.UserId.."&w=150&h=150")or"",ScaleType=Enum.ScaleType.Crop},b9)
+af(cn,16,"stroke")
+bE.greet=ae(b9,"Welcome Back",62,215,188,14,11,"muted")
+local co=ae(b9,((i and i.DisplayName)or"User").."!",62,229,188,16,14,"text")
+Y(co)
+co.TextTruncate=Enum.TextTruncate.AtEnd
+ad(b8,272,20,1,220,"stroke",0)
+local cp=ad(b8,273,0,187,260)
+ae(cp,"Detected game",20,24,147,14,11,"muted")
+local cq=ad(cp,20,42,147,52,"card",0)
+af(cq,8)
+local cr=aa("ImageLabel",{Position=UDim2 .new(0,9,0,9),Size=UDim2 .new(0,34,0,34),BackgroundColor3="input",BorderSizePixel=0,Image=j.GAME_PLACEHOLDER,ScaleType=Enum.ScaleType.Stretch},cq)
+af(cr,7,"stroke")
+local cs=ae(cq,"Loading...",52,10,90,14,12,"text")
+cs.TextTruncate=Enum.TextTruncate.AtEnd
+local ct=ae(cq,"Checking...",52,27,90,13,11,"muted")
+local cu=ad(cp,0,0,187,260)
+ae(cu,"Executor",20,106,60,14,11,"muted")
+local cv=ae(cu,"Detecting...",80,106,87,14,11,"text",Enum.TextXAlignment.Right)
+cv.TextTruncate=Enum.TextTruncate.AtEnd
+ae(cu,"Status",20,126,60,14,11,"muted")
+local cw=ae(cu,"Key required",80,126,87,14,11,"warn",Enum.TextXAlignment.Right)
+local cx=ad(cp,20,148,147,1,"stroke",0)
+local function cy(cz,cA,cB,cC)
+local cD=aa("TextButton",{Name="TextButton",Position=UDim2 .new(0,20,0,cz),Size=UDim2 .new(0,147,0,40),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text=""},cp)
+af(cD,8,"stroke")
+local cE=ag(cD,11,12,"accent",cC)
+local cF=ae(cD,cA,36,6,106,14,12,"text")
+local cG=ae(cD,cB,36,21,106,13,11,"muted")
+cG.TextTruncate=Enum.TextTruncate.AtEnd
+return cD,cE,cF,cG
 end
-local discord, discordIcon, discordTitle, discordSub = linkButton(158, "Discord", INVITE_DISPLAY, Images.DISCORD)
-local website = linkButton(206, "Website", WEBSITE_DISPLAY, Images.LINK)
-discord.Visible = SHOW_DISCORD_CARD
-website.Visible = SHOW_WEBSITE_CARD
-discordTitle.TextTruncate = Enum.TextTruncate.AtEnd
-discord.ClipsDescendants = true
-local discordExtra = frame(discord, 0, 0, 147, 82)
-discordExtra.Visible = false
-local serverIcon = make("ImageLabel", {
-Position = UDim2.new(0, 9, 0, 7),
-Size = UDim2.new(0, 26, 0, 26),
-BackgroundColor3 = "input",
-BorderSizePixel = 0,
-Image = LOGO,
-ImageColor3 = logoRole("accent"),
-ScaleType = Enum.ScaleType.Fit,
-}, discordExtra)
-round(serverIcon, 8, "stroke")
-local linkHit = make("TextButton", {
-Position = UDim2.new(0, 40, 0, 19),
-Size = UDim2.new(0, 102, 0, 17),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "",
-}, discordExtra)
-frame(discordExtra, 10, 41, 127, 1, "stroke", 0)
-local function statBlock(x, label, dotColor)
-local num = text(discordExtra, "...", x, 47, 62, 16, 13, "text")
-markBoldFont(num)
-local dot = frame(discordExtra, x, 66, 6, 6, dotColor, 0)
-make("UICorner", { CornerRadius = UDim.new(1, 0) }, dot)
-text(discordExtra, label, x + 10, 62, 50, 14, 10, "muted")
-return num
+local cz,cA,cB,cC=cy(158,"Discord",aX,j.DISCORD)
+local cD=cy(206,"Website",a0,j.LINK)
+cz.Visible=aR
+cD.Visible=aS
+cB.TextTruncate=Enum.TextTruncate.AtEnd
+cz.ClipsDescendants=true
+local cE=ad(cz,0,0,147,82)
+cE.Visible=false
+local cF=aa("ImageLabel",{Position=UDim2 .new(0,9,0,7),Size=UDim2 .new(0,26,0,26),BackgroundColor3="input",BorderSizePixel=0,Image=aD,ImageColor3=K("accent"),ScaleType=Enum.ScaleType.Fit},cE)
+af(cF,8,"stroke")
+local cG=aa("TextButton",{Position=UDim2 .new(0,40,0,19),Size=UDim2 .new(0,102,0,17),BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text=""},cE)
+ad(cE,10,41,127,1,"stroke",0)
+local function cH(cI,cJ,cK)
+local cL=ae(cE,"...",cI,47,62,16,13,"text")
+Y(cL)
+local cM=ad(cE,cI,66,6,6,cK,0)
+aa("UICorner",{CornerRadius=UDim.new(1,0)},cM)
+ae(cE,cJ,cI+10,62,50,14,10,"muted")
+return cL
 end
-local onlineNum = statBlock(12, "Online", "success")
-local offlineNum = statBlock(80, "Offline", "muted")
-local extraItems = prep(discordExtra)
-local rowsItems = prep(rows)
-local discordIconItems = prep(discordIcon)
--- Information card: local stats only (valid keys, expired keys, last used)
-local infoCard, infoIcon, infoTitle, infoSub = linkButton(254, "Information", "Tap to view", Images.KEY)
-infoCard.Visible = SHOW_INFO_CARD
-local closeBtn = make("TextButton", {
-Name = "CloseButton",
-AnchorPoint = Vector2.new(1, 0),
-Position = UDim2.new(1, -12, 0, 12),
-Size = UDim2.new(0, 26, 0, 26),
-BackgroundColor3 = "card",
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "",
-ZIndex = 5,
-}, content)
-make("UICorner", { CornerRadius = UDim.new(0, 7) }, closeBtn)
-local closeIcon = make("ImageLabel", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 12, 0, 12),
-BackgroundTransparency = 1,
-Image = CLOSE_ICON,
-ImageColor3 = iconRole("muted"),
-ZIndex = 6,
-}, closeBtn)
-local moonBtn = make("TextButton", {
-Name = "ThemeButton",
-AnchorPoint = Vector2.new(1, 0),
-Position = UDim2.new(1, -38, 0, 12),
-Size = UDim2.new(0, 26, 0, 26),
-BackgroundColor3 = "card",
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "",
-ZIndex = 5,
-}, content)
-make("UICorner", { CornerRadius = UDim.new(0, 7) }, moonBtn)
-local moonIcon = make("ImageLabel", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, 0),
-Size = UDim2.new(0, 12, 0, 12),
-BackgroundTransparency = 1,
-Image = MOON_ICON,
-ImageColor3 = iconRole("muted"),
-ZIndex = 6,
-}, moonBtn)
-moonBtn.Visible = SHOW_CHANGE_THEME
+local cI=cH(12,"Online","success")
+local cJ=cH(80,"Offline","muted")
+local cK=am(cE)
+local cL=am(cu)
+local cM=am(cA)
+local cN,cO,cP,cQ=cy(254,"Information","Tap to view",j.KEY)
+cN.Visible=aT
+local cR=aa("TextButton",{Name="CloseButton",AnchorPoint=Vector2 .new(1,0),Position=UDim2 .new(1,-12,0,12),Size=UDim2 .new(0,26,0,26),BackgroundColor3="card",BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text="",ZIndex=5},b8)
+aa("UICorner",{CornerRadius=UDim.new(0,7)},cR)
+local cS=aa("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,12,0,12),BackgroundTransparency=1,Image=u,ImageColor3=J("muted"),ZIndex=6},cR)
+local cT=aa("TextButton",{Name="ThemeButton",AnchorPoint=Vector2 .new(1,0),Position=UDim2 .new(1,-38,0,12),Size=UDim2 .new(0,26,0,26),BackgroundColor3="card",BackgroundTransparency=1,BorderSizePixel=0,AutoButtonColor=false,Text="",ZIndex=5},b8)
+aa("UICorner",{CornerRadius=UDim.new(0,7)},cT)
+local cU=aa("ImageLabel",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,0),Size=UDim2 .new(0,12,0,12),BackgroundTransparency=1,Image=v,ImageColor3=J("muted"),ZIndex=6},cT)
+cT.Visible=aK
 do
-local function emojiButton(name, glyph, x)
-local b = make("TextButton", {
-Name = name,
-Position = UDim2.new(0, x, 0, 71),
-Size = UDim2.new(0, 22, 0, 22),
-BackgroundColor3 = "card",
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = glyph,
-TextSize = 12,
-TextColor3 = "text",
-FontFace = FONT,
-ZIndex = 5,
-}, left)
-round(b, 7, "stroke")
-b:FindFirstChildOfClass("UIStroke").ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-return b
+local function cV(cW,cX,cY)
+local cZ=aa("TextButton",{Name=cW,Position=UDim2 .new(0,cY,0,71),Size=UDim2 .new(0,22,0,22),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text=cX,TextSize=12,TextColor3="text",FontFace=r,ZIndex=5},b9)
+af(cZ,7,"stroke")
+cZ:FindFirstChildOfClass("UIStroke").ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+return cZ
 end
-fx.paletteBtn = emojiButton("PaletteButton", "🎨", 202)
-fx.paletteBtn.Visible = SHOW_CHANGE_THEME
-fx.muteBtn = emojiButton("MuteButton", fx.sounds.enabled and "🔊" or "🔇", 228)
-fx.muteBtn.Visible = cfg.Sounds ~= false and asBool(cfg.SoundEnabled, true)
+bE.paletteBtn=cV("PaletteButton","🎨",202)
+bE.paletteBtn.Visible=aK
+bE.muteBtn=cV("MuteButton",bE.sounds.enabled and"🔊"or"🔇",228)
+bE.muteBtn.Visible=az.Sounds~=false and H(az.SoundEnabled,true)
 end
-local closeGui
-local spinnerItems = prep(spinnerHolder)
-local contentItems = prep(content)
-fade(spinnerItems, 0)
-fade(contentItems, 0)
-local SUPPORTED_GAMES = {} -- [PlaceId] = true
--- SupportedGames: { [PlaceId] = true, ... } or a plain list { PlaceId, PlaceId, ... }.
--- What the person passes to KeySystem.new wins over the default in variables.lua.
-for _, source in ipairs({ options or {}, Variables }) do
-local value = source.SupportedGames
-if value == nil then
-value = source.supportedgames
+local cV
+local cW=am(bL)
+local cX=am(b8)
+an(cW,0)
+an(cX,0)
+local cY={}
+for cZ,c0 in ipairs({ay or{},l})do
+local c1=c0 .SupportedGames
+if c1==nil then
+c1=c0 .supportedgames
 end
-if type(value) == "table" then
-for k, v in pairs(value) do
-if type(v) == "number" then
-SUPPORTED_GAMES[v] = true
-elseif v then
-SUPPORTED_GAMES[tonumber(k) or k] = true
+if type(c1)=="table"then
+for c2,c3 in pairs(c1)do
+if type(c3)=="number"then
+cY[c3]=true
+elseif c3 then
+cY[tonumber(c2)or c2]=true
 end
 end
 break
 end
 end
 task.spawn(function()
-local ok, info = pcall(function()
-return MarketplaceService:GetProductInfo(game.PlaceId)
+local cZ,c0=pcall(function()
+return h:GetProductInfo(game.PlaceId)
 end)
-if state.closing then
+if bu.closing then
 return
 end
-gameName.Text = (ok and type(info) == "table" and info.Name) or "Unknown game"
-if game.GameId ~= 0 then
-gameImg.Image = "rbxthumb://type=GameIcon&id=" .. game.GameId .. "&w=150&h=150"
+cs.Text=(cZ and type(c0)=="table"and c0 .Name)or"Unknown game"
+if game.GameId~=0 then
+cr.Image="rbxthumb://type=GameIcon&id="..game.GameId.."&w=150&h=150"
 end
-if SUPPORTED_GAMES[game.PlaceId] then
-gameStatus.Text = "Supported"
-setRole(gameStatus, "TextColor3", "success")
+if cY[game.PlaceId]then
+ct.Text="Supported"
+ac(ct,"TextColor3","success")
 else
-gameStatus.Text = "Not in our list"
-setRole(gameStatus, "TextColor3", "muted")
+ct.Text="Not in our list"
+ac(ct,"TextColor3","muted")
 end
 end)
-local function detectExecutor()
-local ok, name = pcall(function()
+local function cZ()
+local c0,c1=pcall(function()
 if identifyexecutor then
 return identifyexecutor()
 elseif getexecutorname then
 return getexecutorname()
 end
 end)
-if ok and name and tostring(name) ~= "" then
-return tostring(name)
+if c0 and c1 and tostring(c1)~=""then
+return tostring(c1)
 end
-return "Unknown"
+return"Unknown"
 end
-executorLabel.Text = detectExecutor()
-local function copyLink(url, label, iconKey)
-if not state.ready or state.closing then
+cv.Text=cZ()
+local function c0(c1,c2,c3)
+if not bu.ready or bu.closing then
 return false
 end
-local fn = setclipboard or toclipboard
-local ok = fn and pcall(fn, url)
-if ok then
-notify(label .. " copied", "The link is in your clipboard.", "success", iconKey)
+local c4=setclipboard or toclipboard
+local c5=c4 and pcall(c4,c1)
+if c5 then
+bH(c2 .." copied","The link is in your clipboard.","success",c3)
 return true
 end
-notify("Couldn't copy", url, "warn", iconKey, 5)
+bH("Couldn't copy",c1,"warn",c3,5)
 return false
 end
-local fetchingKeyLink = false
-getKey.MouseButton1Click:Connect(function()
-if not state.ready or state.closing then
+local c1=false
+cf.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-if #getMethods > 0 then
-local method = getMethods[selectedMethodIndex or 1]
-if not method then
+if#au>0 then
+local c2=au[av or 1]
+if not c2 then
 return
 end
-if method.url and method.url ~= "" then
-copyLink(method.url, "Key link", "link")
+if c2 .url and c2 .url~=""then
+c0(c2 .url,"Key link","link")
 return
 end
-if type(method.getKeyLink) == "function" then
-if fetchingKeyLink then
+if type(c2 .getKeyLink)=="function"then
+if c1 then
 return
 end
-fetchingKeyLink = true
+c1=true
 task.spawn(function()
-local req = request or http_request or (syn and syn.request) or (http and http.request)
-local ctx = { Request = req }
-for k, v in pairs(method.fields or {}) do
-ctx[k] = v
+local c3=request or http_request or(syn and syn.request)or(http and http.request)
+local c4={Request=c3}
+for c5,c6 in pairs(c2 .fields or{})do
+c4[c5]=c6
 end
-local ok, link, err = pcall(method.getKeyLink, ctx)
-fetchingKeyLink = false
-if not state.ready or state.closing then
+local c5,c6,c7=pcall(c2 .getKeyLink,c4)
+c1=false
+if not bu.ready or bu.closing then
 return
 end
-if ok and link then
-copyLink(link, "Key link", "link")
+if c5 and c6 then
+c0(c6,"Key link","link")
 else
-notify("Couldn't get a key", tostring((not ok) and link or err or "Try again."), "warn", "link", 5)
+bH("Couldn't get a key",tostring((not c5)and c6 or c7 or"Try again."),"warn","link",5)
 end
 end)
 end
 return
 end
-if LINKS.getKey ~= "" then
-copyLink(LINKS.getKey, "Key link", "link")
+if a_.getKey~=""then
+c0(a_.getKey,"Key link","link")
 return
 end
--- Services that can generate a key link (KeySystem.API and Jnkie)
-local linkProviders = {}
-for _, service in ipairs(API_SERVICES) do
-if service.GetKeyLink then
-table.insert(linkProviders, function()
-return service:GetKeyLink()
+local c2={}
+for c3,c4 in ipairs(a7)do
+if c4 .GetKeyLink then
+table.insert(c2,function()
+return c4:GetKeyLink()
 end)
 end
 end
-if KEY_JNKIE then
-table.insert(linkProviders, function()
-return KEY_JNKIE:GetKeyLink()
+if bb then
+table.insert(c2,function()
+return bb:GetKeyLink()
 end)
 end
-if #linkProviders > 0 then
-if fetchingKeyLink then
+if#c2>0 then
+if c1 then
 return
 end
-fetchingKeyLink = true
+c1=true
 task.spawn(function()
-local link, err
-for _, getLink in ipairs(linkProviders) do
-local ok, res, res2 = pcall(getLink)
-if ok and res then
-link = res
+local c3,c4
+for c5,c6 in ipairs(c2)do
+local c7,c8,c9=pcall(c6)
+if c7 and c8 then
+c3=c8
 break
 end
-err = ok and res2 or (not ok and res) or err
+c4=c7 and c9 or(not c7 and c8)or c4
 end
-fetchingKeyLink = false
-if not state.ready or state.closing then
+c1=false
+if not bu.ready or bu.closing then
 return
 end
-if link then
-copyLink(link, "Key link", "link")
-elseif err == "RATE_LIMITED" then
-notify("Slow down", "Wait 5 minutes before requesting another link.", "warn", "link", 5)
+if c3 then
+c0(c3,"Key link","link")
+elseif c4=="RATE_LIMITED"then
+bH("Slow down","Wait 5 minutes before requesting another link.","warn","link",5)
 else
-notify("Couldn't get a link", tostring(err or "Unknown error"), "warn", "link", 5)
+bH("Couldn't get a link",tostring(c4 or"Unknown error"),"warn","link",5)
 end
 end)
 return
 end
-if LINKS.website ~= "" then
-copyLink(LINKS.website, "Key link", "link")
+if a_.website~=""then
+c0(a_.website,"Key link","link")
 return
 end
-notify("No link set", "The key link isn't set.", "warn", "link")
+bH("No link set","The key link isn't set.","warn","link")
 end)
-local httpRequest = request or http_request or (syn and syn.request) or (http and http.request)
-local discordInfo = { fetching = false, ok = false, iconLoaded = false, last = 0, online = 0, offline = 0 }
-local discordOpen = false
-local function refreshDiscordTitle()
-local target = (discordOpen and discordInfo.name) or "Discord"
-if discordTitle.Text == target then
+local c2=request or http_request or(syn and syn.request)or(http and http.request)
+local c3={fetching=false,ok=false,iconLoaded=false,last=0,online=0,offline=0}
+local c4=false
+local function c5()
+local c6=(c4 and c3 .name)or"Discord"
+if cB.Text==c6 then
 return
 end
-if not state.ready then
-discordTitle.Text = target
+if not bu.ready then
+cB.Text=c6
 return
 end
-tween(discordTitle, 0.12, { TextTransparency = 1 })
-task.delay(0.12, function()
-if state.closing then
+aj(cB,0.12,{TextTransparency=1})
+task.delay(0.12,function()
+if bu.closing then
 return
 end
-discordTitle.Text = (discordOpen and discordInfo.name) or "Discord"
-tween(discordTitle, 0.15, { TextTransparency = 0 })
+cB.Text=(c4 and c3 .name)or"Discord"
+aj(cB,0.15,{TextTransparency=0})
 end)
 end
-local function formatNumber(n)
-local reversed = tostring(math.floor(n)):reverse():gsub("(%d%d%d)", "%1,"):reverse()
-return (reversed:gsub("^,", ""))
+local function c6(c7)
+local c8=tostring(math.floor(c7)):reverse():gsub("(%d%d%d)","%1,"):reverse()
+return(c8:gsub("^,",""))
 end
-local function applyDiscordInfo()
-if discordInfo.ok then
-onlineNum.Text = formatNumber(discordInfo.online)
-offlineNum.Text = formatNumber(discordInfo.offline)
-elseif discordInfo.fetching then
-onlineNum.Text = "..."
-offlineNum.Text = "..."
+local function c7()
+if c3 .ok then
+cI.Text=c6(c3 .online)
+cJ.Text=c6(c3 .offline)
+elseif c3 .fetching then
+cI.Text="..."
+cJ.Text="..."
 else
-onlineNum.Text = "N/A"
-offlineNum.Text = "N/A"
+cI.Text="N/A"
+cJ.Text="N/A"
 end
 end
-local function fetchDiscord()
-if discordInfo.fetching then
+local function c8()
+if c3 .fetching then
 return
 end
-discordInfo.fetching = true
-applyDiscordInfo()
-if httpRequest then
-local ok, res = pcall(httpRequest, {
-Url = "https://discord.com/api/v10/invites/" .. INVITE_CODE .. "?with_counts=true",
-Method = "GET",
-})
-if ok and res and res.StatusCode == 200 and res.Body then
-local okJson, data = pcall(function()
-return HttpService:JSONDecode(res.Body)
+c3 .fetching=true
+c7()
+if c2 then
+local c9,c_=pcall(c2,{Url="https://discord.com/api/v10/invites/"..aZ.."?with_counts=true",Method="GET"})
+if c9 and c_ and c_.StatusCode==200 and c_.Body then
+local da,db=pcall(function()
+return g:JSONDecode(c_.Body)
 end)
-if okJson and type(data) == "table" and data.approximate_member_count then
-local online = data.approximate_presence_count or 0
-discordInfo.online = online
-discordInfo.offline = math.max(data.approximate_member_count - online, 0)
-discordInfo.ok = true
-discordInfo.last = os.clock()
-if type(data.guild) == "table" and data.guild.name then
-discordInfo.name = data.guild.name
+if da and type(db)=="table"and db.approximate_member_count then
+local dc=db.approximate_presence_count or 0
+c3 .online=dc
+c3 .offline=math.max(db.approximate_member_count-dc,0)
+c3 .ok=true
+c3 .last=os.clock()
+if type(db.guild)=="table"and db.guild.name then
+c3 .name=db.guild.name
 end
-local guild = data.guild
-local getAsset = getcustomasset or getsynasset
-if guild and guild.icon and not discordInfo.iconLoaded and writefile and getAsset then
-local url = ("https://cdn.discordapp.com/icons/%s/%s.png?size=128"):format(guild.id, guild.icon)
-local okI, resI = pcall(httpRequest, { Url = url, Method = "GET" })
-if okI and resI and resI.StatusCode == 200 and resI.Body and #resI.Body > 0 then
-local okW, asset = pcall(function()
-local fileName = "discord_" .. INVITE_CODE .. ".png"
-if FOLDER and FOLDER ~= "" then
-if isfolder and makefolder and not isfolder(FOLDER) then
-makefolder(FOLDER)
+local dd=db.guild
+local de=getcustomasset or getsynasset
+if dd and dd.icon and not c3 .iconLoaded and writefile and de then
+local df=("https://cdn.discordapp.com/icons/%s/%s.png?size=128"):format(dd.id,dd.icon)
+local dg,dh=pcall(c2,{Url=df,Method="GET"})
+if dg and dh and dh.StatusCode==200 and dh.Body and#dh.Body>0 then
+local di,dj=pcall(function()
+local di="discord_"..aZ..".png"
+if aC and aC~=""then
+if isfolder and makefolder and not isfolder(aC)then
+makefolder(aC)
 end
-fileName = FOLDER .. "/" .. fileName
+di=aC.."/"..di
 end
-writefile(fileName, resI.Body)
-return getAsset(fileName)
+writefile(di,dh.Body)
+return de(di)
 end)
-if okW and asset then
-serverIcon.Image = asset
-unbind(serverIcon, "ImageColor3")
-serverIcon.ImageColor3 = Color3.fromRGB(255, 255, 255)
-serverIcon.ScaleType = Enum.ScaleType.Crop
-discordInfo.iconLoaded = true
+if di and dj then
+cF.Image=dj
+ab(cF,"ImageColor3")
+cF.ImageColor3=a(255,255,255)
+cF.ScaleType=Enum.ScaleType.Crop
+c3 .iconLoaded=true
 end
 end
 end
 end
 end
 end
-discordInfo.fetching = false
-applyDiscordInfo()
-refreshDiscordTitle()
+c3 .fetching=false
+c7()
+c5()
 end
-if HAS_DISCORD then
-task.spawn(fetchDiscord)
+if aO then
+task.spawn(c8)
 end
--- Stacks whichever cards are enabled (Discord, Website, Information, in that
--- order), shifting Website/Information down while Discord is expanded and back
--- up when it collapses.
-local CARD_GAP = 8
-local cardOrder = {}
-if SHOW_DISCORD_CARD then
-table.insert(cardOrder, discord)
+local c9=8
+local c_={}
+if aR then
+table.insert(c_,cz)
 end
-if SHOW_WEBSITE_CARD then
-table.insert(cardOrder, website)
+if aS then
+table.insert(c_,cD)
 end
-if SHOW_INFO_CARD then
-table.insert(cardOrder, infoCard)
+if aT then
+table.insert(c_,cN)
 end
-local function layoutCards(instant)
-local Quint = Enum.EasingStyle.Quint
-local divider = discordOpen and 106 or 148
-if instant then
-rightDivider.Position = UDim2.new(0, 20, 0, divider)
+local function da(db)
+local dc=Enum.EasingStyle.Quint
+local dd=c4 and 106 or 148
+if db then
+cx.Position=UDim2 .new(0,20,0,dd)
 else
-tween(rightDivider, 0.55, { Position = UDim2.new(0, 20, 0, divider) }, Quint)
+aj(cx,0.55,{Position=UDim2 .new(0,20,0,dd)},dc)
 end
-local y = discordOpen and 114 or 158
-for _, card in ipairs(cardOrder) do
-local h = (card == discord and discordOpen) and 82 or 40
-if instant then
-card.Position = UDim2.new(0, 20, 0, y)
-card.Size = UDim2.new(0, 147, 0, h)
+local de=c4 and 114 or 158
+for df,dg in ipairs(c_)do
+local dh=(dg==cz and c4)and 82 or 40
+if db then
+dg.Position=UDim2 .new(0,20,0,de)
+dg.Size=UDim2 .new(0,147,0,dh)
 else
-tween(card, 0.55, {
-Position = UDim2.new(0, 20, 0, y),
-Size = UDim2.new(0, 147, 0, h),
-}, Quint)
+aj(dg,0.55,{Position=UDim2 .new(0,20,0,de),Size=UDim2 .new(0,147,0,dh)},dc)
 end
-y = y + h + CARD_GAP
+de=de+dh+c9
 end
 end
-layoutCards(true)
-local discordToken = 0
-local function setDiscord(open)
-discordOpen = open
-refreshDiscordTitle()
-discordToken += 1
-local token = discordToken
-local Quint = Enum.EasingStyle.Quint
-layoutCards()
-local textX = open and 40 or 36
-tween(discordTitle, 0.4, { Position = UDim2.new(0, textX, 0, 6) }, Quint)
-tween(discordSub, 0.4, {
-Position = UDim2.new(0, textX, 0, 21),
-Size = UDim2.new(0, open and 102 or 106, 0, 13),
-}, Quint)
-fade(rowsItems, open and 0 or 1, 0.25)
-fade(discordIconItems, open and 0 or 1, 0.2)
-if open then
-discordExtra.Visible = true
-fade(extraItems, 0)
-task.delay(0.15, function()
-if token == discordToken then
-fade(extraItems, 1, 0.3)
+da(true)
+local db=0
+local function dc(dd)
+c4=dd
+c5()
+db+=1
+local de=db
+local df=Enum.EasingStyle.Quint
+da()
+local dg=dd and 40 or 36
+aj(cB,0.4,{Position=UDim2 .new(0,dg,0,6)},df)
+aj(cC,0.4,{Position=UDim2 .new(0,dg,0,21),Size=UDim2 .new(0,dd and 102 or 106,0,13)},df)
+an(cL,dd and 0 or 1,0.25)
+an(cM,dd and 0 or 1,0.2)
+if dd then
+cE.Visible=true
+an(cK,0)
+task.delay(0.15,function()
+if de==db then
+an(cK,1,0.3)
 end
 end)
-if not discordInfo.fetching and (not discordInfo.ok or os.clock() - discordInfo.last > 60) then
-task.spawn(fetchDiscord)
+if not c3 .fetching and(not c3 .ok or os.clock()-c3 .last>60)then
+task.spawn(c8)
 end
 else
-fade(extraItems, 0, 0.15)
-tween(discordSub, 0.15, { TextColor3 = C.muted })
-task.delay(0.17, function()
-if token == discordToken then
-discordExtra.Visible = false
+an(cK,0,0.15)
+aj(cC,0.15,{TextColor3=O.muted})
+task.delay(0.17,function()
+if de==db then
+cE.Visible=false
 end
 end)
 end
 end
--- Same end state as setDiscord(true), without animation (content is still hidden at launch)
-if DISCORD_STARTS_OPEN then
-discordOpen = true
-discordToken += 1
-layoutCards(true)
-discordTitle.Position = UDim2.new(0, 40, 0, 6)
-discordSub.Position = UDim2.new(0, 40, 0, 21)
-discordSub.Size = UDim2.new(0, 102, 0, 13)
-fade(rowsItems, 0)
-fade(discordIconItems, 0)
-discordExtra.Visible = true
+if aV then
+c4=true
+db+=1
+da(true)
+cB.Position=UDim2 .new(0,40,0,6)
+cC.Position=UDim2 .new(0,40,0,21)
+cC.Size=UDim2 .new(0,102,0,13)
+an(cL,0)
+an(cM,0)
+cE.Visible=true
 end
-discord.MouseButton1Click:Connect(function()
-if not state.ready or state.closing then
+cz.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-if not HAS_DISCORD then
-notify("Not configured", "No Discord link has been set.", "warn", "discord")
+if not aO then
+bH("Not configured","No Discord link has been set.","warn","discord")
 return
 end
-setDiscord(not discordOpen)
+dc(not c4)
 end)
-linkHit.MouseButton1Click:Connect(function()
-copyLink(LINKS.discord, "Discord invite", "discord")
+cG.MouseButton1Click:Connect(function()
+c0(a_.discord,"Discord invite","discord")
 end)
-linkHit.MouseEnter:Connect(function()
-if discordOpen then
-tween(discordSub, 0.15, { TextColor3 = C.accent })
+cG.MouseEnter:Connect(function()
+if c4 then
+aj(cC,0.15,{TextColor3=O.accent})
 end
 end)
-linkHit.MouseLeave:Connect(function()
-tween(discordSub, 0.15, { TextColor3 = C.muted })
+cG.MouseLeave:Connect(function()
+aj(cC,0.15,{TextColor3=O.muted})
 end)
-website.MouseButton1Click:Connect(function()
-if not state.ready or state.closing then
+cD.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-if not HAS_WEBSITE then
-notify("Not configured", "No website link has been set.", "warn", "link")
+if not aP then
+bH("Not configured","No website link has been set.","warn","link")
 return
 end
-copyLink(LINKS.website, "Website link", "link")
+c0(a_.website,"Website link","link")
 end)
-infoCard.MouseButton1Click:Connect(function()
-if not state.ready or state.closing then
+cN.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-notify(
-"Key history",
-("Valid: %d   Expired: %d   Last used: %s"):format(STATS.valid, STATS.expired, formatAgo(STATS.last)),
-"success",
-"key",
-6
-)
+bH("Key history",("Valid: %d   Expired: %d   Last used: %s"):format(br.valid,br.expired,bt(br.last)),"success","key",6)
 end)
-local checkingKey = false
-local openHidden = {}
-for _, it in ipairs(rowsItems) do
-openHidden[it[1]] = true
+local dd=false
+local de={}
+for df,dg in ipairs(cL)do
+de[dg[1]]=true
 end
-for _, it in ipairs(discordIconItems) do
-openHidden[it[1]] = true
+for df,dg in ipairs(cM)do
+de[dg[1]]=true
 end
-local function fadeContent(alpha, time)
-if discordOpen and alpha > 0 then
-local filtered = {}
-for _, it in ipairs(contentItems) do
-if not openHidden[it[1]] then
-filtered[#filtered + 1] = it
+local function df(dg,dh)
+if c4 and dg>0 then
+local di={}
+for dj,dk in ipairs(cX)do
+if not de[dk[1]]then
+di[#di+1]=dk
 end
 end
-fade(filtered, alpha, time)
+an(di,dg,dh)
 else
-fade(contentItems, alpha, time)
+an(cX,dg,dh)
 end
 end
-local function resetCheckScreen()
-ringScale.Scale = 0.6
-for _, b in ipairs({ checkBar1, checkBar2 }) do
-b.frame.Visible = false
-b.frame.Size = UDim2.new(0, 0, 0, 3)
+local function dg()
+bS.Scale=0.6
+for dh,di in ipairs({bX,bY})do
+di.frame.Visible=false
+di.frame.Size=UDim2 .new(0,0,0,3)
 end
-checkText.TextTransparency = 1
-checkText.Position = UDim2.new(0, 0, 0, 162)
-fade(ringItems, 0)
+b0 .TextTransparency=1
+b0 .Position=UDim2 .new(0,0,0,162)
+an(b1,0)
 end
-local function drawBar(bar, time)
-bar.frame.Size = UDim2.new(0, 0, 0, 3)
-bar.frame.Position = UDim2.new(0.5, bar.a.X, 0.5, bar.a.Y)
-bar.frame.Visible = true
-local mid = (bar.a + bar.b) / 2
-tween(bar.frame, time, {
-Size = UDim2.new(0, bar.len, 0, 3),
-Position = UDim2.new(0.5, mid.X, 0.5, mid.Y),
-})
+local function dh(di,dj)
+di.frame.Size=UDim2 .new(0,0,0,3)
+di.frame.Position=UDim2 .new(0.5,di.a.X,0.5,di.a.Y)
+di.frame.Visible=true
+local dk=(di.a+di.b)/2
+aj(di.frame,dj,{Size=UDim2 .new(0,di.len,0,3),Position=UDim2 .new(0.5,dk.X,0.5,dk.Y)})
 end
-local function confetti(count, withPulse)
-local colors = C.confetti
-for i = 1, count do
-local angle = (i / count) * math.pi * 2 + math.random() * 0.3
-local dist = 70 + math.random() * 45
-local piece = make("Frame", {
-AnchorPoint = Vector2.new(0.5, 0.5),
-Position = UDim2.new(0.5, 0, 0.5, -12),
-Size = UDim2.new(0, math.random(4, 7), 0, math.random(3, 5)),
-BackgroundColor3 = colors[math.random(#colors)],
-BorderSizePixel = 0,
-Rotation = math.random(0, 360),
-ZIndex = 3,
-}, fxLayer)
-make("UICorner", { CornerRadius = UDim.new(0, 2) }, piece)
-local t = 0.55 + math.random() * 0.3
-tween(piece, t, {
-Position = UDim2.new(0.5, math.cos(angle) * dist, 0.5, -12 + math.sin(angle) * dist * 0.85 + 14),
-Rotation = piece.Rotation + math.random(-260, 260),
-}, Enum.EasingStyle.Quint)
-task.delay(t * 0.6, function()
-tween(piece, t * 0.8, { BackgroundTransparency = 1 })
+local function di(dj,dk)
+local dl=O.confetti
+for dm=1,dj do
+local dn=(dm/dj)*math.pi*2+math.random()*0.3
+local dp=70+math.random()*45
+local dq=aa("Frame",{AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5,0,0.5,-12),Size=UDim2 .new(0,math.random(4,7),0,math.random(3,5)),BackgroundColor3=dl[math.random(#dl)],BorderSizePixel=0,Rotation=math.random(0,360),ZIndex=3},bZ)
+aa("UICorner",{CornerRadius=UDim.new(0,2)},dq)
+local dr=0.55+math.random()*0.3
+aj(dq,dr,{Position=UDim2 .new(0.5,math.cos(dn)*dp,0.5,-12+math.sin(dn)*dp*0.85+14),Rotation=dq.Rotation+math.random(-260,260)},Enum.EasingStyle.Quint)
+task.delay(dr*0.6,function()
+aj(dq,dr*0.8,{BackgroundTransparency=1})
 end)
-task.delay(t * 1.5 + 0.2, function()
-piece:Destroy()
+task.delay(dr*1.5+0.2,function()
+dq:Destroy()
 end)
 end
-if withPulse then
-local pulse, pulseStroke = ring(fxLayer, 56, 2, C.accent, 0.2)
-pulse.Position = UDim2.new(0.5, 0, 0.5, -12)
-tween(pulse, 0.7, { Size = UDim2.new(0, 150, 0, 150) }, Enum.EasingStyle.Quint)
-tween(pulseStroke, 0.7, { Transparency = 1 })
-task.delay(0.8, function()
-pulse:Destroy()
+if dk then
+local dm,dn=ak(bZ,56,2,O.accent,0.2)
+dm.Position=UDim2 .new(0.5,0,0.5,-12)
+aj(dm,0.7,{Size=UDim2 .new(0,150,0,150)},Enum.EasingStyle.Quint)
+aj(dn,0.7,{Transparency=1})
+task.delay(0.8,function()
+dm:Destroy()
 end)
 end
 end
-local function runKeyCheck(key, isSavedKey)
-checkingKey = true
-state.ready = false
-notifs.dismissAll()
-local result
+local function dj(dk,dl)
+dd=true
+bu.ready=false
+bG.dismissAll()
+local dm
 task.spawn(function()
-local ok, valid, reason = pcall(validateKey, key)
-result = { ok = ok, valid = valid, reason = reason }
+local dn,dp,dq=pcall(bc,dk)
+dm={ok=dn,valid=dp,reason=dq}
 end)
-fadeContent(0, 0.25)
+df(0,0.25)
 task.wait(0.25)
-content.Visible = false
-spinnerHolder.Position = UDim2.new(0.5, 0, 0.5, 0)
-spin:Play()
-fade(spinnerItems, 1, 0.25)
-local minCheckTime = isSavedKey and SAVED_CHECK_TIME or CHECK_TIME
-local t0 = os.clock()
+b8 .Visible=false
+bL.Position=UDim2 .new(0.5,0,0.5,0)
+bP:Play()
+an(cW,1,0.25)
+local dn=dl and E or D
+local dp=os.clock()
 repeat
 task.wait()
-until (result and os.clock() - t0 >= minCheckTime) or os.clock() - t0 > 15
-if not (result and result.ok and result.valid) then
-fade(spinnerItems, 0, 0.25)
+until(dm and os.clock()-dp>=dn)or os.clock()-dp>15
+if not(dm and dm.ok and dm.valid)then
+an(cW,0,0.25)
 task.wait(0.25)
-spin:Cancel()
-content.Visible = true
-fadeContent(1, 0.35)
-if result and result.ok then
-local detail = result.reason and tostring(result.reason) or "That key isn't valid. Get a new one."
-if detail:lower():find("expir") then
-STATS.expired += 1
-saveStats()
+bP:Cancel()
+b8 .Visible=true
+df(1,0.35)
+if dm and dm.ok then
+local dq=dm.reason and tostring(dm.reason)or"That key isn't valid. Get a new one."
+if dq:lower():find("expir")then
+br.expired+=1
+bs()
 end
-notify("Invalid key", detail, "error")
+bH("Invalid key",dq,"error")
 else
-local detail = result and result.valid and tostring(result.valid) or "Couldn't check your key. Try again."
-notify("Something went wrong", detail, "error")
+local dq=dm and dm.valid and tostring(dm.valid)or"Couldn't check your key. Try again."
+bH("Something went wrong",dq,"error")
 end
 task.wait(0.35)
-state.ready = true
-checkingKey = false
+bu.ready=true
+dd=false
 return
 end
-statusValue.Text = "Key valid"
-setRole(statusValue, "TextColor3", "success")
-checkText.Text = isSavedKey and "Saved Key Found!" or "Correct Key!"
-if KEY_SAVE then
-safeWriteFile(KEY_FILE, key)
+cw.Text="Key valid"
+ac(cw,"TextColor3","success")
+b0 .Text=dl and"Saved Key Found!"or"Correct Key!"
+if a9 then
+bf(bi,dk)
 end
-STATS.valid += 1
-STATS.last = os.time()
-saveStats()
-fade(spinnerItems, 0, 0.25)
+br.valid+=1
+br.last=os.time()
+bs()
+an(cW,0,0.25)
 task.wait(0.25)
-spin:Cancel()
-resetCheckScreen()
-checkScreen.Visible = true
-fade(ringItems, 1, 0.25)
-tween(ringScale, 0.45, { Scale = 1 }, Enum.EasingStyle.Back)
-task.wait(isSavedKey and 0.15 or 0.4)
-drawBar(checkBar1, 0.14)
+bP:Cancel()
+dg()
+bQ.Visible=true
+an(b1,1,0.25)
+aj(bS,0.45,{Scale=1},Enum.EasingStyle.Back)
+task.wait(dl and 0.15 or 0.4)
+dh(bX,0.14)
 task.wait(0.14)
-drawBar(checkBar2, 0.22)
+dh(bY,0.22)
 task.wait(0.22)
-fx.celebrate(fxLayer)
-if isSavedKey then
-confetti(10, false)
+bE.celebrate(bZ)
+if dl then
+di(10,false)
 else
-confetti(22, true)
-task.delay(0.3, function()
-confetti(12, false)
+di(22,true)
+task.delay(0.3,function()
+di(12,false)
 end)
 end
-task.wait(isSavedKey and 0.2 or 1)
-tween(checkText, 0.3, { TextTransparency = 0, Position = UDim2.new(0, 0, 0, 156) }, Enum.EasingStyle.Quint)
-task.wait(isSavedKey and 0.35 or 1)
-snapLocked = true
-fade(ringItems, 0, 0.2)
-tween(checkText, 0.2, { TextTransparency = 1 })
+task.wait(dl and 0.2 or 1)
+aj(b0,0.3,{TextTransparency=0,Position=UDim2 .new(0,0,0,156)},Enum.EasingStyle.Quint)
+task.wait(dl and 0.35 or 1)
+bv=true
+an(b1,0,0.2)
+aj(b0,0.2,{TextTransparency=1})
 task.wait(0.2)
-checkScreen.Visible = false
-fx.show(false)
-fx.border(false)
-local morphSpec = buildMorph(notifs.styleKey())
-morph.Visible = true
-morphSpec.spin:Play()
-Blur.acquire()
-local vp = root.AbsoluteSize
-local targetX, targetY
-if morphSpec.top then
-targetX = vp.X / 2
-targetY = 12 + morphSpec.h / 2
+bQ.Visible=false
+bE.show(false)
+bE.border(false)
+local dq=b7(bG.styleKey())
+b2 .Visible=true
+dq.spin:Play()
+bI.acquire()
+local dr=bw.AbsoluteSize
+local ds,dt
+if dq.top then
+ds=dr.X/2
+dt=12+dq.h/2
 else
-targetX = vp.X - 16 - morphSpec.w / 2
-targetY = vp.Y - 16 - morphSpec.h / 2
+ds=dr.X-16-dq.w/2
+dt=dr.Y-16-dq.h/2
 end
-tween(main, 0.7, {
-Size = UDim2.new(0, morphSpec.w, 0, morphSpec.h),
-Position = UDim2.new(0, targetX, 0, targetY),
-}, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
-tween(canvas, 0.7, { BackgroundColor3 = morphSpec.bg, BackgroundTransparency = morphSpec.bgTransparency })
-tween(canvasCorner, 0.7, { CornerRadius = UDim.new(0, morphSpec.radius) })
-tween(decorGroup, 0.4, { GroupTransparency = 1 })
-tween(shadow, 0.5, { ImageTransparency = 1 })
-tween(borderStroke, 0.5, { Transparency = morphSpec.borderTransparency, Color = morphSpec.border })
-task.delay(0.35, function()
-fade(morphSpec.items, 1, 0.3)
+aj(bx,0.7,{Size=UDim2 .new(0,dq.w,0,dq.h),Position=UDim2 .new(0,ds,0,dt)},Enum.EasingStyle.Quart,Enum.EasingDirection.InOut)
+aj(bz,0.7,{BackgroundColor3=dq.bg,BackgroundTransparency=dq.bgTransparency})
+aj(bA,0.7,{CornerRadius=UDim.new(0,dq.radius)})
+aj(bC,0.4,{GroupTransparency=1})
+aj(by,0.5,{ImageTransparency=1})
+aj(bB,0.5,{Transparency=dq.borderTransparency,Color=dq.border})
+task.delay(0.35,function()
+an(dq.items,1,0.3)
 end)
 task.wait(0.75)
-task.wait(isSavedKey and 0.2 or 1)
-local runError
+task.wait(dl and 0.2 or 1)
+local du
 task.spawn(function()
-local callback = cfg.Callback
-if type(callback) == "string" and callback ~= "" then
+local dv=az.Callback
+if type(dv)=="string"and dv~=""then
 if not loadstring then
-runError = "loadstring is not available"
+du="loadstring is not available"
 return
 end
-local fn, compileError = loadstring(callback)
-if not fn then
-runError = compileError
+local dw,dx=loadstring(dv)
+if not dw then
+du=dx
 return
 end
-callback = fn
+dv=dw
 end
-if type(callback) == "function" then
-local ok, err = pcall(callback, key)
-if not ok then
-runError = err
+if type(dv)=="function"then
+local dw,dx=pcall(dv,dk)
+if not dw then
+du=dx
 end
 end
 end)
 task.wait(0.3)
-morphSpec.spin:Cancel()
-Blur.release()
-fade(morphSpec.items, 0, 0.25)
-tween(canvas, 0.3, { BackgroundTransparency = 1 })
-tween(borderStroke, 0.3, { Transparency = 1 })
+dq.spin:Cancel()
+bI.release()
+an(dq.items,0,0.25)
+aj(bz,0.3,{BackgroundTransparency=1})
+aj(bB,0.3,{Transparency=1})
 task.wait(0.35)
-if runError then
-notify("Script error", tostring(runError):sub(1, 80), "error", nil, 5)
+if du then
+bH("Script error",tostring(du):sub(1,80),"error",nil,5)
 task.wait(5.5)
 end
-root:Destroy()
+bw:Destroy()
 end
-submit.MouseButton1Click:Connect(function()
-if not state.ready or state.closing or checkingKey then
+ce.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing or dd then
 return
 end
-local key = keyBox.Text:match("^%s*(.-)%s*$")
-if key == "" then
-notify("Empty key", "Paste your key in the box first.", "warn", "key")
+local dk=cd.Text:match("^%s*(.-)%s*$")
+if dk==""then
+bH("Empty key","Paste your key in the box first.","warn","key")
 return
 end
-runKeyCheck(key)
+dj(dk)
 end)
--- Fechar a UI (o X fecha direto, sem popup de confirmação)
-closeGui = function()
-if state.closing then
+cV=function()
+if bu.closing then
 return
 end
-state.closing = true
-state.ready = false
-notifs.dismissAll()
-fx.play("Close")
-fx.show(false)
-fx.border(false)
-tintTo(closeIcon, C.muted)
-tween(closeBtn, 0.15, { BackgroundTransparency = 1 })
-if not SHOW_INTRO then
--- No intro: plain fade-out
-fadeContent(0, 0.3)
-tween(canvas, 0.35, { BackgroundTransparency = 1 })
-tween(decorGroup, 0.35, { GroupTransparency = 1 })
-tween(borderStroke, 0.35, { Transparency = 1 })
-tween(shadow, 0.35, { ImageTransparency = 1 })
+bu.closing=true
+bu.ready=false
+bG.dismissAll()
+bE.play("Close")
+bE.show(false)
+bE.border(false)
+ao(cS,O.muted)
+aj(cR,0.15,{BackgroundTransparency=1})
+if not aU then
+df(0,0.3)
+aj(bz,0.35,{BackgroundTransparency=1})
+aj(bC,0.35,{GroupTransparency=1})
+aj(bB,0.35,{Transparency=1})
+aj(by,0.35,{ImageTransparency=1})
 task.wait(0.4)
-root:Destroy()
+bw:Destroy()
 return
 end
-fadeContent(0, 0.2)
+df(0,0.2)
 task.wait(0.2)
-content.Visible = false
-introLogo.Position = UDim2.new(0.5, 0, 0.5, 0)
-tween(introLogo, 0.4, { ImageTransparency = 0 })
-tween(borderStroke, 0.5, { Transparency = 0.55 })
-tween(main, 0.65, { Size = UDim2.new(0, INTRO_SIZE, 0, INTRO_SIZE) }, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
+b8 .Visible=false
+bK.Position=UDim2 .new(0.5,0,0.5,0)
+aj(bK,0.4,{ImageTransparency=0})
+aj(bB,0.5,{Transparency=0.55})
+aj(bx,0.65,{Size=UDim2 .new(0,aF,0,aF)},Enum.EasingStyle.Quart,Enum.EasingDirection.InOut)
 task.wait(0.7)
-tween(canvas, 0.35, { BackgroundTransparency = 1 })
-tween(decorGroup, 0.35, { GroupTransparency = 1 })
-tween(introLogo, 0.35, { ImageTransparency = 1 })
-tween(borderStroke, 0.35, { Transparency = 1 })
-tween(shadow, 0.35, { ImageTransparency = 1 })
+aj(bz,0.35,{BackgroundTransparency=1})
+aj(bC,0.35,{GroupTransparency=1})
+aj(bK,0.35,{ImageTransparency=1})
+aj(bB,0.35,{Transparency=1})
+aj(by,0.35,{ImageTransparency=1})
 task.wait(0.4)
-root:Destroy()
+bw:Destroy()
 end
-closeBtn.MouseButton1Click:Connect(function()
-if not state.ready or state.closing then
+cR.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-task.spawn(closeGui)
+task.spawn(cV)
 end)
--- Hovers
-closeBtn.MouseEnter:Connect(function()
-if not state.ready or state.closing then
+cR.MouseEnter:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-tween(closeBtn, 0.15, { BackgroundTransparency = 0 })
-tintTo(closeIcon, C.text)
+aj(cR,0.15,{BackgroundTransparency=0})
+ao(cS,O.text)
 end)
-closeBtn.MouseLeave:Connect(function()
-if not state.ready or state.closing then
+cR.MouseLeave:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-tween(closeBtn, 0.15, { BackgroundTransparency = 1 })
-tintTo(closeIcon, C.muted)
+aj(cR,0.15,{BackgroundTransparency=1})
+ao(cS,O.muted)
 end)
-moonBtn.MouseEnter:Connect(function()
-if not state.ready or state.closing then
+cT.MouseEnter:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-tween(moonBtn, 0.15, { BackgroundTransparency = 0 })
-tintTo(moonIcon, C.text)
+aj(cT,0.15,{BackgroundTransparency=0})
+ao(cU,O.text)
 end)
-moonBtn.MouseLeave:Connect(function()
-tween(moonBtn, 0.15, { BackgroundTransparency = 1 })
-tintTo(moonIcon, C.muted)
+cT.MouseLeave:Connect(function()
+aj(cT,0.15,{BackgroundTransparency=1})
+ao(cU,O.muted)
 end)
-local THEME_ANIM_TIME = 0.8
-local switchingTheme = false
-local function switchTheme(target)
-if not state.ready or state.closing or checkingKey or switchingTheme then
+local dk=0.8
+local dl=false
+local function dm(dn)
+if not bu.ready or bu.closing or dd or dl then
 return
 end
-switchingTheme = true
-state.ready = false
-notifs.dismissAll()
-tintTo(moonIcon, C.muted)
-tween(moonBtn, 0.15, { BackgroundTransparency = 1 })
-fadeContent(0, 0.25)
+dl=true
+bu.ready=false
+bG.dismissAll()
+ao(cU,O.muted)
+aj(cT,0.15,{BackgroundTransparency=1})
+df(0,0.25)
 task.wait(0.25)
-content.Visible = false
-spinnerHolder.Position = UDim2.new(0.5, 0, 0.5, 0)
-spin:Play()
-fade(spinnerItems, 1, 0.25)
+b8 .Visible=false
+bL.Position=UDim2 .new(0.5,0,0.5,0)
+bP:Play()
+an(cW,1,0.25)
 task.wait(0.4)
-themeIndex = (target and table.find(THEME_ORDER, target)) or (themeIndex % #THEME_ORDER + 1)
-local name = THEME_ORDER[themeIndex]
-fx.play("Theme")
-fx.show(false)
-applyTheme(name, THEME_ANIM_TIME)
-fx.setTheme(name)
-fx.show(true)
-PREFS.theme = name
-savePrefs()
-task.wait(THEME_ANIM_TIME + 0.3)
-fade(spinnerItems, 0, 0.25)
+N=(dn and table.find(L,dn))or(N%#L+1)
+local dp=L[N]
+bE.play("Theme")
+bE.show(false)
+ap(dp,dk)
+bE.setTheme(dp)
+bE.show(true)
+bn.theme=dp
+bo()
+task.wait(dk+0.3)
+an(cW,0,0.25)
 task.wait(0.25)
-spin:Cancel()
-content.Visible = true
-fadeContent(1, 0.35)
-fx.typewriter(fx.greet)
-fx.border(true)
-notify("Theme: " .. name, "Theme applied.", "info", "moon")
+bP:Cancel()
+b8 .Visible=true
+df(1,0.35)
+bE.typewriter(bE.greet)
+bE.border(true)
+bH("Theme: "..dp,"Theme applied.","info","moon")
 task.wait(0.35)
-state.ready = true
-switchingTheme = false
+bu.ready=true
+dl=false
 end
-moonBtn.MouseButton1Click:Connect(function()
-task.spawn(switchTheme)
+cT.MouseButton1Click:Connect(function()
+task.spawn(dm)
 end)
-fx.switchTheme = switchTheme
--- Theme picker
+bE.switchTheme=dm
 do
-local picker = make("CanvasGroup", {
-Name = "ThemePicker",
-Size = UDim2.new(1, 0, 1, 0),
-BackgroundColor3 = "bg",
-BorderSizePixel = 0,
-GroupTransparency = 1,
-Visible = false,
-ZIndex = 30,
-}, canvas)
-make("UICorner", { CornerRadius = UDim.new(0, 10) }, picker)
--- swallows clicks so nothing behind the picker can be pressed
-make("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "" }, picker)
-markBoldFont(text(picker, "Choose a theme", 18, 12, 220, 22, 15, "text"))
-local back = make("TextButton", {
-Position = UDim2.new(1, -38, 0, 11),
-Size = UDim2.new(0, 26, 0, 26),
-BackgroundColor3 = "card",
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = "✕",
-TextSize = 13,
-TextColor3 = "text",
-FontFace = FONT,
-}, picker)
-round(back, 7, "stroke")
-back:FindFirstChildOfClass("UIStroke").ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-local scroll = make("ScrollingFrame", {
-Position = UDim2.new(0, 14, 0, 46),
-Size = UDim2.new(1, -24, 1, -56),
-BackgroundTransparency = 1,
-BorderSizePixel = 0,
-ScrollBarThickness = 3,
-ScrollBarImageColor3 = Color3.fromRGB(140, 140, 140),
-CanvasSize = UDim2.new(0, 0, 0, math.ceil(#THEME_ORDER / 4) * 46 + 8),
-}, picker)
-make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingTop = UDim.new(0, 4) }, scroll)
-make("UIGridLayout", {
-CellSize = UDim2.new(0, 100, 0, 38),
-CellPadding = UDim2.new(0, 8, 0, 8),
-SortOrder = Enum.SortOrder.LayoutOrder,
-}, scroll)
-local function setOpen(open)
-closeMethodDropdown()
-fx.pickerOpen = open
-fx.play(open and "Open" or "Toggle")
-if open then
-picker.Visible = true
+local dn=aa("CanvasGroup",{Name="ThemePicker",Size=UDim2 .new(1,0,1,0),BackgroundColor3="bg",BorderSizePixel=0,GroupTransparency=1,Visible=false,ZIndex=30},bz)
+aa("UICorner",{CornerRadius=UDim.new(0,10)},dn)
+aa("TextButton",{Size=UDim2 .new(1,0,1,0),BackgroundTransparency=1,Text=""},dn)
+Y(ae(dn,"Choose a theme",18,12,220,22,15,"text"))
+local dp=aa("TextButton",{Position=UDim2 .new(1,-38,0,11),Size=UDim2 .new(0,26,0,26),BackgroundColor3="card",BorderSizePixel=0,AutoButtonColor=false,Text="✕",TextSize=13,TextColor3="text",FontFace=r},dn)
+af(dp,7,"stroke")
+dp:FindFirstChildOfClass("UIStroke").ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+local dq=aa("ScrollingFrame",{Position=UDim2 .new(0,14,0,46),Size=UDim2 .new(1,-24,1,-56),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,ScrollBarImageColor3=a(140,140,140),CanvasSize=UDim2 .new(0,0,0,math.ceil(#L/4)*46+8)},dn)
+aa("UIPadding",{PaddingLeft=UDim.new(0,4),PaddingTop=UDim.new(0,4)},dq)
+aa("UIGridLayout",{CellSize=UDim2 .new(0,100,0,38),CellPadding=UDim2 .new(0,8,0,8),SortOrder=Enum.SortOrder.LayoutOrder},dq)
+local function dr(ds)
+ck()
+bE.pickerOpen=ds
+bE.play(ds and"Open"or"Toggle")
+if ds then
+dn.Visible=true
 end
-tween(picker, 0.25, { GroupTransparency = open and 0 or 1 })
-if not open then
-task.delay(0.27, function()
-if not fx.pickerOpen then
-picker.Visible = false
+aj(dn,0.25,{GroupTransparency=ds and 0 or 1})
+if not ds then
+task.delay(0.27,function()
+if not bE.pickerOpen then
+dn.Visible=false
 end
 end)
 end
 end
-for i, name in ipairs(THEME_ORDER) do
-local theme = THEMES[name]
-local special = SeasonThemes.fx[name]
--- literal colors on purpose: each swatch previews its own theme
-local swatch = make("TextButton", {
-Name = name,
-LayoutOrder = i <= #THEME_ORDER - #SeasonThemes.order and 100 + i or i,
-BackgroundColor3 = theme.bg,
-BorderSizePixel = 0,
-AutoButtonColor = false,
-Text = (special and (special.glyphs[1] .. " ") or "") .. name,
-TextSize = 12,
-TextColor3 = theme.text,
-TextTruncate = Enum.TextTruncate.AtEnd,
-FontFace = FONT,
-}, scroll)
-make("UICorner", { CornerRadius = UDim.new(0, 8) }, swatch)
-make("UIStroke", {
-Thickness = 1.5,
-ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-Color = theme.accent,
-}, swatch)
-local grow = make("UIScale", { Scale = 1 }, swatch)
-swatch.MouseEnter:Connect(function()
-fx.play("Hover")
-tween(grow, 0.15, { Scale = 1.05 })
+for ds,dt in ipairs(L)do
+local du=M[dt]
+local dv=p.fx[dt]
+local dw=aa("TextButton",{Name=dt,LayoutOrder=ds<=#L-#p.order and 100+ds or ds,BackgroundColor3=du.bg,BorderSizePixel=0,AutoButtonColor=false,Text=(dv and(dv.glyphs[1].." ")or"")..dt,TextSize=12,TextColor3=du.text,TextTruncate=Enum.TextTruncate.AtEnd,FontFace=r},dq)
+aa("UICorner",{CornerRadius=UDim.new(0,8)},dw)
+aa("UIStroke",{Thickness=1.5,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=du.accent},dw)
+local dx=aa("UIScale",{Scale=1},dw)
+dw.MouseEnter:Connect(function()
+bE.play("Hover")
+aj(dx,0.15,{Scale=1.05})
 end)
-swatch.MouseLeave:Connect(function()
-tween(grow, 0.15, { Scale = 1 })
+dw.MouseLeave:Connect(function()
+aj(dx,0.15,{Scale=1})
 end)
-swatch.MouseButton1Click:Connect(function()
-if not fx.pickerOpen then
+dw.MouseButton1Click:Connect(function()
+if not bE.pickerOpen then
 return
 end
-setOpen(false)
-task.spawn(switchTheme, name)
+dr(false)
+task.spawn(dm,dt)
 end)
 end
-fx.paletteBtn.MouseButton1Click:Connect(function()
-if state.ready and not state.closing and not checkingKey then
-setOpen(true)
+bE.paletteBtn.MouseButton1Click:Connect(function()
+if bu.ready and not bu.closing and not dd then
+dr(true)
 end
 end)
-back.MouseButton1Click:Connect(function()
-setOpen(false)
+dp.MouseButton1Click:Connect(function()
+dr(false)
 end)
 end
-fx.muteBtn.MouseButton1Click:Connect(function()
-if not state.ready or state.closing then
+bE.muteBtn.MouseButton1Click:Connect(function()
+if not bu.ready or bu.closing then
 return
 end
-fx.sounds.enabled = not fx.sounds.enabled
-fx.muteBtn.Text = fx.sounds.enabled and "🔊" or "🔇"
-PREFS.muted = not fx.sounds.enabled
-savePrefs()
-fx.play("Toggle")
+bE.sounds.enabled=not bE.sounds.enabled
+bE.muteBtn.Text=bE.sounds.enabled and"🔊"or"🔇"
+bn.muted=not bE.sounds.enabled
+bo()
+bE.play("Toggle")
 end)
--- Button / text animations
 do
-fx.button(submit, { scale = 1.06, ripple = true })
-fx.shine(submit)
-fx.button(getKey, { scale = 1.06, ripple = true, wiggle = getKeyIcon })
-fx.button(methodArrow, { ripple = true })
-fx.button(closeBtn, { scale = 1.18 })
-fx.button(moonBtn, { scale = 1.18, wiggle = moonIcon })
-fx.button(fx.paletteBtn, { scale = 1.18, glow = true })
-fx.button(fx.muteBtn, { scale = 1.18, glow = true })
-fx.button(discord, { ripple = true, glow = true })
-fx.button(website, { ripple = true, glow = true, wiggle = website:FindFirstChildOfClass("Frame") })
-fx.button(infoCard, { ripple = true, glow = true, wiggle = infoIcon })
-fx.button(linkHit, {})
-fx.input(keyBox, inputBox)
-fx.keyInput = inputBox
-fx.shimmer(hubTitle)
+bE.button(ce,{scale=1.06,ripple=true})
+bE.shine(ce)
+bE.button(cf,{scale=1.06,ripple=true,wiggle=ch})
+bE.button(ci,{ripple=true})
+bE.button(cR,{scale=1.18})
+bE.button(cT,{scale=1.18,wiggle=cU})
+bE.button(bE.paletteBtn,{scale=1.18,glow=true})
+bE.button(bE.muteBtn,{scale=1.18,glow=true})
+bE.button(cz,{ripple=true,glow=true})
+bE.button(cD,{ripple=true,glow=true,wiggle=cD:FindFirstChildOfClass("Frame")})
+bE.button(cN,{ripple=true,glow=true,wiggle=cO})
+bE.button(cG,{})
+bE.input(cd,cb)
+bE.keyInput=cb
+bE.shimmer(b_)
 end
-fx.setTheme(THEME_ORDER[themeIndex])
-root.Parent = game:GetService("CoreGui")
-local function snap()
-if snapLocked then
+bE.setTheme(L[N])
+bw.Parent=game:GetService("CoreGui")
+local function dn()
+if bv then
 return
 end
-local size = root.AbsoluteSize
-main.Position = UDim2.new(0, math.floor(size.X / 2), 0, math.floor(size.Y / 2))
+local dp=bw.AbsoluteSize
+bx.Position=UDim2 .new(0,math.floor(dp.X/2),0,math.floor(dp.Y/2))
 end
-snap()
-root:GetPropertyChangedSignal("AbsoluteSize"):Connect(snap)
+dn()
+bw:GetPropertyChangedSignal("AbsoluteSize"):Connect(dn)
 task.spawn(function()
-fx.play("Open")
-if SHOW_INTRO then
-fx.show(true)
-main.Size = UDim2.new(0, INTRO_SIZE - 20, 0, INTRO_SIZE - 20)
-tween(main, 0.6, { Size = UDim2.new(0, INTRO_SIZE, 0, INTRO_SIZE) }, Enum.EasingStyle.Quint)
-tween(canvas, 0.5, { BackgroundTransparency = 0 })
-tween(decorGroup, 0.5, { GroupTransparency = 0 })
-tween(introLogo, 0.5, { ImageTransparency = 0 })
-if SHOW_SQUARE_CONTORN then
-tween(borderStroke, 0.5, { Transparency = 0.55 })
+bE.play("Open")
+if aU then
+bE.show(true)
+bx.Size=UDim2 .new(0,aF-20,0,aF-20)
+aj(bx,0.6,{Size=UDim2 .new(0,aF,0,aF)},Enum.EasingStyle.Quint)
+aj(bz,0.5,{BackgroundTransparency=0})
+aj(bC,0.5,{GroupTransparency=0})
+aj(bK,0.5,{ImageTransparency=0})
+if aI then
+aj(bB,0.5,{Transparency=0.55})
 end
-tween(shadow, 0.5, { ImageTransparency = 0.6 })
-task.wait(SQUARE_TIME)
-tween(borderStroke, 0.7, { Transparency = 1 })
-tween(main, 0.85, { Size = UDim2.new(0, FINAL_W, 0, FINAL_H) }, Enum.EasingStyle.Quint)
-tween(introLogo, 0.7, { Position = UDim2.new(0.5, 0, 0.5, -20) }, Enum.EasingStyle.Quint)
+aj(by,0.5,{ImageTransparency=0.6})
+task.wait(aH)
+aj(bB,0.7,{Transparency=1})
+aj(bx,0.85,{Size=UDim2 .new(0,w,0,x)},Enum.EasingStyle.Quint)
+aj(bK,0.7,{Position=UDim2 .new(0.5,0,0.5,-20)},Enum.EasingStyle.Quint)
 task.wait(0.35)
-spin:Play()
-fade(spinnerItems, 1, 0.4)
-task.wait(LOADING_TIME)
-fade(spinnerItems, 0, 0.3)
-tween(introLogo, 0.3, { ImageTransparency = 1 })
+bP:Play()
+an(cW,1,0.4)
+task.wait(aG)
+an(cW,0,0.3)
+aj(bK,0.3,{ImageTransparency=1})
 task.wait(0.2)
-spin:Cancel()
+bP:Cancel()
 else
--- No intro animation: sit at final size, invisible, for LoadingTime (still
--- needed to detect the game/executor and let icons finish preloading),
--- then simply fade the whole window in.
-main.Size = UDim2.new(0, FINAL_W, 0, FINAL_H)
-task.wait(LOADING_TIME)
-tween(canvas, 0.5, { BackgroundTransparency = 0 })
-tween(decorGroup, 0.5, { GroupTransparency = 0 })
-tween(shadow, 0.5, { ImageTransparency = 0.6 })
+bx.Size=UDim2 .new(0,w,0,x)
+task.wait(aG)
+aj(bz,0.5,{BackgroundTransparency=0})
+aj(bC,0.5,{GroupTransparency=0})
+aj(by,0.5,{ImageTransparency=0.6})
 task.wait(0.25)
 end
--- Make sure every icon/image finished preloading before the Key System
--- content itself is loaded and shown.
-while not iconsPreloaded do
+while not aE do
 task.wait()
 end
-content.Visible = true
-fx.show(true)
-fx.border(true)
-fadeContent(1, 0.45)
-fx.typewriter(hubTitle, 0.07)
-fx.typewriter(hubSubtitle)
-fx.typewriter(fx.greet)
+b8 .Visible=true
+bE.show(true)
+bE.border(true)
+df(1,0.45)
+bE.typewriter(b_,0.07)
+bE.typewriter(ca)
+bE.typewriter(bE.greet)
 task.wait(0.3)
-state.ready = true
-if SAVED_KEY and not checkingKey then
-keyBox.Text = SAVED_KEY
+bu.ready=true
+if bj and not dd then
+cd.Text=bj
 task.wait(0.15)
-runKeyCheck(SAVED_KEY, true)
+dj(bj,true)
 end
 end)
--- KeySystem.new(...) returns this object: :SetGetkeyTitle / :SetGetkeyIcon, and everything else
--- (Destroy, Enabled, Parent, ...) is forwarded to the ScreenGui.
-local api = {}
-function api:SetGetkeyTitle(title)
-UI.SetGetkeyTitle(title)
+local dp={}
+function dp:SetGetkeyTitle(dr)
+aq.SetGetkeyTitle(dr)
 return self
 end
-function api:SetGetkeyIcon(icon)
-UI.SetGetkeyIcon(icon)
+function dp:SetGetkeyIcon(dr)
+aq.SetGetkeyIcon(dr)
 return self
 end
-function api:SetNotifStyle(style)
-UI.SetNotifStyle(style)
+function dp:SetNotifStyle(dr)
+aq.SetNotifStyle(dr)
 return self
 end
-api.NotifStyle = api.SetNotifStyle
-function api:GetMethod(entry)
-UI.GetMethod(entry)
+dp.NotifStyle=dp.SetNotifStyle
+function dp:GetMethod(dr)
+aq.GetMethod(dr)
 return self
 end
-function api:SetUIFont(font)
-UI.SetUIFont(font)
+function dp:SetUIFont(dr)
+aq.SetUIFont(dr)
 return self
 end
-function api:SetTitleFont(font)
-UI.SetTitleFont(font)
+function dp:SetTitleFont(dr)
+aq.SetTitleFont(dr)
 return self
 end
-function api:SetTheme(name)
+function dp:SetTheme(dr)
 task.spawn(function()
-while root.Parent and not state.closing and not state.ready do
+while bw.Parent and not bu.closing and not bu.ready do
 task.wait(0.1)
 end
-if THEMES[name] and root.Parent then
-fx.switchTheme(name)
+if M[dr]and bw.Parent then
+bE.switchTheme(dr)
 end
 end)
 return self
 end
-function api:SetSoundEnabled(enabled)
-fx.sounds.enabled = enabled == true
-fx.muteBtn.Text = fx.sounds.enabled and "🔊" or "🔇"
+function dp:SetSoundEnabled(dr)
+bE.sounds.enabled=dr==true
+bE.muteBtn.Text=bE.sounds.enabled and"🔊"or"🔇"
 return self
 end
-function api:SetVolume(volume)
-fx.sounds.volume = math.clamp(tonumber(volume) or 0.5, 0, 1)
+function dp:SetVolume(dr)
+bE.sounds.volume=math.clamp(tonumber(dr)or 0.5,0,1)
 return self
 end
-api.Gui = root
-return setmetatable(api, {
-__index = function(_, key)
-local value = root[key]
-if type(value) == "function" then
-return function(_, ...)
-return value(root, ...)
+dp.Gui=bw
+return setmetatable(dp,{__index=function(dq,dr)
+local ds=bw[dr]
+if type(ds)=="function"then
+return function(dt,...)
+return ds(bw,...)
 end
 end
-return value
-end,
-__newindex = function(_, key, value)
-root[key] = value
-end,
-})
+return ds
+end,__newindex=function(dq,dr,ds)
+bw[dr]=ds
+end})
 end
-return UI
+return aq
 end
-__modules["images/images"] = function()
--- src/images/images.lua
--- All Roblox asset IDs (images, icons, and font) used by the UI.
-local Images = {
-FONT = "rbxassetid:
+b["images/images"]=function()
+local e={FONT="rbxassetid://12187365364",KEY="rbxassetid://96510194465420",SUBMIT="rbxassetid://113692007244654",LINK="rbxassetid://114238209622913",DISCORD="rbxassetid://127255077587058",GLOW="rbxassetid://8992230677",LOGO="rbxassetid://135012855003966",CLOSE_ICON="rbxassetid://110786993356448",MOON_ICON="rbxassetid://83380517901735",SHADOW="rbxassetid://6014261993",GAME_PLACEHOLDER="rbxassetid://74584987850498"}
+return e
+end
+b["utilities/jnkie"]=function()
+local e="https://jnkie.com/sdk/library.lua"
+local f={}
+f.__index=f
+local function g(h)
+if not loadstring then
+return nil,"loadstring is not available"
+end
+local i,j=pcall(function()
+return game:HttpGet(h)
+end)
+if not i then
+return nil,tostring(j)
+end
+local k,l=loadstring(j)
+if not k then
+return nil,tostring(l)
+end
+local m,n=pcall(k)
+if not m then
+return nil,tostring(n)
+end
+return n
+end
+function f.new(h)
+h=h or{}
+local self=setmetatable({},f)
+self.__isJnkieInstance=true
+self.service=h.Service or h.service
+self.identifier=h.Identifier or h.identifier
+self.provider=h.Provider or h.provider or"Mixed"
+self.client=nil
+self.loadError=nil
+if not self.service or self.service==""then
+warn("[Jnkie] Service is missing — check your dashboard for the exact name")
+end
+if not self.identifier or self.identifier==""then
+warn("[Jnkie] Identifier is missing — check your dashboard for your user ID")
+end
+return self
+end
+function f:_client()
+if self.client then
+return self.client
+end
+local i,j=g(e)
+if not i then
+self.loadError=j
+warn("[Jnkie] failed to load SDK: "..tostring(j))
+return nil
+end
+i.service=self.service
+i.identifier=self.identifier
+i.provider=self.provider
+self.client=i
+return i
+end
+local function h(i)
+if type(i)~="table"then
+return false
+end
+if i.valid==true or i.success==true then
+return true
+end
+if i.message=="KEY_VALID"or i.message=="KEYLESS"then
+return true
+end
+return false
+end
+function f:CheckKey(j)
+local k=self:_client()
+if not k then
+return{valid=false,error=self.loadError or"SDK_LOAD_FAILED"}
+end
+local l,m=pcall(k.check_key,j)
+if not l then
+return{valid=false,error=tostring(m)}
+end
+if type(m)~="table"then
+return{valid=false,error="UNEXPECTED_RESPONSE: "..tostring(m)}
+end
+m.valid=h(m)
+return m
+end
+function f:GetKeyLink()
+local j=self:_client()
+if not j then
+return nil,self.loadError or"SDK_LOAD_FAILED"
+end
+local k,l,m=pcall(j.get_key_link)
+if not k then
+return nil,tostring(l)
+end
+return l,m
+end
+function f:Validator()
+local j=self
+local k=setmetatable({__isJnkie=true,__instance=j},{__call=function(k,l)
+local m=j:CheckKey(l)
+local n=m and(m.error or m.message)
+return m and m.valid==true,n
+end})
+return k
+end
+return f
+end
+b["utilities/panda"]=function()
+local e="https://secure.pandauth.com/pv4/lib"
+local f={INVALID_KEY="key is invalid or expired.",RATE_LIMITED="you are being rate limited, please wait a moment and try again.",NETWORK="network error, please try again.",NO_SERVICE="Panda ServiceId is missing or invalid.",NO_KEY="key is empty.",NO_HTTP="your executor doesn't support HTTP requests.",IDENTITY="couldn't verify the Panda server identity, please try again later.",PROTOCOL="Panda protocol error, please try again later."}
+local g={}
+g.__index=g
+function g.new(h)
+h=h or{}
+local self=setmetatable({},g)
+local j=h.ServiceId or h.Service or h.serviceId
+self.serviceId=j~=nil and tostring(j)or""
+self.debug=h.Debug==true
+self.lib=nil
+self.loading=false
+if self.serviceId==""then
+warn("[Panda] ServiceId is missing — check your Panda dashboard")
+end
+return self
+end
+function g:_load()
+while self.loading do
+task.wait(0.1)
+end
+if self.lib then
+return self.lib
+end
+if self.serviceId==""then
+return nil,f.NO_SERVICE
+end
+self.loading=true
+local i,j
+local k,l=pcall(function()
+return game:HttpGet(e)
+end)
+if not k or type(l)~="string"or l==""then
+j="couldn't download the Panda library."
+elseif not loadstring then
+j="loadstring is not available."
+else
+local m,n=loadstring(l)
+if not m then
+j="couldn't load the Panda library: "..tostring(n)
+else
+local o,p=pcall(m)
+if o and type(p)=="table"and type(p.configure)=="function"then
+local q,r=pcall(p.configure,{serviceId=self.serviceId,debug=self.debug,kickOnDetect=false})
+if q then
+i=p
+else
+j="couldn't configure the Panda library: "..tostring(r)
+end
+else
+j="Panda library failed to initialize."
+end
+end
+end
+self.loading=false
+if i then
+self.lib=i
+return i
+end
+return nil,j
+end
+function g:CheckKey(i)
+i=tostring(i or""):match("^%s*(.-)%s*$")
+if i==""then
+return false,f.NO_KEY
+end
+local j,k=self:_load()
+if not j then
+return false,k
+end
+if type(j.validateEx)=="function"then
+local l,m,n=pcall(j.validateEx,i)
+if not l then
+return false,tostring(m)
+end
+if m==true then
+return true
+end
+return false,f[n]or("Panda error: "..tostring(n))
+end
+local l,m=pcall(j.validate,i)
+if not l then
+return false,tostring(m)
+end
+if type(m)=="table"and m.success==true then
+return true
+end
+local n=type(m)=="table"and(m.reason or m.error)or nil
+return false,f[n]or tostring(n or"key is invalid.")
+end
+function g:GetKeyLink()
+local i,j=self:_load()
+if not i then
+return nil,j
+end
+if type(i.getKeyUrl)~="function"then
+return nil,"Panda library has no getKeyUrl."
+end
+local k,l=pcall(i.getKeyUrl)
+if k and type(l)=="string"and l~=""then
+return l
+end
+return nil,"Failed to get link."
+end
+return g
+end
+b["utilities/platoboost"]=function()
+local e=game:GetService("HttpService")
+local f=game:GetService("Players")
+local g=(function()
+local g=2^32;local h=g-1;local function i(j,k)local l,m=0,1;while j~=0 or k~=0 do local n,o=j%2,k%2;local p=(n+o)%2;l=l+p*m;j=math.floor(j/2)k=math.floor(k/2)m=m*2 end;return l%g end;local function j(k,l,m,...)local n;if l then k=k%g;l=l%g;n=i(k,l)if m then n=j(n,m,...)end;return n elseif k then return k%g else return 0 end end;local function k(l,m,n,...)local o;if m then l=l%g;m=m%g;o=(l+m-i(l,m))/2;if n then o=k(o,n,...)end;return o elseif l then return l%g else return h end end;local function l(m)return h-m end;local function m(n,o)if o<0 then return lshift(n,-o)end;return math.floor(n%2^32/2^o)end;local function n(o,p)if p>31 or p<-31 then return 0 end;return m(o%g,p)end;local function o(p,q)if q<0 then return n(p,-q)end;return p*2^q%2^32 end;local function p(q,r)q=q%g;r=r%32;local s=k(q,2^r-1)return n(q,r)+o(s,32-r)end;local q={0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2}local function r(s)return string.gsub(s,".",function(t)return string.format("%02x",string.byte(t))end)end;local function s(t,u)local v=""for w=1,u do local x=t%256;v=string.char(x)..v;t=(t-x)/256 end;return v end;local function t(u,v)local w=0;for x=v,v+3 do w=w*256+string.byte(u,x)end;return w end;local function u(v,w)local x=64-(w+9)%64;w=s(8*w,8)v=v.."\128"..string.rep("\0",x)..w;assert(#v%64==0)return v end;local function v(w)w[1]=0x6a09e667;w[2]=0xbb67ae85;w[3]=0x3c6ef372;w[4]=0xa54ff53a;w[5]=0x510e527f;w[6]=0x9b05688c;w[7]=0x1f83d9ab;w[8]=0x5be0cd19;return w end;local function w(x,y,z)local A={}for B=1,16 do A[B]=t(x,y+(B-1)*4)end;for B=17,64 do local C=A[B-15]local D=j(p(C,7),p(C,18),n(C,3))C=A[B-2]A[B]=(A[B-16]+D+A[B-7]+j(p(C,17),p(C,19),n(C,10)))%g end;local B,C,D,E,F,G,H,I=z[1],z[2],z[3],z[4],z[5],z[6],z[7],z[8]for J=1,64 do local K=j(p(B,2),p(B,13),p(B,22))local L=j(k(B,C),k(B,D),k(C,D))local M=(K+L)%g;local N=j(p(F,6),p(F,11),p(F,25))local O=j(k(F,G),k(l(F),H))local P=(I+N+O+q[J]+A[J])%g;I=H;H=G;G=F;F=(E+P)%g;E=D;D=C;C=B;B=(P+M)%g end;z[1]=(z[1]+B)%g;z[2]=(z[2]+C)%g;z[3]=(z[3]+D)%g;z[4]=(z[4]+E)%g;z[5]=(z[5]+F)%g;z[6]=(z[6]+G)%g;z[7]=(z[7]+H)%g;z[8]=(z[8]+I)%g end;local function x(y)y=u(y,#y)local z=v({})for A=1,#y,64 do w(y,A,z)end;return r(s(z[1],4)..s(z[2],4)..s(z[3],4)..s(z[4],4)..s(z[5],4)..s(z[6],4)..s(z[7],4)..s(z[8],4))end;
+return x
+end)()
+local h={}
+h.__index=h
+local i={"https://api.platoboost.app","https://api.platoboost.com","https://api.platoboost.net"}
+local j=10*60
+local k="you are being rate limited, please wait 20 seconds and try again."
+local l="server returned an invalid status code, please try again later."
+local m={["Content-Type"]="application/json"}
+local n=Random.new()
+local function o()
+return request or http_request or(syn and syn.request)or(http and http.request)
+end
+local function p()
+if gethwid then
+local q,r=pcall(gethwid)
+if q and r~=nil and tostring(r)~=""then
+return tostring(r)
+end
+end
+local q=f.LocalPlayer
+return tostring(q and q.UserId or 0)
+end
+local function q()
+local r=table.create(16)
+for s=1,16 do
+r[s]=string.char(n:NextInteger(97,122))
+end
+return table.concat(r)
+end
+local function r(s)
+local t,u=pcall(e.JSONDecode,e,s)
+if t and type(u)=="table"then
+return u
+end
+return nil
+end
+function h.new(s)
+s=s or{}
+local self=setmetatable({},h)
+self.__isPlatoboostInstance=true
+local u=s.ServiceId or s.Service or s.service
+self.service=tonumber(u)or u
+self.secret=s.Secret or s.secret
+local v=s.UseNonce
+if v==nil then
+v=s.useNonce
+end
+self.useNonce=v~=false
+local w=s.Host or s.host
+if type(w)=="string"and w~=""then
+w=w:gsub("/+$","")
+if not w:match("^https?://")then
+w="https://"..w
+end
+self.host=w
+end
+self.identifier=nil
+self.requestSending=false
+self.cachedLink=nil
+self.cachedTime=0
+if self.service==nil or self.service==""then
+warn("[Platoboost] ServiceId is missing — check your Platoboost dashboard")
+end
+if self.useNonce and(type(self.secret)~="string"or self.secret=="")then
+warn("[Platoboost] Secret is missing — keys can't be verified without it")
+end
+return self
+end
+function h:_host()
+if self.host then
+return self.host
+end
+local t=o()
+if t then
+for u,v in ipairs(i)do
+local w,x=pcall(t,{Url=v.."/public/connectivity",Method="GET"})
+if w and type(x)=="table"and(x.StatusCode==200 or x.StatusCode==429)then
+self.host=v
+return self.host
+end
+end
+end
+self.host=i[1]
+return self.host
+end
+function h:_identifier()
+if not self.identifier then
+self.identifier=g(p())
+end
+return self.identifier
+end
+function h:_send(t)
+local u=o()
+if not u then
+return nil,"your executor doesn't support HTTP requests."
+end
+local v,w=pcall(u,t)
+if not v then
+return nil,tostring(w)
+end
+if type(w)~="table"then
+return nil,"invalid response from server."
+end
+return w
+end
+function h:GetKeyLink()
+if self.cachedLink and self.cachedTime+j>os.time()then
+return self.cachedLink
+end
+if self.service==nil or self.service==""then
+return nil,"Platoboost ServiceId is missing."
+end
+local t,u=self:_send({Url=self:_host().."/public/start",Method="POST",Body=e:JSONEncode({service=self.service,identifier=self:_identifier()}),Headers=m})
+if not t then
+return nil,u
+end
+if t.StatusCode==200 then
+local v=r(t.Body)
+if v then
+if v.success==true and type(v.data)=="table"and v.data.url then
+self.cachedLink=v.data.url
+self.cachedTime=os.time()
+return self.cachedLink
+end
+return nil,tostring(v.message or"Failed to get link.")
+end
+elseif t.StatusCode==429 then
+return nil,k
+end
+return nil,"Failed to get link."
+end
+function h:_integrityOk(t,u)
+if not self.useNonce then
+return true
+end
+return t.hash==g("true".."-"..u.."-"..tostring(self.secret))
+end
+function h:_redeem(t)
+local u=q()
+local v={identifier=self:_identifier(),key=t}
+if self.useNonce then
+v.nonce=u
+end
+local w,x=self:_send({Url=self:_host().."/public/redeem/"..tostring(self.service),Method="POST",Body=e:JSONEncode(v),Headers=m})
+if not w then
+return false,x
+end
+if w.StatusCode==429 then
+return false,k
+end
+if w.StatusCode~=200 then
+return false,l
+end
+local y=r(w.Body)
+if not y then
+return false,"invalid response from server."
+end
+if y.success~=true then
+local z=tostring(y.message or"request failed.")
+if z:sub(1,27)=="unique constraint violation"then
+return false,"you already have an active key, please wait for it to expire before redeeming it."
+end
+return false,z
+end
+local z=type(y.data)=="table"and y.data or{}
+if z.valid~=true then
+return false,"key is invalid."
+end
+if not self:_integrityOk(z,u)then
+return false,"failed to verify integrity."
+end
+return true
+end
+function h:_verify(t)
+local u=q()
+local v=self:_host()
+.."/public/whitelist/"
+..tostring(self.service)
+.."?identifier="
+..self:_identifier()
+.."&key="
+..e:UrlEncode(t)
+if self.useNonce then
+v=v.."&nonce="..u
+end
+local w,x=self:_send({Url=v,Method="GET"})
+if not w then
+return false,x
+end
+if w.StatusCode==429 then
+return false,k
+end
+if w.StatusCode~=200 then
+return false,l
+end
+local y=r(w.Body)
+if not y then
+return false,"invalid response from server."
+end
+if y.success~=true then
+return false,tostring(y.message or"request failed.")
+end
+local z=type(y.data)=="table"and y.data or{}
+if z.valid==true then
+if not self:_integrityOk(z,u)then
+return false,"failed to verify integrity."
+end
+return true
+end
+if t:sub(1,4)=="KEY_"then
+return self:_redeem(t)
+end
+return false,"key is invalid."
+end
+function h:CheckKey(t)
+t=tostring(t or""):match("^%s*(.-)%s*$")
+if t==""then
+return false,"key is empty."
+end
+if self.service==nil or self.service==""then
+return false,"Platoboost ServiceId is missing."
+end
+if self.useNonce and(type(self.secret)~="string"or self.secret=="")then
+return false,"Platoboost Secret is missing."
+end
+if self.requestSending then
+return false,"a request is already being sent, please slow down."
+end
+self.requestSending=true
+local u,v,w=pcall(self._verify,self,t)
+self.requestSending=false
+if not u then
+return false,tostring(v)
+end
+return v==true,w
+end
+function h:Validator()
+local t=self
+return setmetatable({__isPlatoboost=true,__instance=t},{__call=function(u,v)
+return t:CheckKey(v)
+end})
+end
+return h
+end
+b["components/fx/themes"]=function()
+local e=a
+local function f(g,h,i,j,k,l,m,n,o,p,q,r)
+return{bg=g,input=h,card=i,stroke=j,btn2=k,btn2Hover=l,text=m,muted=n,accent=o,warn=e(255,200,110),success=e(125,220,145),error=e(255,115,115),submitBg=p,submitText=q,glowBase=o,glowFrom=o,glowTo=p,confetti=r}
+end
+local g=e(255,255,255)
+local h={}
+h.order={"Christmas","Snow","Thanksgiving","Halloween","NewYear","Valentine","Easter","Sakura","Summer","Autumn","Ocean","Galaxy","Neon","Matrix","Sunset","Gold"}
+h.themes={Christmas=f(e(14,32,22),e(10,25,17),e(22,45,31),e(52,86,62),e(32,58,42),e(44,76,56),e(250,246,236),e(160,190,168),e(255,82,82),e(190,30,45),g,{e(230,50,60),e(60,190,100),g,e(255,214,90),e(150,20,35)}),Snow=f(e(22,36,56),e(17,29,47),e(31,48,72),e(62,90,124),e(42,64,92),e(56,82,114),e(240,248,255),e(160,188,214),e(170,225,255),e(120,190,240),e(10,30,50),{g,e(200,232,255),e(140,200,255),e(225,240,255),e(100,160,220)}),Thanksgiving=f(e(38,22,12),e(30,17,9),e(52,31,17),e(94,59,33),e(68,42,23),e(88,55,30),e(255,240,220),e(204,168,132),e(245,158,66),e(184,90,28),g,{e(245,158,66),e(200,70,30),e(255,205,90),e(140,90,40),e(160,40,30)}),Halloween=f(e(18,10,26),e(13,7,20),e(30,17,42),e(62,38,84),e(42,25,58),e(58,35,78),e(245,235,255),e(160,135,185),e(255,138,28),e(230,108,8),e(25,10,4),{e(255,138,28),e(150,70,220),e(110,230,80),g,e(60,30,80)}),NewYear=f(e(9,10,24),e(6,7,18),e(18,20,42),e(54,50,82),e(30,31,60),e(44,45,82),e(255,248,225),e(168,162,190),e(255,207,80),e(228,176,48),e(30,20,0),{e(255,207,80),e(255,90,160),e(80,210,255),g,e(150,110,255)}),Valentine=f(e(46,12,28),e(37,9,22),e(62,18,39),e(108,40,70),e(80,26,51),e(102,36,66),e(255,236,243),e(220,158,184),e(255,105,150),e(224,52,108),g,{e(255,105,150),e(255,180,205),g,e(224,52,108),e(255,60,90)}),Easter=f(e(250,244,255),e(239,231,248),e(243,236,251),e(213,197,232),e(232,221,246),e(219,204,240),e(60,42,82),e(126,108,148),e(150,92,214),e(150,92,214),g,{e(255,160,190),e(150,215,180),e(255,214,110),e(150,190,255),e(190,140,240)}),Sakura=f(e(52,28,40),e(42,22,32),e(68,38,53),e(112,68,90),e(86,50,68),e(106,64,85),e(255,240,245),e(214,170,190),e(255,170,200),e(246,136,178),e(52,14,30),{e(255,170,200),e(255,215,228),g,e(246,136,178),e(170,220,150)}),Summer=f(e(8,54,70),e(6,45,59),e(13,70,89),e(36,112,134),e(19,86,108),e(28,104,128),e(255,250,232),e(160,208,218),e(255,205,66),e(255,150,50),e(46,20,0),{e(255,205,66),e(255,150,50),e(70,220,220),g,e(255,95,120)}),Autumn=f(e(34,26,18),e(27,20,13),e(47,36,24),e(86,68,44),e(62,48,31),e(80,62,40),e(250,238,218),e(188,168,136),e(222,130,56),e(150,72,32),g,{e(222,130,56),e(190,60,40),e(230,190,70),e(120,130,50),e(150,72,32)}),Ocean=f(e(5,24,44),e(3,18,35),e(9,36,62),e(24,70,108),e(13,48,80),e(19,64,104),e(230,248,255),e(130,180,206),e(60,214,226),e(18,140,170),g,{e(60,214,226),e(140,240,235),g,e(50,130,220),e(255,170,120)}),Galaxy=f(e(12,8,28),e(9,6,22),e(22,15,46),e(52,38,96),e(32,23,66),e(46,34,90),e(238,232,255),e(152,140,196),e(190,130,255),e(124,66,220),g,{e(190,130,255),e(100,180,255),e(255,120,220),g,e(124,66,220)}),Neon=f(e(8,8,14),e(5,5,10),e(16,16,28),e(44,44,78),e(24,24,42),e(36,36,62),e(240,255,255),e(136,148,180),e(0,255,224),e(255,40,170),g,{e(0,255,224),e(255,40,170),e(255,240,60),e(130,90,255),g}),Matrix=f(e(2,10,4),e(1,7,2),e(5,20,9),e(18,58,28),e(8,30,13),e(13,44,20),e(200,255,210),e(92,160,108),e(50,255,100),e(20,150,60),g,{e(50,255,100),e(150,255,175),e(20,150,60),g,e(10,90,40)}),Sunset=f(e(40,18,44),e(32,14,36),e(56,26,58),e(102,54,94),e(72,34,72),e(94,46,90),e(255,238,232),e(214,164,178),e(255,142,100),e(232,78,104),g,{e(255,142,100),e(232,78,104),e(255,206,110),e(170,80,190),g}),Gold=f(e(14,12,8),e(10,9,6),e(25,21,13),e(66,55,28),e(36,30,17),e(52,43,22),e(255,244,214),e(168,152,112),e(240,196,76),e(200,156,40),e(24,16,0),{e(240,196,76),e(255,232,150),e(200,156,40),g,e(140,104,20)})}
+h.fx={Christmas={glyphs={"❄","❄","❄","•","🎄","🎁","⭐"},mode="fall",count=34,lights={e(255,60,60),e(70,220,100),e(255,214,70),e(80,170,255)},greet="Merry Christmas 🎄"},Snow={glyphs={"❄","❅","❆","•","•"},mode="fall",count=46,color=g,greet="Stay warm ⛄"},Thanksgiving={glyphs={"🍂","🍁","🍂","🍁","🦃","🌽","🥧"},mode="fall",count=22,greet="Happy Thanksgiving 🦃"},Halloween={glyphs={"🦇","👻","🎃","🕷","•"},mode="rise",count=20,lights={e(255,138,28),e(150,70,220)},greet="Happy Halloween 🎃"},NewYear={glyphs={"✨","•","✦","🎉"},mode="twinkle",count=28,color=e(255,214,110),fireworks=true,lights={e(255,214,80),g},greet="Happy New Year 🎆"},Valentine={glyphs={"❤","💖","💕","🌹"},mode="rise",count=24,color=e(255,105,150),greet="Happy Valentine's 💘"},Easter={glyphs={"🥚","🐰","🌷","🌼","🐣"},mode="fall",count=18,greet="Happy Easter 🐰"},Sakura={glyphs={"🌸","🌸","🌸","•"},mode="fall",count=28,color=e(255,190,212),greet="Hello Spring 🌸"},Summer={glyphs={"○","○","☀","🌴","🍉"},mode="rise",count=22,color=e(190,240,245),greet="Enjoy Summer ☀"},Autumn={glyphs={"🍂","🍁","🍃"},mode="fall",count=24,greet="Cozy Autumn 🍁"},Ocean={glyphs={"○","○","•","🐠","🐚"},mode="rise",count=26,color=e(150,230,240),greet="Dive In 🌊"},Galaxy={glyphs={"✦","✧","•","•","🪐"},mode="twinkle",count=44,color=e(220,200,255),shooting=true,greet="To The Stars 🚀"},Neon={glyphs={"■","▲","●","◆"},mode="rise",count=24,rainbow=true,greet="Welcome Back ⚡"},Matrix={glyphs={"0","1","ア","カ","サ","7","Z"},mode="matrix",count=46,color=e(50,255,100),greet="Wake up..."},Sunset={glyphs={"•","•","✦"},mode="rise",count=30,color=e(255,190,150),shooting=true,greet="Good Evening 🌇"},Gold={glyphs={"✦","✨","•"},mode="twinkle",count=30,color=e(255,220,120),greet="Welcome, VIP 👑"}}
+h.default={glyphs={"•"},mode="rise",count=16,greet="Welcome Back"}
+function h.seasonal()
+local i=os.date("*t")
+local j,k=i.month,i.day
+if(j==12 and k>=29)or(j==1 and k<=6)then
+return"NewYear"
+elseif j==12 then
+return"Christmas"
+elseif j==1 then
+return"Snow"
+elseif j==2 then
+return k<=15 and"Valentine"or"Snow"
+elseif j==3 or j==5 then
+return"Sakura"
+elseif j==4 then
+return"Easter"
+elseif j<=8 then
+return"Summer"
+elseif j==9 then
+return"Autumn"
+elseif j==10 then
+return"Halloween"
+end
+return"Thanksgiving"
+end
+return h
+end
+b["components/fx/sounds"]=function()
+local e={}
+local f="rbxasset://sounds/electronicpingshort.wav"
+local g="rbxasset://sounds/clickfast.wav"
+local h="rbxasset://sounds/switch.wav"
+local i="rbxasset://sounds/button.wav"
+local j={Hover={g,0.18,{{0,1.6}}},Click={i,0.6,{{0,1.15}}},Type={g,0.25,{{0,2.1}}},Toggle={h,0.6,{{0,1}}},Open={f,0.35,{{0,0.8},{0.09,1},{0.18,1.2}}},Close={f,0.35,{{0,1.1},{0.1,0.75}}},Notify={f,0.35,{{0,1.25}}},Warn={f,0.45,{{0,0.9},{0.14,0.9}}},Error={f,0.55,{{0,0.6},{0.13,0.45}}},Success={f,0.55,{{0,1},{0.1,1.26},{0.2,1.5},{0.32,2}}},Theme={f,0.4,{{0,1.5},{0.08,1.8}}},Firework={h,0.25,{{0,0.6}}}}
+function e.new(k,l,m,n)
+local self={enabled=l,volume=m}
+local p={}
+local function q(r,s,t)
+if not self.enabled or not k.Parent then
+return
+end
+pcall(function()
+local u=Instance.new("Sound")
+u.SoundId=r
+u.Volume=s*self.volume
+u.PlaybackSpeed=t
+u.Parent=k
+u:Play()
+task.delay(3,function()
+u:Destroy()
+end)
+end)
+end
+function self.play(r)
+local s=j[r]
+if not s then
+return
+end
+local t=os.clock()
+if p[r]and t-p[r]<0.05 then
+return
+end
+p[r]=t
+local u=n and n[r]
+if u then
+local v=tostring(u)
+if v:match("^%d+$")then
+v="rbxassetid://"..v
+end
+q(v,s[2],1)
+return
+end
+for v,w in ipairs(s[3])do
+if w[1]==0 then
+q(s[1],s[2],w[2])
+else
+task.delay(w[1],q,s[1],s[2],w[2])
+end
+end
+end
+return self
+end
+return e
+end
+b["components/fx/particles"]=function()
+local e={}
+local f=math.random
+local function g(h,i)
+return h+(i-h)*f()
+end
+function e.new(h,i)
+local self={}
+local k={}
+local l={}
+local m={}
+local n=nil
+local o,p,q=0,2,1.5
+local function r(s,t,u)
+local v=Instance.new("TextLabel")
+v.AnchorPoint=Vector2 .new(0.5,0.5)
+v.Size=UDim2 .new(0,t+6,0,t+6)
+v.BackgroundTransparency=1
+v.BorderSizePixel=0
+v.Font=Enum.Font.Gotham
+v.Text=s
+v.TextSize=t
+v.TextColor3=u
+v.Parent=h
+return v
+end
+local function s(t,u,v,w)
+local x=Instance.new("Frame")
+x.AnchorPoint=Vector2 .new(0.5,0.5)
+x.Position=UDim2 .new(t,0,0,u)
+x.Size=UDim2 .new(0,v,0,v)
+x.BackgroundColor3=w
+x.BorderSizePixel=0
+local y=Instance.new("UICorner")
+y.CornerRadius=UDim.new(1,0)
+y.Parent=x
+x.Parent=h
+return x
+end
+local function t(u,v)
+local w=n.mode
+u.x=f()
+u.phase=f()*math.pi*2
+if w=="fall"then
+u.y=v and f()or-0.08
+u.vy=g(0.07,0.2)
+u.sway=g(0.005,0.035)
+u.spin=g(-60,60)
+elseif w=="rise"then
+u.y=v and f()or 1.08
+u.vy=-g(0.05,0.16)
+u.sway=g(0.005,0.04)
+u.spin=g(-25,25)
+elseif w=="matrix"then
+u.y=v and f()or-g(0.05,0.5)
+u.vy=g(0.2,0.55)
+u.sway=0
+u.spin=0
+else
+u.y=f()
+u.vy=g(-0.01,0.01)
+u.sway=0.004
+u.spin=g(-15,15)
+end
+end
+function self.setSpec(u,v)
+n=u
+for w,x in ipairs(k)do
+x.label:Destroy()
+end
+for w,x in ipairs(l)do
+x.dot:Destroy()
+end
+for w in pairs(m)do
+w:Destroy()
+end
+k,l,m={},{},{}
+local w=math.floor(n.count*i)
+for x=1,w do
+local y=n.glyphs[(x-1)%#n.glyphs+1]
+local z=f(9,18)
+if y=="•"then
+z=f(8,16)
+end
+local A=n.color or v[f(#v)]
+local B={label=r(y,z,A),alpha=g(0.25,0.65)}
+B.label.TextTransparency=B.alpha
+t(B,true)
+B.label.Position=UDim2 .new(B.x,0,B.y,0)
+k[#k+1]=B
+end
+if n.lights then
+local x=24
+for y=1,x do
+local z=n.lights[(y-1)%#n.lights+1]
+local A=(y%4==0 or y%4==1)and 4 or 7
+l[#l+1]={dot=s((y-0.5)/x,A,5,z),group=y%3}
+end
+end
+end
+local function u(v,w)
+m[v]=true
+task.delay(w,function()
+if m[v]then
+m[v]=nil
+v:Destroy()
+end
+end)
+end
+function self.firework(v,w,x,y)
+for z=1,18 do
+local A=(z/18)*math.pi*2
+local B=g(28,55)
+local C=s(w,0,4,y)
+C.Position=UDim2 .new(w,0,x,0)
+v(C,0.8,{Position=UDim2 .new(w,math.cos(A)*B,x,math.sin(A)*B+10),BackgroundTransparency=1,Size=UDim2 .new(0,1,0,1)},Enum.EasingStyle.Quint)
+u(C,0.85)
+end
+end
+local function v(w,x)
+local y,z=g(0.1,0.7),g(0.02,0.4)
+local A=Instance.new("Frame")
+A.AnchorPoint=Vector2 .new(0.5,0.5)
+A.Position=UDim2 .new(y,0,z,0)
+A.Size=UDim2 .new(0,36,0,2)
+A.Rotation=25
+A.BackgroundColor3=x
+A.BorderSizePixel=0
+local B=Instance.new("UIGradient")
+B.Transparency=NumberSequence.new(1,0)
+B.Parent=A
+A.Parent=h
+w(A,0.8,{Position=UDim2 .new(y+0.3,0,z+0.24,0),BackgroundTransparency=1})
+u(A,0.85)
+end
+function self.step(w,x,y,z)
+if not n then
+return
+end
+o+=w
+for A,B in ipairs(k)do
+B.y+=B.vy*w
+local C=B.label
+C.Position=UDim2 .new(B.x+math.sin(o*1.3+B.phase)*B.sway,0,B.y,0)
+if B.spin~=0 then
+C.Rotation=math.sin(o*0.8+B.phase)*B.spin
+end
+if n.mode=="twinkle"then
+C.TextTransparency=0.2+0.75*(0.5+0.5*math.sin(o*2.2+B.phase*3))
+elseif n.mode=="matrix"and f()<w*3 then
+C.Text=n.glyphs[f(#n.glyphs)]
+end
+if n.rainbow then
+C.TextColor3=Color3 .fromHSV((o*0.12+B.phase/6.3)%1,0.8,1)
+end
+if B.y>1.1 or B.y<-0.6 or(n.mode=="rise"and B.y<-0.1)then
+t(B,false)
+end
+end
+local A=math.floor(o*2.5)%3
+for B,C in ipairs(l)do
+C.dot.BackgroundTransparency=(C.group==A)and 0 or 0.65
+end
+if n.shooting and o>=p then
+p=o+g(1.8,4)
+v(x,a(255,255,255))
+end
+if n.fireworks and o>=q then
+q=o+g(1.1,2.4)
+self.firework(x,g(0.1,0.9),g(0.12,0.55),y[f(#y)])
+if z then
+z()
+end
+end
+end
+return self
+end
+return e
+end
+b["components/fx/effects"]=function()
+local e=game:GetService("RunService")
+local f=game:GetService("UserInputService")
+local g=d("components/fx/themes")
+local h=d("components/fx/sounds")
+local i=d("components/fx/particles")
+local j={}
+local k=a(255,255,255)
+local function l(m)
+return m.UserInputType==Enum.UserInputType.MouseButton1 or m.UserInputType==Enum.UserInputType.Touch
+end
+function j.new(m)
+local n,o,p,q,r,s=m.root,m.canvas,m.tween,m.C,m.state,m.cfg
+local t=m.asBool
+local u={}
+local v=t(s.Animations,true)
+local w=t(s.Particles,true)
+local x=math.clamp(tonumber(s.ParticleAmount)or 1,0,3)
+local y=h.new(n,t(s.SoundEnabled,true)and s.Sounds~=false and not m.muted,math.clamp(tonumber(s.Volume)or 0.5,0,1),type(s.Sounds)=="table"and s.Sounds or nil)
+u.sounds=y
+u.play=y.play
+local z=Instance.new("CanvasGroup")
+z.Name="Particles"
+z.Size=UDim2 .new(1,0,1,0)
+z.BackgroundTransparency=1
+z.BorderSizePixel=0
+z.GroupTransparency=1
+z.ZIndex=0
+local A=Instance.new("UICorner")
+A.CornerRadius=UDim.new(0,10)
+A.Parent=z
+z.Parent=o
+local B=i.new(z,w and x or 0)
+local C
+if w and t(s.ScreenParticles,false)then
+local D=Instance.new("Frame")
+D.Name="ScreenParticles"
+D.Size=UDim2 .new(1,0,1,0)
+D.BackgroundTransparency=1
+D.BorderSizePixel=0
+D.ZIndex=0
+D.Visible=false
+D.Parent=n
+C=i.new(D,x*1.4)
+u.screen=D
+end
+local D=Instance.new("UIGradient")
+D.Enabled=false
+D.Parent=m.borderStroke
+local E
+local F=false
+local G=g.default
+local H=0
+function u.setTheme(I)
+G=g.fx[I]or g.default
+local J=G
+B.setSpec(J,q.confetti)
+if C then
+C.setSpec(J,q.confetti)
+end
+D.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,q.accent),ColorSequenceKeypoint.new(0.5,q.confetti[2]),ColorSequenceKeypoint.new(1,q.confetti[4])})
+if E then
+E.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,k),ColorSequenceKeypoint.new(0.4,k),ColorSequenceKeypoint.new(0.5,q.accent:Lerp(q.muted,0.35)),ColorSequenceKeypoint.new(0.6,k),ColorSequenceKeypoint.new(1,k)})
+end
+if u.greet then
+u.greet.Text=J.greet
+end
+end
+function u.show(I)
+F=I
+p(z,0.4,{GroupTransparency=I and 0 or 1})
+if u.screen then
+u.screen.Visible=I
+end
+end
+function u.border(I)
+if I then
+D.Enabled=true
+p(m.borderStroke,0.6,{Transparency=0.15,Color=k})
+else
+D.Enabled=false
+m.borderStroke.Color=q.accent
+end
+end
+local I=e.Heartbeat:Connect(function(I)
+if not F then
+return
+end
+I=math.min(I,0.1)
+B.step(I,p,q.confetti,function()
+u.play("Firework")
+end)
+if C then
+C.step(I,p,q.confetti)
+end
+if v then
+H=(H+I*70)%360
+D.Rotation=H
+if E then
+E.Offset=Vector2 .new(((os.clock()*0.55)%2.6)-1.3,0)
+end
+if u.logo then
+u.logo.Rotation=math.sin(os.clock()*1.6)*5
+u.logo.Position=UDim2 .new(0,22,0,20+math.floor(math.sin(os.clock()*2.2)*2+0.5))
+end
+end
+end)
+n.Destroying:Connect(function()
+I:Disconnect()
+end)
+function u.shimmer(J)
+if not v then
+return
+end
+E=Instance.new("UIGradient")
+E.Parent=J
+end
+function u.typewriter(J,K)
+if not v or not J then
+return
+end
+local L=J.Text
+local M=utf8 .len(L)or#L
+J.MaxVisibleGraphemes=0
+task.spawn(function()
+for N=1,M do
+if J.Parent==nil or J.Text~=L then
+break
+end
+J.MaxVisibleGraphemes=N
+if N%2==0 then
+u.play("Type")
+end
+task.wait(K or 0.045)
+end
+J.MaxVisibleGraphemes=-1
+end)
+end
+local function J(K,L)
+local M=K:FindFirstChildOfClass("UIPadding")
+local N=M and M.PaddingLeft.Offset or 0
+local O=M and M.PaddingTop.Offset or 0
+local P=K.AbsolutePosition
+local Q=L.Position.X-P.X-N
+local R=L.Position.Y-P.Y-O
+local S=Instance.new("Frame")
+S.Name="Ripple"
+S.AnchorPoint=Vector2 .new(0.5,0.5)
+S.Position=UDim2 .new(0,Q,0,R)
+S.Size=UDim2 .new(0,0,0,0)
+S.BackgroundColor3=q.text
+S.BackgroundTransparency=0.7
+S.BorderSizePixel=0
+local T=Instance.new("UICorner")
+T.CornerRadius=UDim.new(1,0)
+T.Parent=S
+S.Parent=K
+local U=math.max(K.AbsoluteSize.X,K.AbsoluteSize.Y)*1.6
+p(S,0.5,{Size=UDim2 .new(0,U,0,U),BackgroundTransparency=1})
+task.delay(0.55,function()
+S:Destroy()
+end)
+end
+function u.button(K,L)
+L=L or{}
+local M
+if L.scale and v then
+local N,O,P=K.AnchorPoint,K.Position,K.Size
+K.Position=UDim2 .new(O.X.Scale+(0.5-N.X)*P.X.Scale,O.X.Offset+math.floor((0.5-N.X)*P.X.Offset),O.Y.Scale+(0.5-N.Y)*P.Y.Scale,O.Y.Offset+math.floor((0.5-N.Y)*P.Y.Offset))
+K.AnchorPoint=Vector2 .new(0.5,0.5)
+M=Instance.new("UIScale")
+M.Parent=K
+end
+if L.ripple and v then
+K.ClipsDescendants=true
+end
+local N=false
+local function O(P,Q)
+if M then
+p(M,Q,{Scale=P},Enum.EasingStyle.Back)
+end
+end
+K.MouseEnter:Connect(function()
+if not r.ready or r.closing then
+return
+end
+N=true
+if not L.silent then
+u.play("Hover")
+end
+O(L.scale,0.2)
+local P=L.glow and K:FindFirstChildOfClass("UIStroke")
+if P then
+p(P,0.2,{Color=q.accent})
+end
+if L.wiggle and v then
+p(L.wiggle,0.1,{Rotation=-18})
+task.delay(0.1,function()
+p(L.wiggle,0.12,{Rotation=14})
+task.delay(0.12,function()
+p(L.wiggle,0.18,{Rotation=0},Enum.EasingStyle.Back)
+end)
+end)
+end
+end)
+K.MouseLeave:Connect(function()
+N=false
+O(1,0.2)
+local P=L.glow and K:FindFirstChildOfClass("UIStroke")
+if P then
+p(P,0.2,{Color=q.stroke})
+end
+end)
+K.InputBegan:Connect(function(P)
+if not l(P)or not r.ready or r.closing then
+return
+end
+if not L.silent then
+u.play("Click")
+end
+O(0.93,0.08)
+if L.ripple and v then
+J(K,P)
+end
+end)
+K.InputEnded:Connect(function(P)
+if l(P)then
+O(N and L.scale or 1,0.25)
+end
+end)
+end
+function u.shine(K)
+if not v then
+return
+end
+local L=K:FindFirstChildOfClass("UIPadding")
+local M=L and L.PaddingLeft.Offset or 0
+K.ClipsDescendants=true
+local N=Instance.new("Frame")
+N.Name="Shine"
+N.Size=UDim2 .new(0,28,2,0)
+N.AnchorPoint=Vector2 .new(0.5,0.5)
+N.Position=UDim2 .new(0,-M-40,0.5,0)
+N.Rotation=20
+N.BackgroundColor3=k
+N.BackgroundTransparency=0.65
+N.BorderSizePixel=0
+local O=Instance.new("UIGradient")
+O.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0),NumberSequenceKeypoint.new(1,1)})
+O.Parent=N
+N.Parent=K
+task.spawn(function()
+while N.Parent and n.Parent do
+task.wait(2.8)
+if F and r.ready and not r.closing then
+N.Visible=true
+N.Position=UDim2 .new(0,-M-40,0.5,0)
+p(N,0.7,{Position=UDim2 .new(1,40,0.5,0)},Enum.EasingStyle.Sine)
+task.wait(0.75)
+end
+N.Visible=false
+end
+end)
+N.Visible=false
+end
+function u.input(K,L)
+K.Focused:Connect(function()
+local M=L:FindFirstChildOfClass("UIStroke")
+if M then
+p(M,0.2,{Color=q.accent,Thickness=2})
+end
+u.play("Toggle")
+end)
+K.FocusLost:Connect(function()
+local M=L:FindFirstChildOfClass("UIStroke")
+if M then
+p(M,0.2,{Color=q.stroke,Thickness=1})
+end
+end)
+K:GetPropertyChangedSignal("Text"):Connect(function()
+if f:GetFocusedTextBox()==K then
+u.play("Type")
+end
+end)
+end
+local K=false
+function u.shake(L)
+if K or not v then
+return
+end
+K=true
+local M=L.Position
+task.spawn(function()
+for N,O in ipairs({-9,8,-6,5,-3,2,0})do
+p(L,0.045,{Position=M+UDim2 .new(0,O,0,0)})
+task.wait(0.05)
+end
+L.Position=M
+K=false
+end)
+end
+function u.celebrate(L)
+u.play("Success")
+if not v then
+return
+end
+for M=1,20 do
+local N=(M/20)*math.pi*2
+local O=80+math.random()*100
+local P=Instance.new("TextLabel")
+P.AnchorPoint=Vector2 .new(0.5,0.5)
+P.Position=UDim2 .new(0.5,0,0.5,-12)
+P.Size=UDim2 .new(0,24,0,24)
+P.BackgroundTransparency=1
+P.Text=G.glyphs[(M-1)%#G.glyphs+1]
+P.TextSize=math.random(12,20)
+P.TextColor3=q.confetti[math.random(#q.confetti)]
+P.ZIndex=4
+P.Parent=L
+p(P,1,{Position=UDim2 .new(0.5,math.cos(N)*O,0.5,-12+math.sin(N)*O*0.6),Rotation=math.random(-180,180)},Enum.EasingStyle.Quint)
+task.delay(0.55,function()
+p(P,0.5,{TextTransparency=1})
+end)
+task.delay(1.1,function()
+P:Destroy()
+end)
+end
+for M,N in ipairs({0.2,0.8,0.5})do
+task.delay(M*0.18,function()
+B.firework(p,N,0.25+(M%2)*0.12,q.confetti[M])
+end)
+end
+end
+return u
+end
+return j
+end
+b["variables"]=function()
+return{Title="KOD",Description="Key System",Logo="rbxassetid://135012855003966",Theme="Auto",SaveTheme=true,Animations=true,Particles=true,ParticleAmount=1,ScreenParticles=false,SoundEnabled=true,Volume=0.5,Folder="KOD-HUB",getkey=true,Intro="true",startintro_size=80,squareintro_time=1.2,squarecontorn="true",Changelogocolor=true,Changeiconscolor=true,ChangeTheme=true,discord_link="",website_link="",Discord="true",Website="false",Informations="true",NotifStyle="1",SupportedGames={},Callback=function(e)
+end}
+end
+local e={}
+function e.new(f)
+return d("components/window/ui").new(f)
+end
+local function f(g,h)
+if g==e then
+return h
+end
+return g
+end
+function e.SetGetkeyTitle(g,h)
+d("components/window/ui").SetGetkeyTitle(f(g,h))
+return e
+end
+function e.SetGetkeyIcon(g,h)
+d("components/window/ui").SetGetkeyIcon(f(g,h))
+return e
+end
+function e.SetNotifStyle(g,h)
+d("components/window/ui").SetNotifStyle(f(g,h))
+return e
+end
+e.NotifStyle=e.SetNotifStyle
+function e.GetMethod(g,h)
+return d("components/window/ui").GetMethod(f(g,h))
+end
+function e.SetUIFont(g,h)
+d("components/window/ui").SetUIFont(f(g,h))
+return e
+end
+function e.SetTitleFont(g,h)
+d("components/window/ui").SetTitleFont(f(g,h))
+return e
+end
+e.Jnkie=d("utilities/jnkie")
+return e
